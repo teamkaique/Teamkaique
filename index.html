@@ -90,7 +90,6 @@ async function loadPro() {
   D.agenda.sort((a, b) => a.inicio.localeCompare(b.inicio));
 }
 async function loadAluno() {
-  await sb.rpc("claim_aluno");
   D.aluno = (await run(sb.from("alunos").select("*").maybeSingle()));
   if (!D.aluno) return;
   const r = await Promise.all(["treinos", "execucoes", "agenda", "videos"].map(t => sb.from(t).select("*")));
@@ -132,7 +131,10 @@ function fillEx() { const g = $("#grp"); if (g) $("#exs").innerHTML = LIB[g.valu
 // ---------- boas-vindas e login ----------
 function boas() { return `<div class="boas"><div class="logo">TEAM KAIQUE</div><p>O seu app</p><button class="btn" data-a="papel" data-p="aluno">Sou aluno</button><button class="btn dark" data-a="papel" data-p="pro">Sou personal trainer</button></div>` }
 function vAuth() {
-  if (S.role === "aluno") return `<h1>Entrar</h1><p class="sub">Use o e-mail que o seu personal cadastrou.</p><div class="card"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email"><button class="btn" data-a="otp">Receber código</button></div><button class="back" data-a="go" data-v="boas">‹ Voltar</button>`;
+  if (S.role === "aluno") {
+    const prim = S.auth === "signup";
+    return `<h1>${prim ? "Primeiro acesso" : "Entrar"}</h1><p class="sub">${prim ? "Use o e-mail e o código que o seu personal enviou." : "Use seu e-mail e senha."}</p><div class="card"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email">${prim ? `<label for="cd">Código de acesso</label><input id="cd" inputmode="numeric" autocomplete="off">` : ""}<label for="pw">${prim ? "Crie uma senha (mínimo 6 caracteres)" : "Senha"}</label><input id="pw" type="password" autocomplete="${prim ? "new-password" : "current-password"}"><button class="btn" data-a="${prim ? "asignup" : "alogin"}">${prim ? "Ativar meu acesso" : "Entrar"}</button></div><button class="btn alt" data-a="authmode" data-m="${prim ? "login" : "signup"}">${prim ? "Já tenho acesso" : "Primeiro acesso"}</button><button class="back" data-a="go" data-v="boas">‹ Voltar</button>`;
+  }
   if (S.auth === "code") return `<h1>Digite o código</h1><p class="sub">Enviamos um código para ${esc(S.email)}.</p><div class="card"><label for="cd">Código</label><input id="cd" inputmode="numeric" autocomplete="one-time-code"><button class="btn" data-a="verify">Entrar</button></div>`;
   const novo = S.auth === "signup";
   return `<h1>${novo ? "Criar conta de personal" : "Entrar como personal"}</h1><p class="sub">${novo ? "Leva menos de um minuto." : "Use seu e-mail e senha."}</p><div class="card">${novo ? `<label for="nm">Seu nome</label><input id="nm" autocomplete="name">` : ""}<label for="em">E-mail</label><input id="em" type="email" autocomplete="email"><label for="pw">Senha ${novo ? "(mínimo 6 caracteres)" : ""}</label><input id="pw" type="password" autocomplete="${novo ? "new-password" : "current-password"}"><button class="btn" data-a="${novo ? "signup" : "login"}">${novo ? "Criar conta" : "Entrar"}</button></div><button class="btn alt" data-a="authmode" data-m="${novo ? "login" : "signup"}">${novo ? "Já tenho conta" : "Criar conta de personal"}</button><button class="back" data-a="go" data-v="boas">‹ Voltar</button>`;
@@ -190,6 +192,8 @@ function vDetalhe() {
   const a = alunoById(S.sel); if (!a) return vAlunos();
   const p = perDe(a); let h = `<button class="back" data-a="go" data-v="alunos">‹ Voltar</button><div class="top"><div class="av big">${esc(a.nome.charAt(0))}</div><div><h1>${esc(a.nome)}</h1><span class="sub">${esc(a.email || "sem e-mail")}</span></div></div>`;
   h += `<div class="row" style="margin-bottom:10px">${a.whatsapp ? `<a class="mini" target="_blank" rel="noopener" href="https://wa.me/${waNum(a.whatsapp)}">WhatsApp</a>` : ""}<button class="mini" data-a="delaluno">Remover aluno</button></div>`;
+  const msg = `Olá, ${a.nome.split(" ")[0]}! Seu acesso ao app de treino:\n${SITE}\n1) Toque em "Sou aluno" > "Primeiro acesso"\n2) E-mail: ${a.email || ""}\n3) Código: ${a.codigo || ""}\n4) Crie uma senha.`;
+  h += `<div class="card"><b>Acesso do aluno</b><p class="sub" style="margin:6px 0 0">${a.user_id ? "Já ativou o acesso." : "Ainda não ativou. Código de acesso:"} ${a.user_id ? "" : `<b style="font-size:22px;color:var(--ink)">${esc(a.codigo || "-")}</b>`}</p>${!a.user_id && a.email && a.codigo ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${a.whatsapp ? waNum(a.whatsapp) : ""}?text=${encodeURIComponent(msg)}">Enviar acesso por WhatsApp</a>` : ""}${!a.email ? `<p class="sub">Cadastre um e-mail para este aluno poder entrar.</p>` : ""}</div>`;
   if (!p) return h + `<div class="card center"><p class="sub">Nenhuma periodização para este aluno ainda.</p><button class="btn" data-a="newprog">Criar periodização</button></div>`;
   h += `<div class="card"><div class="exh"><div><b>${esc(p.nome)}</b><br><span>${br(p.inicio)}${p.fim ? " – " + br(p.fim) : ""}</span><br><span>${esc(p.objetivo)} | ${esc(p.nivel)}</span></div><button class="x k" data-a="go" data-v="editprog" aria-label="Editar periodização">⋮</button></div><details class="orient"><summary>Orientações gerais</summary><p>${esc(p.orientacoes || "Sem orientações.")}</p></details></div>`;
   h += `<div class="row"><button class="btn alt" data-a="reord" style="margin-top:0">${S.reord ? "Concluir" : "Reordenar treinos"}</button><button class="btn" data-a="go" data-v="novotreino" style="margin-top:0">+ Adicionar treino</button></div>`;
@@ -291,6 +295,18 @@ async function A(act, t) {
       const { data, error } = await sb.auth.signUp({ email: val("em"), password: val("pw"), options: { data: { role: "personal", nome: val("nm") } } });
       if (error) return toast("Não foi possível criar a conta: " + error.message);
       if (!data.session) { toast("Confirme seu e-mail pelo link que enviamos e depois entre."); S.auth = "login"; return go("auth") } return entrar();
+    }
+    case "alogin": { const { error } = await sb.auth.signInWithPassword({ email: val("em").toLowerCase(), password: val("pw") }); if (error) return toast("E-mail ou senha incorretos."); S.role = "aluno"; return entrar() }
+    case "asignup": {
+      const em = val("em").toLowerCase(), cd = val("cd"), pw = val("pw");
+      if (!em || !cd || pw.length < 6) return toast("Preencha e-mail, código e uma senha de 6+ caracteres.");
+      let r = await sb.auth.signUp({ email: em, password: pw });
+      if (r.error && /registered|exists/i.test(r.error.message)) r = await sb.auth.signInWithPassword({ email: em, password: pw });
+      if (r.error) return toast("Não foi possível ativar: " + r.error.message);
+      if (!r.data.session) return toast("Peça ao seu personal para desligar a confirmação de e-mail no Supabase.");
+      const { data: ok } = await sb.rpc("claim_aluno", { p_codigo: cd });
+      if (!ok) { await sb.auth.signOut(); return toast("Código inválido ou e-mail não cadastrado pelo personal.") }
+      return entrar();
     }
     case "otp": { const em = val("em").toLowerCase(); if (!em) return toast("Digite seu e-mail"); const { error } = await sb.auth.signInWithOtp({ email: em }); if (error) return toast("Não foi possível enviar o código."); S.email = em; S.auth = "code"; return go("auth") }
     case "verify": { const { error } = await sb.auth.verifyOtp({ email: S.email, token: val("cd"), type: "email" }); if (error) return toast("Código inválido ou expirado."); return entrar() }
