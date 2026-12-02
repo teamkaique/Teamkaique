@@ -1043,33 +1043,48 @@ function lerAlunos(txt) {
   }).filter(a => a.nome && a.nome.length > 1);
 }
 const LIBN = () => Object.values(LIB).flat().concat(Object.keys(typeof GIF !== "undefined" ? GIF : {})).filter((v, i, A) => A.indexOf(v) === i).sort((a, b) => b.length - a.length);
-function casaEx(n) { const k = semAc(n); if (!k) return n; const L = LIBN(); return L.find(x => semAc(x) === k) || L.find(x => k.includes(semAc(x)) && semAc(x).length >= 5) || L.find(x => semAc(x).includes(k) && k.length >= 6) || n.charAt(0).toUpperCase() + n.slice(1) }
+const SIN = [[/abdu[cç]/, "Cadeira abdutora"], [/adu[cç][aã]o|adutora/, "Cadeira adutora"], [/flexora.*(deitad|mesa)|mesa flexora/, "Mesa flexora"], [/flexora.*(em pe|unilateral em pe)/, "Flexora em pé"], [/flexora/, "Cadeira flexora"], [/extensora/, "Cadeira extensora"], [/hip thrust|elevacao pelvica|ponte de gluteo/, "Elevação pélvica"], [/terra romeno|\brdl\b/, "Levantamento terra romeno"], [/stiff/, "Stiff"], [/levantamento terra|deadlift/, "Levantamento terra"], [/bulgaro/, "Agachamento búlgaro"], [/goblet/, "Agachamento goblet"], [/sumo/, "Agachamento sumô"], [/hack/, "Hack machine"], [/smith/, "Agachamento smith"], [/agachamento/, "Agachamento livre"], [/leg ?press/, "Leg press"], [/panturrilha.*sentad/, "Panturrilha sentado"], [/panturrilha.*leg/, "Panturrilha no leg press"], [/panturrilha/, "Panturrilha em pé"], [/coice|kickback/, "Coice com caneleira"], [/gluteo.*(cabo|polia|cross)/, "Glúteo no cabo"], [/triceps.*corda/, "Tríceps corda"], [/triceps.*(frances|overhead|nuca)/, "Tríceps francês"], [/triceps.*testa/, "Tríceps testa"], [/triceps.*banco|mergulho no banco/, "Tríceps banco"], [/triceps/, "Tríceps pulley"], [/rosca.*martelo/, "Rosca martelo"], [/rosca.*scott/, "Rosca scott"], [/rosca.*alternad/, "Rosca alternada"], [/rosca.*concentrad/, "Rosca concentrada"], [/rosca.*(cabo|polia)/, "Rosca no cabo"], [/rosca/, "Rosca direta"], [/remada.*curvad/, "Remada curvada"], [/remada.*(baixa|sentad|triangulo)/, "Remada baixa"], [/remada.*(unilateral|serrote)/, "Remada unilateral"], [/remada.*(cavalinho|t-?bar)/, "Remada cavalinho"], [/remada.*alta/, "Remada alta"], [/elevacao.*lateral/, "Elevação lateral"], [/elevacao.*(frontal|frente)/, "Elevação frontal"], [/desenvolvimento.*halter/, "Desenvolvimento com halteres"], [/desenvolvimento/, "Desenvolvimento"], [/(crucifixo|voador|peck deck).*invers/, "Crucifixo inverso"], [/voador|peck ?deck/, "Peck deck"], [/crucifixo.*inclinad/, "Crucifixo inclinado"], [/crucifixo/, "Crucifixo"], [/supino.*inclinad.*halter/, "Supino inclinado com halteres"], [/supino.*halter/, "Supino reto com halteres"], [/supino.*inclinad/, "Supino inclinado"], [/supino.*declinad/, "Supino declinado"], [/supino/, "Supino reto"], [/afundo/, "Afundo"], [/passada|avanco/, "Passada"], [/prancha.*lateral/, "Prancha lateral"], [/prancha/, "Prancha"], [/abdominal.*infra|elevacao de pernas/, "Abdominal infra"], [/abdominal.*obliquo/, "Abdominal oblíquo"], [/abdominal.*(polia|cabo)/, "Abdominal na polia"], [/abdominal/, "Abdominal supra"], [/pulldown|pull ?down|puxada.*(bracos estendidos|corda)/, "Pulldown com corda"], [/puxada.*supinad/, "Puxada supinada"], [/puxada.*triangulo/, "Puxada triângulo"], [/puxada/, "Puxada frontal"], [/crossover|cross over/, "Crossover"], [/encolhimento/, "Encolhimento"], [/barra fixa|pull ?up|chin/, "Barra fixa"], [/mergulho|paralela/, "Mergulho"], [/flexao de braco/, "Flexão de braço"], [/pullover/, "Pullover"]];
+function casaEx(n) { const k = semAc(n); if (!k) return n; const L = LIBN(), ex = L.find(x => semAc(x) === k); if (ex) return ex; const sn = SIN.find(([r, v]) => r.test(k) && L.includes(v)); if (sn) return sn[1]; return L.find(x => k.includes(semAc(x)) && semAc(x).length >= 5) || L.find(x => semAc(x).includes(k) && k.length >= 6) || n.charAt(0).toUpperCase() + n.slice(1) }
+const LIXO = /personal|cref|periodiza|^aluno|^aluna|objetivo|^data\b|p[áa]gina|www\.|https?:|@|whats|telefone|celular|in[íi]cio\s*[:\-]|fim\s*[:\-]|^semana\s*\d|observa[cç][õo]es gerais|orienta[cç][õo]es gerais|^n[íi]vel|^idade|^peso\b|^altura|gerado|aplicativo|^total|copyright|©/i;
+const MET_L = [["drop", "Drop-set"], ["bi-set", "Bi-set"], ["biset", "Bi-set"], ["bi set", "Bi-set"], ["tri-set", "Tri-set"], ["triset", "Tri-set"], ["rest-pause", "Rest-pause"], ["rest pause", "Rest-pause"], ["piram", "Pirâmide crescente"], ["isometr", "Isometria"], ["superset", "Super-série"], ["super serie", "Super-série"], ["super-serie", "Super-série"], ["cluster", "Cluster"], ["fst", "FST-7"]];
+function statsDe(rest) {
+  const e = {}, ob = [];
+  rest = rest.replace(/\(([^)]*)\)/g, (_, x) => { ob.push(x.trim()); return " " });
+  { const ins = rest.match(/(?:instru[cç][õo]es|observa[cç][ãa]o|obs)\s*[:\-]\s*(.+)$/i); if (ins) { ob.push(ins[1].trim()); rest = rest.slice(0, ins.index) } }
+  let corte = rest.length;
+  const m = rest.match(/(\d+)\s*[xX×]\s*((?:\d+\s*(?:[-–\/a]|ate|até)\s*)*\d+|falha|max|máx)(\s*(?:reps?|repeti[cç][õo]es))?/i);
+  if (m) { e.s = +m[1]; e.r = m[2].replace(/\s*(?:–|a|ate|até)\s*/gi, "-").replace(/\s+/g, ""); corte = Math.min(corte, m.index); const dep = rest.slice(m.index + m[0].length), sg = dep.match(/^\s*(s|seg|segundos?|")(?![a-z])/i); if (sg) { e.r += " seg"; rest = rest.slice(0, m.index) + " " + dep.slice(sg[0].length) } }
+  else { const p = rest.match(/\b(\d{1,2}(?:\s*[-\/]\s*\d{1,2}){2,})\b/); if (p) { e.r = p[1].replace(/\s+/g, "").replace(/\//g, "-"); e.s = e.r.split("-").length; corte = Math.min(corte, p.index) } else { const sr = rest.match(/s[ée]ries?\s*[:\-]?\s*(\d+)/i), rp = rest.match(/rep(?:eti[cç][õo]es|s)?\s*[:\-]?\s*(\d+(?:\s*[-a]\s*\d+)?)/i); if (sr) { e.s = +sr[1]; corte = Math.min(corte, sr.index) } if (rp) { e.r = rp[1].replace(/\s*a\s*/, "-").replace(/\s+/g, ""); corte = Math.min(corte, rp.index) } } }
+  const kg = rest.match(/(\d+(?:[.,]\d+)?)\s*kg/i) || rest.match(/carga\s*[:\-]?\s*(\d+(?:[.,]\d+)?)/i); if (kg) { e.c = kg[1].replace(",", "."); corte = Math.min(corte, kg.index) }
+  const mi = rest.match(/(\d+(?:[.,]\d+)?)\s*(min|minutos?)\b/i), se = rest.match(/(\d+)\s*(s|seg|segundos?|")(?![a-z])/i), iv = rest.match(/(?:intervalo|descanso|pausa)\s*[:\-]?\s*(\d+)/i);
+  if (mi && !/x\s*\d+\s*min/i.test(rest)) { e.i = Math.round(parseFloat(mi[1].replace(",", ".")) * 60); corte = Math.min(corte, mi.index) } else if (se) { e.i = +se[1]; corte = Math.min(corte, se.index) } else if (iv) { e.i = +iv[1]; corte = Math.min(corte, iv.index) }
+  const lk = semAc(rest), mt = MET_L.find(([k]) => lk.includes(k)); if (mt && METODOS.includes(mt[1])) e.m = mt[1];
+  if (ob.length) e.o = ob.join(" · ");
+  return { e, nome: rest.slice(0, corte), tem: e.s != null || e.r != null };
+}
 function lerTreino(txt) {
-  const T = []; let cur = null;
+  const T = []; let cur = null, pend = null;
+  const novoT = g => { cur = { grupo: g, exercicios: [] }; T.push(cur); pend = null };
+  const addEx = (nome, st) => { nome = nome.replace(/\b(drop[- ]?set|bi[- ]?set|tri[- ]?set|rest[- ]?pause|pir[âa]mide( crescente| decrescente)?|isometria|super[- ]?s[ée]rie|superset|cluster)\b/gi, "").replace(/^[\s•·*>\-–—]+|[-–:|,;.]+\s*$/g, "").replace(/\s{2,}/g, " ").trim(); if (!nome || !/[a-zà-ú]{3}/i.test(nome) || nome.length > 70) return null; const e = Object.assign({ n: casaEx(nome), s: 3, r: "12", i: 60, m: "Normal" }, st); if (e.m === "Normal" && String(e.r).split("-").length >= 3) e.m = "Pirâmide crescente"; if (!cur) novoT("Treino " + (T.length + 1)); cur.exercicios.push(e); return e };
+  const conhecido = n => LIBN().includes(casaEx(n));
   String(txt || "").replace(/\r/g, "").split("\n").forEach(l0 => {
-    let l = l0.replace(/^[\s•·*>\-–—]+|^\d{1,2}[.)]\s+/g, "").trim(); if (!l) return;
+    let l = l0.replace(/^[\s•·*>\-–—]+|^\d{1,2}\s*[.)º°-]\s*/g, "").trim(); if (!l) return;
     const cab = l.match(/^(treino|ficha|dia)\s*([a-z0-9]{1,2})\b\s*[-–:.)]?\s*(.*)$/i) || l.match(/^([A-F])\s*[-–:)]\s*(.+)$/);
-    const temSerie = /\d+\s*[xX×]\s*\d/.test(l) || /\b\d{1,2}(-\d{1,2}){2,}\b/.test(l);
-    if (cab && !temSerie) { const nome = (cab[3] !== undefined ? cab[3] : cab[2]) || ""; cur = { grupo: nome.replace(/[:\-–]+$/, "").trim() || "Treino " + (cab[2] || T.length + 1).toUpperCase(), exercicios: [] }; T.push(cur); return }
-    if (!temSerie && /:$/.test(l) && l.length < 40) { cur = { grupo: l.replace(/:$/, ""), exercicios: [] }; T.push(cur); return }
-    const e = { n: "", s: 3, r: "12", i: 60, m: "Normal" }; let rest = l, ob = [];
-    rest = rest.replace(/\(([^)]*)\)/g, (_, x) => { ob.push(x.trim()); return " " });
-    let m = rest.match(/(\d+)\s*[xX×]\s*((?:\d+\s*(?:[-–\/a]|ate|até)\s*)*\d+|falha|max|máx)(\s*(?:reps?|repeti[cç][õo]es))?/i);
-    let corte = rest.length;
-    if (m) { e.s = +m[1]; e.r = m[2].replace(/\s*(?:–|a|ate|até)\s*/gi, "-").replace(/\s+/g, ""); corte = Math.min(corte, m.index); const dep = rest.slice(m.index + m[0].length), sg = dep.match(/^\s*(s|seg|segundos?|")(?![a-z])/i); if (sg) { e.r += " seg"; rest = rest.slice(0, m.index) + " " + dep.slice(sg[0].length) } }
-    else { const p = rest.match(/\b(\d{1,2}(?:-\d{1,2}){2,})\b/); if (p) { e.r = p[1]; e.s = p[1].split("-").length; corte = Math.min(corte, p.index) } }
-    const kg = rest.match(/(\d+(?:[.,]\d+)?)\s*kg/i); if (kg) { e.c = kg[1].replace(",", "."); corte = Math.min(corte, kg.index) }
-    const mi = rest.match(/(\d+(?:[.,]\d+)?)\s*(min|minutos?)\b/i), se = rest.match(/(\d+)\s*(s|seg|segundos?|")(?![a-z])/i);
-    if (mi && !/x\s*\d+\s*min/i.test(rest)) { e.i = Math.round(parseFloat(mi[1].replace(",", ".")) * 60); corte = Math.min(corte, mi.index) } else if (se) { e.i = +se[1]; corte = Math.min(corte, se.index) }
-    const MET = [["drop", "Drop-set"], ["bi-set", "Bi-set"], ["biset", "Bi-set"], ["bi set", "Bi-set"], ["tri-set", "Tri-set"], ["rest-pause", "Rest-pause"], ["rest pause", "Rest-pause"], ["piram", "Pirâmide crescente"], ["isometr", "Isometria"], ["superset", "Bi-set"], ["cluster", "Cluster"]];
-    const lk = semAc(rest), mt = MET.find(([k]) => lk.includes(k)); if (mt && METODOS.includes(mt[1])) e.m = mt[1];
-    if (e.m === "Normal" && String(e.r).split("-").length >= 3) e.m = "Pirâmide crescente";
-    let nome = rest.slice(0, corte).replace(/[-–:|,;]+\s*$/, "").replace(/\s{2,}/g, " ").trim();
-    nome = nome.replace(/\b(drop[- ]?set|bi[- ]?set|tri[- ]?set|rest[- ]?pause|pir[âa]mide( crescente| decrescente)?|isometria|super[- ]?s[ée]rie|superset|cluster)\b/gi, "").replace(/[-–:|,;]+\s*$/, "").replace(/\s{2,}/g, " ").trim();
-    if (!nome || !/[a-zà-ú]{3}/i.test(nome)) return;
-    e.n = casaEx(nome); if (ob.length) e.o = ob.join(" · ");
-    if (!cur) { cur = { grupo: "Treino " + (T.length + 1), exercicios: [] }; T.push(cur) }
-    cur.exercicios.push(e);
+    const temSerie = /\d+\s*[xX×]\s*\d/.test(l) || /\b\d{1,2}(\s*[-\/]\s*\d{1,2}){2,}\b/.test(l);
+    if (cab && !temSerie) { const nome = (cab[3] !== undefined ? cab[3] : cab[2]) || ""; novoT(nome.replace(/[:\-–]+$/, "").trim() || "Treino " + (cab[2] || T.length + 1).toUpperCase()); return }
+    if (!temSerie && /:$/.test(l) && l.length < 40 && !/^(s[ée]ries?|carga|intervalo|instru|obs)/i.test(l)) { novoT(l.replace(/:$/, "")); return }
+    if (LIXO.test(l) && !temSerie) { pend = null; return }
+    // linha só com dados (Séries: 4x10 · Carga · Intervalo · Instruções) → completa o exercício anterior
+    if (/^(s[ée]ries?|reps?|repeti|carga|intervalo|descanso|pausa|m[ée]todo|cad[êe]ncia|instru|obs|t[ée]cnica)\b/i.test(l)) {
+      const { e } = statsDe(l), alvo = pend ? addEx(pend, {}) : cur && cur.exercicios[cur.exercicios.length - 1]; pend = null;
+      if (alvo) { Object.keys(e).forEach(k => { if (k === "o" && alvo.o) alvo.o += " · " + e.o; else alvo[k] = e[k] }); if (alvo.m === "Normal" && String(alvo.r).split("-").length >= 3) alvo.m = "Pirâmide crescente" }
+      return;
+    }
+    const { e, nome, tem } = statsDe(l);
+    if (tem) { const nm0 = nome.replace(/[^a-zà-ú]/gi, ""); if (nm0.length < 3 && pend) addEx(pend, e); else if (nm0.length >= 3) addEx(nome, e); else if (cur && cur.exercicios.length) Object.assign(cur.exercicios[cur.exercicios.length - 1], e); pend = null; return }
+    // só o nome: se for exercício conhecido, entra; senão espera a próxima linha trazer as séries
+    const nm = nome.trim();
+    if (conhecido(nm)) { pend = null; addEx(nm, e) } else if (nm.length <= 60 && /^[A-Za-zÀ-ú]/.test(nm)) pend = nm; else pend = null;
   });
   return T.filter(t => t.exercicios.length);
 }
@@ -1080,9 +1095,10 @@ function lerLote(txt, nomeArq) {
   const L = String(txt || "").replace(/\r/g, "").split("\n"), blocos = []; let cur = null;
   L.forEach(l => { const t = l.trim(), m = t.match(CAB_AL) || t.match(/^#{1,3}\s+(.+)$/) || t.match(/^={3,}\s*(.+?)\s*={3,}$/); if (m && !/\d+\s*[xX×]\s*\d/.test(t)) { cur = { cab: m[1], linhas: [] }; blocos.push(cur) } else { if (!cur) { cur = { cab: "", linhas: [] }; blocos.push(cur) } cur.linhas.push(l) } });
   return blocos.map(b => { const ct = contatoDe(b.cab || ""), extra = b.linhas.join("\n"); let obj = ""; const om = extra.match(/objetivo\s*[:\-–]\s*(.+)/i); if (om) obj = om[1].trim();
-    if (!ct.email) { const e = extra.match(/\S+@\S+\.\S+/); if (e) ct.email = e[0].toLowerCase() } if (!ct.whatsapp) { const w = extra.match(/(?:whats|whatsapp|telefone|celular|fone)\s*[:\-–]?\s*(\+?[\d\s()-]{10,})/i); if (w) ct.whatsapp = w[1].replace(/[^\d+]/g, "") }
+    if (!ct.email) { const e = extra.match(/e-?mail\s*[:\-–]?\s*(\S+@\S+\.\S+)/i); if (e) ct.email = e[1].toLowerCase() } if (!ct.whatsapp) { const w = extra.match(/(?:whats|whatsapp|telefone|celular|fone)\s*[:\-–]?\s*(\+?[\d\s()-]{10,})/i); if (w) ct.whatsapp = w[1].replace(/[^\d+]/g, "") }
     const limpo = b.linhas.filter(l => !/^\s*(objetivo|e-?mail|whats|whatsapp|telefone|celular|fone|idade|peso|altura)\s*[:\-–]/i.test(l)).join("\n");
-    return { nome: ct.nome || (nomeArq || "").replace(/\.[a-z0-9]+$/i, "").replace(/[_-]+/g, " ").replace(/\b(treino|ficha|programa|pdf)\b/gi, "").replace(/\s{2,}/g, " ").trim(), email: ct.email, whatsapp: ct.whatsapp, objetivo: obj, treinos: lerTreino(limpo) } }).filter(a => a.treinos.length || a.nome);
+    let nome = ct.nome; if (!nome) { const cand = b.linhas.slice(0, 15).map(x => x.trim()).find(pareceNome); nome = cand || arqNome(nomeArq) }
+    return { nome, email: b.cab ? ct.email : "", whatsapp: b.cab ? ct.whatsapp : (ct.whatsapp && /(?:whats|telefone|celular|fone)/i.test(extra) ? ct.whatsapp : ""), objetivo: obj, treinos: lerTreino(limpo), deArq: !b.cab } }).filter(a => a.treinos.length || a.nome);
 }
 function lerPlanilhaTreinos(R) {
   const H = R[0].map(semAc), col = k => H.findIndex(h => k.some(x => h.includes(x))), c = { al: col(["aluno", "nome", "cliente"]), wa: col(["whats", "fone", "celular"]), em: col(["mail"]), ob: col(["objetivo"]), tr: col(["treino", "ficha", "dia", "divisao"]), ex: col(["exerc"]), se: col(["serie"]), re: col(["rep"]), ca: col(["carga", "peso"]), iv: col(["interv", "descanso", "pausa"]), me: col(["metod", "tecnica"]), os: col(["obs", "instru"]) };
@@ -1099,18 +1115,24 @@ async function pdfTexto(f) {
   for (let p = 1; p <= doc.numPages; p++) { const tc = await (await doc.getPage(p)).getTextContent(), rows = {}; tc.items.forEach(it => { if (!it.str.trim()) return; const y = Math.round(it.transform[5] / 3) * 3; (rows[y] = rows[y] || []).push(it) }); Object.keys(rows).map(Number).sort((a, b) => b - a).forEach(y => out.push(rows[y].sort((a, b) => a.transform[4] - b.transform[4]).map(i => i.str).join(" ").replace(/\s{2,}/g, " "))) }
   return out.join("\n");
 }
+const limpaTx = t => { let x = String(t || "").replace(/\u0000/g, "").replace(/[\u0001-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u200B-\u200F\u2028\u2029\uFEFF\uFFFD]/g, " "); if (x.toWellFormed) return x.toWellFormed().replace(/\uFFFD/g, ""); let o = ""; for (let k = 0; k < x.length; k++) { const c = x.charCodeAt(k); if (c >= 0xD800 && c <= 0xDBFF) { const n = x.charCodeAt(k + 1); if (n >= 0xDC00 && n <= 0xDFFF) { o += x[k] + x[k + 1]; k++ } } else if (!(c >= 0xDC00 && c <= 0xDFFF)) o += x[k] } return o };
+const limpaObj = o => typeof o === "string" ? limpaTx(o).replace(/\s{2,}/g, " ").trim() : Array.isArray(o) ? o.map(limpaObj) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, limpaObj(v)])) : o;
+const pareceNome = t => { t = String(t || "").trim(); if (t.length < 4 || t.length > 50 || /\d|@|:|treino|ficha|semana|s[ée]rie|exerc|carga|intervalo|personal|cref|data|p[áa]gina|www|http/i.test(t)) return false; const w = t.split(/\s+/); return w.length >= 2 && w.length <= 6 && w.every(x => /^[A-Za-zÀ-ú'.]+$/.test(x)) && w.filter(x => /^[A-ZÀ-Ú]/.test(x)).length >= 2 };
+const arqNome = n => { const b = String(n || "").replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[_-]+/g, " ").replace(/\b(treino|treinos|ficha|programa|pdf|download)\b/gi, "").replace(/\s{2,}/g, " ").trim(); return pareceNome(b) || (/^[A-Za-zÀ-ú ]{3,40}$/.test(b) && !/\./.test(b)) ? b : "" };
 async function lerEntrada(files, texto) {
   let A = [];
   for (const f of files || []) {
     let tx = "";
-    if (/\.pdf$/i.test(f.name)) tx = await pdfTexto(f);
+    if (/\.pdf$/i.test(f.name) || f.type === "application/pdf") tx = await pdfTexto(f);
     else if (/\.xlsx?$/i.test(f.name)) { tx = await lerArquivo(f); const R = lerTabela(tx), P = R.length > 1 && lerPlanilhaTreinos(R); if (P) { A = A.concat(P); continue } }
     else tx = await f.text();
+    tx = limpaTx(tx);
     if (/\.(csv|tsv)$/i.test(f.name)) { const R = lerTabela(tx), P = R.length > 1 && lerPlanilhaTreinos(R); if (P) { A = A.concat(P); continue } }
     const lote = lerLote(tx, f.name); if (lote.some(a => a.treinos.length)) A = A.concat(lote); else A = A.concat(lerAlunos(tx).map(a => Object.assign(a, { treinos: [] })));
   }
+  texto = limpaTx(texto);
   if (texto && texto.trim()) { const R = lerTabela(texto), P = R.length > 1 && R[0].length > 2 && lerPlanilhaTreinos(R); if (P) A = A.concat(P); else { const lote = lerLote(texto); if (lote.some(a => a.treinos.length)) A = A.concat(lote); else A = A.concat(lerAlunos(texto).map(a => Object.assign(a, { treinos: [] }))) } }
-  return A.map(a => { const ex = D.alunos.find(x => (a.email && x.email && x.email.toLowerCase() === a.email) || (a.whatsapp && x.whatsapp && x.whatsapp.replace(/\D/g, "").slice(-8) === a.whatsapp.replace(/\D/g, "").slice(-8)) || (a.nome && semAc(x.nome) === semAc(a.nome))); return Object.assign(a, { exId: ex ? ex.id : null, ok: !!a.nome && (!ex || a.treinos.length > 0) }) });
+  return limpaObj(A).map(a => { const ex = (a.nome && D.alunos.find(x => semAc(x.nome) === semAc(a.nome))) || (!a.deArq && D.alunos.find(x => (a.email && x.email && x.email.toLowerCase() === a.email) || (a.whatsapp && x.whatsapp && x.whatsapp.replace(/\D/g, "").length >= 10 && x.whatsapp.replace(/\D/g, "").slice(-9) === a.whatsapp.replace(/\D/g, "").slice(-9)))); return Object.assign(a, { exId: ex ? ex.id : null, ok: (!ex || a.treinos.length > 0) }) });
 }
 function modeloPlanilha() {
   const L = [["Aluno", "WhatsApp", "E-mail", "Objetivo", "Treino", "Exercício", "Séries", "Repetições", "Carga", "Intervalo", "Método", "Observação"], ["Marina Alves", "(71) 99999-0000", "marina@email.com", "Hipertrofia", "A - Glúteos", "Elevação pélvica", "4", "12-10-10-8", "40", "90", "Pirâmide", "Segure 1s no topo"], ["Marina Alves", "", "", "", "A - Glúteos", "Cadeira abdutora", "3", "15", "", "45", "Drop-set", ""], ["Marina Alves", "", "", "", "B - Costas", "Puxada frontal", "4", "10-12", "", "60", "", ""], ["João Lima", "(71) 98888-1111", "", "Emagrecimento", "A - Full body", "Agachamento goblet", "3", "12", "12", "60", "", ""]];
@@ -1131,7 +1153,7 @@ function vImport() {
   h += `<div class="stats"><div class="stat"><b>${sel.length}</b><span>alunos</span></div><div class="stat"><b>${nT}</b><span>treinos</span></div><div class="stat"><b>${nN}</b><span>novos no app</span></div></div>`;
   h += `<p class="sub" style="margin:0 4px 8px">Confira e ajuste os nomes se precisar. Toque em um aluno para ver os treinos.</p>`;
   L.forEach((a, i) => { const nEx = a.treinos.reduce((t, x) => t + x.exercicios.length, 0);
-    h += `<div class="card" style="padding:12px 14px"><div style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-impok="${i}" ${a.ok ? "checked" : ""} style="width:22px;height:22px;margin:0;flex:none;accent-color:var(--ac)" aria-label="Importar ${esc(a.nome)}"><input data-impn="${i}" value="${esc(a.nome)}" placeholder="Nome do aluno" style="margin:0;flex:1;font-weight:700"></div><p class="sub" style="margin:6px 0 0 32px">${a.exId ? `<span class="fbad wn">já está no app</span> ${a.treinos.length ? "os treinos serão adicionados a ele" : "nada a importar"}` : `<span class="fbad ok">novo aluno</span>`} ${[a.whatsapp, a.email, a.objetivo].filter(Boolean).map(esc).join(" · ")}</p>${a.treinos.length ? `<details style="margin:8px 0 0 32px"><summary class="sub" style="cursor:pointer">${a.treinos.length} treino${a.treinos.length > 1 ? "s" : ""} · ${nEx} exercícios</summary>${a.treinos.map((t, k) => `<div style="margin-top:8px"><b style="font-size:14px">${String.fromCharCode(65 + k)} · ${esc(t.grupo)}</b>${t.exercicios.map(e => `<div class="kv" style="padding:4px 0"><span style="color:var(--ink);font-size:14px">${gifId(e.n) || vurl(e.n) ? "🎬 " : ""}${esc(e.n)}</span><b style="font-weight:600;font-size:12px">${esc(resumo(e))}</b></div>`).join("")}</div>`).join("")}</details>` : ""}</div>` });
+    h += `<div class="card" style="padding:12px 14px"><div style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-impok="${i}" ${a.ok ? "checked" : ""} style="width:22px;height:22px;margin:0;flex:none;accent-color:var(--ac)" aria-label="Importar ${esc(a.nome)}"><input data-impn="${i}" value="${esc(a.nome)}" placeholder="Digite o nome do aluno" style="margin:0;flex:1;font-weight:700"></div><p class="sub" style="margin:6px 0 0 32px">${!a.nome.trim() ? `<span class="fbad bd">digite o nome do aluno</span> ` : ""}${a.exId ? `<span class="fbad wn">já está no app</span> os treinos vão para <b>${esc((alunoById(a.exId) || {}).nome || "")}</b> · <button class="lnk" data-a="impdesv" data-i="${i}" style="padding:0">não é ele</button>` : `<span class="fbad ok">novo aluno</span>`} ${[a.whatsapp, a.email, a.objetivo].filter(Boolean).map(esc).join(" · ")}</p>${a.treinos.length ? `<details style="margin:8px 0 0 32px"><summary class="sub" style="cursor:pointer">${a.treinos.length} treino${a.treinos.length > 1 ? "s" : ""} · ${nEx} exercícios</summary>${a.treinos.map((t, k) => `<div style="margin-top:8px"><b style="font-size:14px">${String.fromCharCode(65 + k)} · ${esc(t.grupo)}</b>${t.exercicios.map(e => `<div class="kv" style="padding:4px 0"><span style="color:var(--ink);font-size:14px">${gifId(e.n) || vurl(e.n) ? "🎬 " : ""}${esc(e.n)}</span><b style="font-weight:600;font-size:12px">${esc(resumo(e))}</b></div>`).join("")}</div>`).join("")}</details>` : ""}</div>` });
   h += `<div class="card"><b>Vencimento dos alunos novos</b><select id="impv" style="margin-top:8px"><option value="30">Daqui a 30 dias</option><option value="0">Hoje</option><option value="">Sem vencimento</option></select></div>`;
   return h + `<button class="btn" data-a="impsalvar"${sel.length ? "" : " disabled"}>Importar ${sel.length} aluno${sel.length === 1 ? "" : "s"} e ${nT} treino${nT === 1 ? "" : "s"}</button><button class="btn alt" data-a="impzera">Começar de novo</button>`;
 }
@@ -1881,9 +1903,11 @@ async function A(act, t) {
     case "importar": S.imp = null; S.impLendo = ""; return go("importar");
     case "impmodelo": modeloPlanilha(); return toast("Planilha modelo baixada");
     case "impzera": S.imp = null; S.impTx = ""; return render();
+    case "impdesv": { const a = S.imp[+d.i]; a.exId = null; a.ok = true; return keep() }
     case "impgo": { S.impTx = val("imptxL"); if (!S.impTx.trim()) return toast("Cole o texto primeiro"); S.impLendo = "o texto"; render(); try { const A = await lerEntrada([], S.impTx); S.impLendo = ""; if (!A.length) { render(); return toast("Não encontrei alunos nem treinos. Confira o texto.") } S.imp = A } catch (e) { S.impLendo = ""; toast("Não consegui ler. Tente de novo.") } window.scrollTo(0, 0); return render() }
     case "impsalvar": {
-      const L = (S.imp || []).filter(a => a.ok && a.nome.trim()), pad = val("impv"), vp = pad === "" ? null : new Date(Date.now() + (+pad) * 864e5).toISOString().slice(0, 10); if (!L.length) return;
+      if ((S.imp || []).some(a => a.ok && !a.nome.trim() && !a.exId)) return toast("Digite o nome de todos os alunos marcados");
+      S.imp = limpaObj(S.imp); const L = (S.imp || []).filter(a => a.ok && (a.nome.trim() || a.exId)), pad = val("impv"), vp = pad === "" ? null : new Date(Date.now() + (+pad) * 864e5).toISOString().slice(0, 10); if (!L.length) return;
       S.impLendo = "e salvando"; render(); let nA = 0, nT = 0;
       try {
         const novos = L.filter(a => !a.exId);
@@ -2120,7 +2144,7 @@ document.addEventListener("click", ev => {
   A(t.dataset.a, t).catch(e => console.error(e));
 });
 document.addEventListener("input", ev => {
-  if (ev.target.dataset && ev.target.dataset.impn !== undefined) { S.imp[+ev.target.dataset.impn].nome = ev.target.value; return }
+  if (ev.target.dataset && ev.target.dataset.impn !== undefined) { const a = S.imp[+ev.target.dataset.impn]; a.nome = ev.target.value; return }
   { const t0 = ev.target;
     if (t0.dataset && t0.dataset.fsr !== undefined) { const e = D.treinos.find(z => z.id === S.ft).exercicios[+t0.dataset.fsr], v = t0.value.trim(), m = v.match(/^(\d+)\s*[xX×]\s*(.+)$/); if (m) { e.s = +m[1]; e.r = m[2].trim() } else { e.r = v; if (/^\d+(-\d+){2,}$/.test(v)) e.s = v.split("-").length } const sm = t0.closest(".fx").querySelector(".fn small"); if (sm) sm.textContent = resumo(e); fSave(); return }
     if (t0.id === "fori") { D.treinos.find(z => z.id === S.ft).orientacoes = t0.value; fSave(); return }
@@ -2137,6 +2161,7 @@ document.addEventListener("input", ev => {
   if (t.dataset.ef !== undefined) { const x = D.treinos.find(z => z.id === S.ft).exercicios[+t.dataset.ef]; x[t.dataset.k] = t.dataset.k === "i" ? (parseInt(t.value) || null) : t.value }
 });
 document.addEventListener("change", async ev => {
+  if (ev.target.dataset && ev.target.dataset.impn !== undefined) { const a = S.imp[+ev.target.dataset.impn], ex = D.alunos.find(x => semAc(x.nome) === semAc(a.nome)); a.exId = ex ? ex.id : null; return keep() }
   if (ev.target.dataset && ev.target.dataset.impok !== undefined) { S.imp[+ev.target.dataset.impok].ok = ev.target.checked; return keep() }
   if (ev.target.id === "impfs" && ev.target.files.length) { const fs = [...ev.target.files]; S.impLendo = fs.length > 1 ? fs.length + " arquivos" : "o arquivo"; render(); try { const A = await lerEntrada(fs, ""); S.impLendo = ""; if (!A.length) { render(); return toast("Não encontrei alunos nem treinos nesses arquivos.") } S.imp = (S.imp || []).concat(A) } catch (e) { S.impLendo = ""; toast("Não consegui ler algum arquivo. Se for PDF escaneado (foto), cole o texto.") } return render() }
   if (ev.target.dataset && ev.target.dataset.impa !== undefined) { const a = S.impA[+ev.target.dataset.impa]; a.ok = ev.target.checked; return keep() }
