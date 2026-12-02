@@ -51,7 +51,7 @@ nav button{flex:1;min-height:60px;border:0;background:transparent;color:var(--mu
 .fi{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fi b{flex:1;min-width:120px}.fi input{width:56px;text-align:center;padding:8px 4px;margin:0}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:528px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}#toast.on{opacity:1}
 #vid{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}#vid.on{display:flex}.vbox{background:var(--sf);border-radius:14px;padding:14px;width:100%;max-width:520px}.vbox video{width:100%;border-radius:10px;margin-top:8px;background:#000}
-.av img{width:100%;height:100%;border-radius:50%;object-fit:cover}.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}.thumbs img{width:96px;height:128px;object-fit:cover;border-radius:10px;background:var(--line);flex:none}
+.av{position:relative;overflow:hidden}.av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}.thumbs img{width:96px;height:128px;object-fit:cover;border-radius:10px;background:var(--line);flex:none}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.chart{width:100%;height:auto;margin-top:6px}.chart text{fill:var(--mute);font:11px system-ui}
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:baseline}
 .donut{display:flex;align-items:center;gap:18px}.donut svg{width:132px;height:132px;flex:none}.donut b{font-size:22px}
@@ -85,6 +85,7 @@ html[data-t="light"]{--bg:#F3F3F3;--sf:#fff;--ink:#0A0A0A;--mute:#5E5E5E;--line:
 a.vth.vs{background:linear-gradient(135deg,#222,#7A0A1B);text-decoration:none;aspect-ratio:auto;padding:14px}a.vth.vs span{position:static;display:block;text-align:center;font-size:15px;font-weight:700}.vth span{font-weight:700;font-size:18px}
 .avl{position:relative;display:block;width:96px;height:96px;cursor:pointer}.avl .av{overflow:hidden}.camb{position:absolute;right:-2px;bottom:-2px;background:var(--ac);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:15px;border:2px solid var(--bg)}
 #off{position:fixed;left:0;right:0;top:0;z-index:99;background:#111;color:#fff;text-align:center;font-size:12px;font-weight:600;padding:5px 8px;border-bottom:2px solid var(--ac)}#off[hidden]{display:none}
+.fx{padding:0;overflow:hidden}.fxh{display:flex;align-items:center;gap:10px;padding:14px 14px}.fxh .dg{touch-action:none;cursor:grab;font-size:20px;color:var(--mute);padding:4px 2px;user-select:none;-webkit-user-select:none}.fxh input[type=checkbox]{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ac)}.fxh .fn{flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}.fxh .fn b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fxh .fn small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.fxh .chv{border:0;background:none;color:var(--mute);font-size:18px;padding:4px 6px;cursor:pointer;transition:transform .2s}.fx.op .chv{transform:rotate(180deg)}.fxb{padding:0 14px 14px;border-top:1px solid var(--line)}.fxb .gif{max-width:260px;margin:12px auto 0}.f3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-top:12px}.f3 label,.f2 label{font-size:12px;color:var(--mute);margin:0 0 4px;display:block;font-weight:600}.f3 input,.f2 input,.f2 select{margin:0;width:100%}.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fxa{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.fxa .mini{flex:1;text-align:center;min-width:120px}.fx.drag{opacity:.6;outline:2px dashed var(--ac)}.fsum{display:flex;gap:8px;flex-wrap:wrap}.fsum span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}.fsum b{margin-left:6px}.fbar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin:0 0 12px}.fbar .btn{margin:0}.pk{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;padding:10px 0;cursor:pointer}.pk .gif{width:56px;flex:none;margin:0}.pk:last-child{border-bottom:0}.prs{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;border-radius:12px;padding:12px 14px;margin:0 0 8px;cursor:pointer;text-align:left}.prs small{color:var(--mute)}.fsel{position:sticky;top:8px;z-index:5;background:var(--ac);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}.fsel button{border:0;background:#fff3;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
 .mvb{display:flex;flex-direction:column;gap:2px}.mvb button{border:1px solid var(--line);background:var(--sf);border-radius:8px;font-size:15px;line-height:1;padding:7px 11px;min-height:0;cursor:pointer;color:var(--ink)}.mvb button:disabled{opacity:.3}
 @media print{#hd,#nv,.no-print,.back,#off,#tmr,#toast{display:none!important}body,html{background:#fff!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.pthero,.stat{break-inside:avoid}}
 
@@ -1011,13 +1012,76 @@ function vEditProg() {
   return `<button class="back" data-a="go" data-v="detalhe">‹ Voltar</button><h1>Editar periodização</h1><div class="card"><label for="gn">Nome</label><input id="gn" value="${esc(p.nome)}"><label for="gi">Início</label><input id="gi" type="date" value="${esc(p.inicio || "")}"><label for="gf">Fim</label><input id="gf" type="date" value="${esc(p.fim || "")}"><label for="go">Objetivo</label><select id="go">${opts(["Hipertrofia", "Emagrecimento", "Condicionamento", "Saúde e mobilidade"], p.objetivo)}</select><label for="gl">Nível</label><select id="gl">${opts(["Iniciante", "Intermediário", "Avançado"], p.nivel)}</select><label for="gt">Orientações gerais</label><textarea id="gt">${esc(p.orientacoes || "")}</textarea></div><button class="btn" data-a="saveprog">Salvar periodização</button>`;
 }
 function vNovoTreino() { return `<button class="back" data-a="go" data-v="detalhe">‹ Voltar</button><h1>Adicionar treino</h1><div class="card"><label for="tg">Grupo muscular</label><input id="tg" placeholder="Ex.: Quadríceps" autocomplete="off"><label for="tt">Orientações gerais</label><textarea id="tt"></textarea></div><button class="btn" data-a="savetreino">Salvar treino</button>` }
-function vFichaT() {
-  const t = D.treinos.find(x => x.id === S.ft); if (!t) return vAlunos(); const ex = t.exercicios || [];
-  let h = `<button class="back" data-a="go" data-v="detalhe">‹ Voltar</button><h1>Ficha do treino</h1><p class="sub">${esc(t.grupo)}</p>`;
-  if (!ex.length) h += `<p class="empty">Nenhum exercício ainda.</p>`;
-  ex.forEach((e, i) => { h += `<div class="card fi"><b>${esc(e.n)}</b><input data-es="${i}" inputmode="numeric" value="${esc(e.s)}" aria-label="Séries"><span>×</span><input data-er="${i}" inputmode="numeric" value="${esc(e.r)}" aria-label="Repetições"><label class="mini" style="position:relative;overflow:hidden">${vurl(e.n) ? "Vídeo ✓" : "Anexar vídeo"}<input type="file" accept="video/*" data-up="${esc(e.n)}" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;min-height:0;cursor:pointer"></label>${ytBtn(e.n)}<span class="mvb"><button data-a="exmv" data-i="${i}" data-d="-1" aria-label="Subir"${i ? "" : " disabled"}>↑</button><button data-a="exmv" data-i="${i}" data-d="1" aria-label="Descer"${i < ex.length - 1 ? "" : " disabled"}>↓</button></span><button class="x" data-a="erm" data-i="${i}" aria-label="Remover ${esc(e.n)}">×</button><details class="pd"${e.c || e.i || (e.m && e.m !== "Normal") || e.o || e.k ? " open" : ""}><summary>Carga, intervalo, método e técnica${presc(e) ? ` <small>${presc(e)}</small>` : ""}</summary><div class="grid2"><div><label>Carga sugerida</label><input data-ef="${i}" data-k="c" placeholder="Ex.: 20 kg" value="${esc(e.c || "")}"></div><div><label>Intervalo (seg)</label><input data-ef="${i}" data-k="i" inputmode="numeric" placeholder="60" value="${esc(e.i || "")}"></div><div><label>Método</label><select data-ef="${i}" data-k="m">${METODOS.map(m => `<option${(e.m || "Normal") === m ? " selected" : ""}>${m}</option>`).join("")}</select></div><div><label>Cadência</label><input data-ef="${i}" data-k="k" placeholder="Ex.: 2-0-2" value="${esc(e.k || "")}"></div></div><label>Observação técnica</label><input data-ef="${i}" data-k="o" placeholder="Ex.: desça até 90°, cotovelos fechados" value="${esc(e.o || "")}"></details></div>` });
-  return h + `<div class="card"><div class="row"><select id="grp">${Object.keys(LIB).map(g => `<option>${esc(g)}</option>`).join("")}</select><select id="exs"></select></div><input id="exn" placeholder="ou digite outro exercício"><button class="btn alt" data-a="addex">Adicionar exercício</button></div><button class="btn" data-a="savef">Salvar ficha</button>`;
+const PRESETS0 = [
+  { nome: "Hipertrofia 4x10-12", s: 4, r: "10-12", i: 60, m: "Normal" },
+  { nome: "Hipertrofia 3x12", s: 3, r: "12", i: 60, m: "Normal" },
+  { nome: "Força 4x6-8", s: 4, r: "6-8", i: 90, m: "Normal" },
+  { nome: "Pirâmide 12-10-8-8", s: 4, r: "12-10-8-8", i: 75, m: "Pirâmide crescente", o: "Aumente a carga a cada série" },
+  { nome: "Drop-set 3x12", s: 3, r: "12", i: 60, m: "Drop-set", o: "Na última série, reduza 30% da carga e vá até a falha" },
+  { nome: "Rest-pause 3x10", s: 3, r: "10", i: 60, m: "Rest-pause", o: "Na última série: falha, 15s de pausa e mais repetições" },
+  { nome: "Bi-set 3x12", s: 3, r: "12", i: 0, m: "Bi-set", o: "Faça junto com o próximo exercício, sem descanso" },
+  { nome: "Resistência 3x15-20", s: 3, r: "15-20", i: 45, m: "Normal" },
+  { nome: "Abdômen 3x15", s: 3, r: "15", i: 30, m: "Normal" },
+  { nome: "Isometria 3x40s", s: 3, r: "40 seg", i: 30, m: "Isometria" }
+];
+const presetsAll = () => [...((D.me && D.me.presets) || []).map(p => Object.assign({ meu: 1 }, p)), ...PRESETS0];
+const sr = e => (e.s ? e.s + "x" : "") + (e.r || "");
+const resumo = e => [sr(e), e.c ? e.c + (/kg/i.test(e.c) ? "" : " kg") : "", e.i ? e.i + "s" : "", e.m && e.m !== "Normal" ? e.m : ""].filter(Boolean).join(" · ");
+const grpDe = n => { const k = Object.keys(LIB).find(g => LIB[g].includes(n)); return k || "Outros" };
+const nSer = e => parseInt(e.s) || (String(e.r || "").split("-").length > 2 ? String(e.r).split("-").length : 0);
+let fTimer = null;
+function fSave(now) {
+  clearTimeout(fTimer); const go2 = async () => { const t = D.treinos.find(x => x.id === S.ft); if (!t) return; const { error } = await sb.from("treinos").update({ exercicios: t.exercicios, orientacoes: t.orientacoes || null }).eq("id", t.id); S.fsv = error ? "erro" : "ok"; const el = $("#fsv"); if (el) el.textContent = error ? "⚠ Não salvou, tente de novo" : "✓ Salvo"; };
+  S.fsv = "..."; const el = $("#fsv"); if (el) el.textContent = "Salvando…"; if (now) return go2(); fTimer = setTimeout(go2, 700);
 }
+function vFichaT() {
+  const t = D.treinos.find(x => x.id === S.ft); if (!t) return vAlunos(); const ex = t.exercicios || (t.exercicios = []);
+  S.fop = S.fop || {}; S.fsl = S.fsl || [];
+  if (S.fpk) return vPicker(t);
+  if (S.fps) return vPresets(t);
+  let h = `<button class="back" data-a="fdone">‹ Voltar</button><div class="exh" style="align-items:flex-end"><div><h1 style="margin:0">${esc(t.grupo)}</h1><p class="sub" style="margin:4px 0 0">${ex.length} exercício${ex.length === 1 ? "" : "s"} · <span id="fsv">${S.fsv === "ok" ? "✓ Salvo" : "Salva sozinha"}</span></p></div></div>`;
+  const vol = {}; ex.forEach(e => { const g = grpDe(e.n); vol[g] = (vol[g] || 0) + nSer(e) });
+  if (ex.length) h += `<div class="card"><b style="font-size:13px;color:var(--mute)">SÉRIES POR GRUPO</b><div class="fsum" style="margin-top:8px">${Object.entries(vol).map(([g, n]) => `<span>${esc(g)}<b>${n}</b></span>`).join("")}</div></div>`;
+  h += `<details class="card"${t.orientacoes ? "" : ""}><summary><b>Orientações gerais</b>${t.orientacoes ? `<small style="display:block;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.orientacoes)}</small>` : ""}</summary><textarea id="fori" placeholder="Ex.: aqueça 5 min na esteira antes de começar" style="margin-top:10px">${esc(t.orientacoes || "")}</textarea></details>`;
+  if (S.fsl.length) h += `<div class="fsel"><span>${S.fsl.length} selecionado${S.fsl.length > 1 ? "s" : ""}</span><span style="display:flex;gap:6px"><button data-a="fpsopen">Aplicar preset</button><button data-a="fselx">✕</button></span></div>`;
+  h += `<div class="fbar"><button class="btn alt" data-a="fpsopen">Presets</button><button class="btn" data-a="fpk">+ Adicionar exercício</button></div>`;
+  if (!ex.length) return h + `<p class="empty">Nenhum exercício ainda. Toque em "Adicionar exercício".</p>`;
+  const all = ex.length && ex.every((_, i) => S.fop[i]);
+  h += `<div class="exh" style="margin:0 0 8px"><b style="font-size:13px;color:var(--mute)">ARRASTE ≡ PARA REORDENAR</b><button class="lnk" data-a="fall">${all ? "Recolher todos ▴" : "Expandir todos ▾"}</button></div><div id="flist">`;
+  ex.forEach((e, i) => {
+    const op = !!S.fop[i], vu = vurl(e.n);
+    h += `<div class="card fx${op ? " op" : ""}" data-fi="${i}"><div class="fxh"><span class="dg" data-dg="${i}" aria-label="Arrastar para reordenar">≡</span><input type="checkbox" data-fs="${i}" ${S.fsl.includes(i) ? "checked" : ""} aria-label="Selecionar ${esc(e.n)}"><button class="fn" data-a="fop" data-i="${i}"><b>${esc(e.n)}</b><small>${esc(resumo(e)) || "Toque para prescrever"}</small></button><button class="chv" data-a="fop" data-i="${i}" aria-label="${op ? "Recolher" : "Expandir"}">⌄</button></div>`;
+    if (op) h += `<div class="fxb">${gifHtml(e.n)}<div class="f3"><div><label>Série/rep</label><input data-fsr="${i}" value="${esc(sr(e))}" placeholder="4x10-12"></div><div><label>Carga</label><input data-ef="${i}" data-k="c" value="${esc(e.c || "")}" placeholder="kg"></div><div><label>Intervalo</label><input data-ef="${i}" data-k="i" inputmode="numeric" value="${esc(e.i || "")}" placeholder="seg"></div></div>
+<details style="margin-top:10px"><summary style="color:var(--mute);font-size:14px">Método, cadência e observação${e.m && e.m !== "Normal" ? " · " + esc(e.m) : ""}</summary><div class="f2"><div><label>Método</label><select data-ef="${i}" data-k="m">${METODOS.map(m => `<option${(e.m || "Normal") === m ? " selected" : ""}>${m}</option>`).join("")}</select></div><div><label>Cadência</label><input data-ef="${i}" data-k="k" placeholder="2-0-2" value="${esc(e.k || "")}"></div></div><label style="font-size:12px;color:var(--mute);margin:8px 0 4px;display:block;font-weight:600">Observação técnica</label><input data-ef="${i}" data-k="o" placeholder="Ex.: desça até 90°" value="${esc(e.o || "")}" style="margin:0"></details>
+<div class="fxa"><button class="mini" data-a="fpone" data-i="${i}">Aplicar preset</button><button class="mini" data-a="fpsave" data-i="${i}">Salvar como preset</button><label class="mini ${vu ? "f" : ""}" style="position:relative;overflow:hidden">${vu ? "Vídeo ✓" : "Anexar vídeo"}<input type="file" accept="video/*" data-up="${esc(e.n)}" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;min-height:0;cursor:pointer"></label>${ytBtn(e.n)}<button class="mini" data-a="fdup" data-i="${i}">Duplicar</button><button class="mini" data-a="erm" data-i="${i}" style="color:#e5484d">🗑 Remover</button></div></div>`;
+    h += `</div>`;
+  });
+  return h + `</div><button class="btn" data-a="fdone" style="margin-top:6px">Concluir</button>`;
+}
+function vPicker(t) {
+  const q = (S.fq || "").toLowerCase(), g = S.fg || "", L = [];
+  Object.keys(LIB).forEach(k => { if (g && g !== k) return; LIB[k].forEach(n => { if (!q || n.toLowerCase().includes(q)) L.push([k, n]) }) });
+  let h = `<button class="back" data-a="fpkx">‹ Voltar para a ficha</button><h1>Adicionar exercício</h1><p class="sub">Toque para adicionar. Pode adicionar vários.</p><input id="fq" placeholder="🔎 Buscar exercício" value="${esc(S.fq || "")}" autocomplete="off"><div class="chips wrapc" style="margin:8px 0 10px"><button class="chip" data-a="fg" data-g="" aria-pressed="${!g}">Todos</button>${Object.keys(LIB).map(k => `<button class="chip" data-a="fg" data-g="${esc(k)}" aria-pressed="${g === k}">${esc(k)}</button>`).join("")}</div><div class="card">`;
+  if (!L.length) h += `<p class="empty" style="margin:0">Nada encontrado.</p>`;
+  L.slice(0, 120).forEach(([k, n]) => { const qt = (t.exercicios || []).filter(e => e.n === n).length; h += `<button class="pk" data-a="fadd" data-n="${esc(n)}">${gifId(n) ? `<span class="gif">${gifHtml(n).replace(/<span class="gl">.*?<\/span>/, "").replace(/^<div class="gif"[^>]*>|<\/div>$/g, "")}</span>` : `<span class="lic">🏋️</span>`}<span style="flex:1"><b>${esc(n)}</b><small style="display:block;color:var(--mute)">${esc(k)}</small></span>${qt ? `<span class="tag ok">✓ ${qt}</span>` : `<span style="font-size:22px;color:var(--ac)">+</span>`}</button>` });
+  h += `</div>`;
+  if (q && !L.length) h += `<button class="btn alt" data-a="fadd" data-n="${esc(S.fq)}">+ Adicionar "${esc(S.fq)}"</button>`;
+  return h;
+}
+function vPresets(t) {
+  const alvo = S.fps === "one" ? [S.fpi] : S.fsl.length ? S.fsl : (t.exercicios || []).map((_, i) => i), P = presetsAll();
+  let h = `<button class="back" data-a="fpsx">‹ Voltar para a ficha</button><h1>Presets</h1><p class="sub">Aplicar em ${alvo.length === (t.exercicios || []).length && S.fps !== "one" ? "todos os exercícios" : alvo.length === 1 ? `"${esc((t.exercicios[alvo[0]] || {}).n || "")}"` : alvo.length + " exercícios selecionados"}. Dica: marque ☐ os exercícios na ficha para aplicar só neles.</p>`;
+  P.forEach((p, k) => { h += `<div style="display:flex;gap:6px;align-items:stretch"><button class="prs" data-a="fpapply" data-k="${k}"><span><b>${esc(p.nome)}</b><br><small>${esc(resumo(p))}${p.o ? " · " + esc(p.o) : ""}</small></span><span style="color:var(--ac);font-weight:700">Aplicar</span></button>${p.meu ? `<button class="x" data-a="fpdel" data-k="${k}" aria-label="Apagar preset" style="margin-bottom:8px">×</button>` : ""}</div>` });
+  return h;
+}
+// arrastar para reordenar (toque e mouse)
+(function () {
+  let st = null;
+  document.addEventListener("pointerdown", ev => { const hd = ev.target.closest && ev.target.closest("[data-dg]"); if (!hd || S.view !== "fichat") return; ev.preventDefault(); const card = hd.closest(".fx"); st = { from: +hd.dataset.dg, card, over: +hd.dataset.dg }; card.classList.add("drag"); try { hd.setPointerCapture(ev.pointerId) } catch (e) { } });
+  document.addEventListener("pointermove", ev => { if (!st) return; ev.preventDefault(); const el = document.elementFromPoint(ev.clientX, ev.clientY), c = el && el.closest && el.closest(".fx"); if (c && c !== st.card) { const list = $("#flist"), r = c.getBoundingClientRect(), after = ev.clientY > r.top + r.height / 2; list.insertBefore(st.card, after ? c.nextSibling : c) } const y = ev.clientY; if (y < 80) window.scrollBy(0, -12); else if (y > innerHeight - 120) window.scrollBy(0, 12) }, { passive: false });
+  const end = () => { if (!st) return; const t = D.treinos.find(x => x.id === S.ft), cards = [...document.querySelectorAll("#flist .fx")], ord = cards.map(c => +c.dataset.fi); st.card.classList.remove("drag"); st = null; if (!t || ord.every((v, k) => v === k)) return; const oldOp = S.fop; t.exercicios = ord.map(k => t.exercicios[k]); S.fop = {}; ord.forEach((k, n) => { if (oldOp[k]) S.fop[n] = 1 }); S.fsl = []; fSave(); keep() };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+})();
 function vEvo() {
   const t = D.treinos.find(x => x.id === S.ft); if (!t) return vAlunos(); const hh = execDe(t).slice(-8), mx = Math.max(1, ...hh.map(x => +x.volume || 0));
   let h = `<button class="back" data-a="go" data-v="detalhe">‹ Voltar</button><h1>Evolução</h1><p class="sub">${esc(t.grupo)}. Volume de cada execução (carga × repetições).</p>`;
@@ -1515,13 +1579,28 @@ async function A(act, t) {
     case "reord": S.reord = !S.reord; return render();
     case "mv": { const ts = treinosDe(alunoById(S.sel)), i = +d.i, j = i + +d.d; if (j < 0 || j >= ts.length) return; await Promise.all([sb.from("treinos").update({ ordem: j }).eq("id", ts[i].id), sb.from("treinos").update({ ordem: i }).eq("id", ts[j].id)]); await loadPro(); return render() }
     case "rmt": await run(sb.from("treinos").delete().eq("id", d.id)); await loadPro(); return render();
-    case "fichat": S.ft = d.id; return go("fichat");
+    case "fichat": S.ft = d.id; S.fop = {}; S.fsl = []; S.fpk = 0; S.fps = 0; S.fsv = ""; return go("fichat");
     case "evo": S.ft = d.id; return go("evo");
     case "fbs": S.ft = d.id; { const ids = execDe(D.treinos.find(x => x.id === d.id)).filter(e => !e.lido).map(e => e.id); if (ids.length) { await sb.from("execucoes").update({ lido: true }).in("id", ids); await loadPro() } } return go("fbs");
     case "runpro": S.runT = "pro"; return startRun(D.treinos.find(x => x.id === d.id));
     case "runal": S.runT = "aluno"; return startRun(D.treinos.find(x => x.id === d.id));
+    case "fop": { S.fop = S.fop || {}; if (S.fop[d.i]) delete S.fop[d.i]; else S.fop[d.i] = 1; return keep() }
+    case "fall": { const t = D.treinos.find(x => x.id === S.ft), n = (t.exercicios || []).length, all = n && [...Array(n).keys()].every(k => S.fop[k]); S.fop = {}; if (!all) for (let k = 0; k < n; k++) S.fop[k] = 1; return keep() }
+    case "fpk": S.fpk = 1; S.fq = ""; S.fg = ""; window.scrollTo(0, 0); return render();
+    case "fpkx": S.fpk = 0; return render();
+    case "fg": S.fg = d.g; return keep();
+    case "fadd": { const t = D.treinos.find(x => x.id === S.ft); t.exercicios = [...(t.exercicios || []), { n: d.n, s: 3, r: "12", i: 60, m: "Normal" }]; fSave(); toast("✓ " + d.n + " adicionado"); return keep() }
+    case "fdup": { const t = D.treinos.find(x => x.id === S.ft), i = +d.i; t.exercicios.splice(i + 1, 0, JSON.parse(JSON.stringify(t.exercicios[i]))); S.fop = {}; S.fop[i + 1] = 1; fSave(); return keep() }
+    case "fpsopen": S.fps = "sel"; window.scrollTo(0, 0); return render();
+    case "fpone": S.fps = "one"; S.fpi = +d.i; window.scrollTo(0, 0); return render();
+    case "fpsx": S.fps = 0; return render();
+    case "fselx": S.fsl = []; return keep();
+    case "fpapply": { const t = D.treinos.find(x => x.id === S.ft), p = presetsAll()[+d.k], alvo = S.fps === "one" ? [S.fpi] : S.fsl.length ? S.fsl : t.exercicios.map((_, i) => i); alvo.forEach(i => { const e = t.exercicios[i]; if (!e) return; Object.assign(e, { s: p.s, r: p.r, i: p.i, m: p.m || "Normal" }); if (p.o) e.o = p.o; else if (p.m === "Normal") delete e.o }); S.fps = 0; S.fsl = []; fSave(); toast(`Preset aplicado em ${alvo.length} exercício${alvo.length > 1 ? "s" : ""}`); return render() }
+    case "fpsave": { const t = D.treinos.find(x => x.id === S.ft), e = t.exercicios[+d.i], nome = prompt("Nome do preset:", resumo(e)); if (!nome) return; const p = { nome, s: e.s, r: e.r, i: e.i, m: e.m || "Normal" }; if (e.o) p.o = e.o; const L = [p, ...((D.me.presets) || [])]; D.me = await run(sb.from("personals").update({ presets: L }).eq("id", D.me.id).select().single()); return toast("Preset salvo") }
+    case "fpdel": { const p = presetsAll()[+d.k]; if (!p || !p.meu || !confirm(`Apagar o preset "${p.nome}"?`)) return; const L = (D.me.presets || []).filter(x => x.nome !== p.nome); D.me = await run(sb.from("personals").update({ presets: L }).eq("id", D.me.id).select().single()); return render() }
+    case "fdone": { clearTimeout(fTimer); await fSave(true); S.fop = {}; S.fsl = []; S.fpk = 0; S.fps = 0; return go("detalhe") }
     case "addex": { const t = D.treinos.find(x => x.id === S.ft), ex = [...(t.exercicios || []), { n: val("exn") || $("#exs").value, s: 3, r: 12 }]; await run(sb.from("treinos").update({ exercicios: ex }).eq("id", t.id)); await loadPro(); return render() }
-    case "erm": { const t = D.treinos.find(x => x.id === S.ft), ex = (t.exercicios || []).filter((_, i) => i !== +d.i); await run(sb.from("treinos").update({ exercicios: ex }).eq("id", t.id)); await loadPro(); return render() }
+    case "erm": { const t = D.treinos.find(x => x.id === S.ft); if (!confirm("Remover " + ((t.exercicios[+d.i] || {}).n || "exercício") + "?")) return; t.exercicios = (t.exercicios || []).filter((_, i) => i !== +d.i); S.fop = {}; S.fsl = []; fSave(); return keep() }
     case "exmv": { const t = D.treinos.find(x => x.id === S.ft), i = +d.i, j = i + +d.d, ex = t.exercicios; if (j < 0 || j >= ex.length) return; [ex[i], ex[j]] = [ex[j], ex[i]]; return keep() }
     case "dup": { S.dupid = d.id; const t = D.treinos.find(x => x.id === d.id); $("#vbody").innerHTML = `<h3>Copiar treino</h3><p class="sub">${esc(t.grupo)} · ${(t.exercicios || []).length} exercícios. Escolha para quem copiar (pode ser o mesmo aluno).</p><label for="dpa">Aluno</label><select id="dpa">${D.alunos.map(a => `<option value="${a.id}"${a.id === t.aluno_id ? " selected" : ""}>${esc(a.nome)}</option>`).join("")}</select><button class="btn" data-a="dupsave">Copiar treino</button>`; $("#vid").classList.add("on"); return }
     case "dupsave": { const t = D.treinos.find(x => x.id === S.dupid), b = alunoById(val("dpa")), pr = b && perDe(b); if (!b) return; if (!pr) return toast("Esse aluno ainda não tem periodização. Crie uma antes."); await run(sb.from("treinos").insert({ aluno_id: b.id, periodizacao_id: pr.id, ordem: treinosDe(b).length, grupo: t.grupo + (b.id === t.aluno_id ? " (cópia)" : ""), orientacoes: t.orientacoes || "", exercicios: JSON.parse(JSON.stringify(t.exercicios || [])) })); $("#vid").classList.remove("on"); await loadPro(); toast("Treino copiado para " + b.nome.split(" ")[0]); return keep() }
@@ -1687,6 +1766,12 @@ document.addEventListener("click", ev => {
   A(t.dataset.a, t).catch(e => console.error(e));
 });
 document.addEventListener("input", ev => {
+  { const t0 = ev.target;
+    if (t0.dataset && t0.dataset.fsr !== undefined) { const e = D.treinos.find(z => z.id === S.ft).exercicios[+t0.dataset.fsr], v = t0.value.trim(), m = v.match(/^(\d+)\s*[xX×]\s*(.+)$/); if (m) { e.s = +m[1]; e.r = m[2].trim() } else { e.r = v; if (/^\d+(-\d+){2,}$/.test(v)) e.s = v.split("-").length } const sm = t0.closest(".fx").querySelector(".fn small"); if (sm) sm.textContent = resumo(e); fSave(); return }
+    if (t0.id === "fori") { D.treinos.find(z => z.id === S.ft).orientacoes = t0.value; fSave(); return }
+    if (t0.id === "fq") { S.fq = t0.value; const pos = t0.selectionStart; render(); const n = $("#fq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos) } catch (e) { } } return }
+    if (t0.dataset && t0.dataset.ef !== undefined && S.view === "fichat") { const e = D.treinos.find(z => z.id === S.ft).exercicios[+t0.dataset.ef]; e[t0.dataset.k] = t0.dataset.k === "i" ? (parseInt(t0.value) || "") : t0.value; const sm = t0.closest(".fx").querySelector(".fn small"); if (sm) sm.textContent = resumo(e); fSave(); return }
+  }
   const t = ev.target;
   if (t.dataset.c !== undefined && S.w) S.w[+t.dataset.c].c = t.value;
   if (t.dataset.ob !== undefined && S.w) S.w[+t.dataset.ob].o = t.value;
@@ -1699,7 +1784,8 @@ document.addEventListener("input", ev => {
 document.addEventListener("change", async ev => {
   if (ev.target.id === "cex") { S.cc = Object.assign({}, S.cc, { ex: ev.target.value, w: val("cw2"), r: val("cr2") }); return keep() }
   const t = ev.target;
-  if (t.dataset.ef !== undefined) { const x = D.treinos.find(z => z.id === S.ft).exercicios[+t.dataset.ef]; x[t.dataset.k] = t.value; return }
+  if (t.dataset.ef !== undefined) { const x = D.treinos.find(z => z.id === S.ft).exercicios[+t.dataset.ef]; x[t.dataset.k] = t.dataset.k === "i" ? (parseInt(t.value) || "") : t.value; fSave(); return }
+  if (t.dataset.fs !== undefined) { const i = +t.dataset.fs; S.fsl = S.fsl || []; S.fsl = t.checked ? [...new Set([...S.fsl, i])] : S.fsl.filter(k => k !== i); return keep() }
   if (t.id === "grp") fillEx();
   if (t.dataset.upf !== undefined) {
     const f = t.files[0]; if (!f) return; toast("Enviando foto..."); const b = await comprimir(f), eu = S.role === "aluno", pid = eu ? D.pers.id : D.me.id, path = `${pid}/${eu ? "aluno-" + D.aluno.id : "foto"}-${Date.now()}.jpg`, up = await sb.storage.from("marca").upload(path, b, { contentType: "image/jpeg" }); if (up.error) return toast("Não foi possível enviar a foto.");
