@@ -185,7 +185,7 @@ const SUPABASE_KEY = "sb_publishable_0V7fEaNGcK9f1lRyKHfKpg_IFgikdCm";
 const SITE = location.origin + location.pathname; // endereço onde o app foi publicado
 // ===========================================================================================
 
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage } });
 const $ = s => document.querySelector(s), app = $("#app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast = t => { const e = $("#toast"); e.textContent = t; e.className = "on"; clearTimeout(toast.h); toast.h = setTimeout(() => e.className = "", 2800) };
@@ -400,6 +400,8 @@ function vAvisos() {
 // ---------- assinatura do personal ----------
 const PLANOS = [{ id: "mensal", n: "Mensal", p: 50, m: 1 }, { id: "tri", n: "Trimestral", p: 140, m: 3 }, { id: "sem", n: "Semestral", p: 260, m: 6 }];
 const mv = a => +a.valor > 0 ? +a.valor : (+D.me.mensalidade || 0);
+// preço do período: aluno com valor próprio = valor x meses; senão pacotes do personal
+const precoPer = (a, p, n) => { const m = +a.valor > 0 ? +a.valor : (+(p && p.mensalidade) || 0), pk = +a.valor > 0 ? 0 : n === 3 ? +(p && p.preco_tri) || 0 : n === 6 ? +(p && p.preco_sem) || 0 : 0; return pk > 0 ? pk : m * n };
 const PLANOS_A = ["Mensal", "Trimestral", "Semestral", "Consultoria online", "Personalizado"];
 function metaFatCard(rc) { const mf = +D.me.meta_fat || 0; return `<div class="card"><div class="exh"><b>Meta do mês</b><span>${mf ? money(rc) + " de " + money(mf) : "não definida"}</span></div>${mf ? `<div class="bar"><i style="width:${Math.min(100, Math.round(rc / mf * 100))}%"></i></div><p class="sub" style="margin:4px 0 0">${rc >= mf ? "Meta batida! 🎉" : "Faltam " + money(mf - rc)}</p>` : ""}<div class="row"><input id="mf" inputmode="decimal" placeholder="Meta de faturamento (R$)" value="${mf || ""}"><button class="mini f" style="flex:none" data-a="savemeta2">Salvar</button></div></div>` }
 const money = v => "R$ " + v.toFixed(2).replace(".", ",");
@@ -756,7 +758,7 @@ function resumoAval(l) {
 }
 
 // ---------- navegação ----------
-function go(v, o) { if (v === "calc" && S.view !== "treino") S.calcBack = "perfil"; S.anedit = false; S.an = null; if (v === "plano") S.mpok = false; if (v === "notif") { S.nsent = null; S.nt = null } if (v === "aval" && S.view !== "novaaval" && S.view !== "aval") S.avt = null; Object.assign(S, o || {}); S.view = v; render() }
+function go(v, o) { if (v === "calc" && S.view !== "treino") S.calcBack = "perfil"; S.anedit = false; S.an = null; if (v === "plano") S.mpok = false; if (v === "notif") { S.nsent = null; S.nt = null } if (v === "aval" && S.view !== "novaaval" && S.view !== "aval") S.avt = null; Object.assign(S, o || {}); S.view = v; render(); if (rtPend && RT_SAFE.includes(v)) rtLater() }
 const keep = () => { const y = window.scrollY; render(); window.scrollTo(0, y) };
 const NIC = {home:`<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>`,chart:`<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>`,cal:`<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>`,user:`<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>`,users:`<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .7 3.2 2.3 3.8 5"/>`};
 function render() {
@@ -806,8 +808,54 @@ async function entrar() {
       go("aluno")
     }
   } catch (e) { if (!navigator.onLine && offlineBoot()) return; throw e }
-  flushOut().catch(() => {}); subRealtime();
+  flushOut().catch(() => {}); subRealtime(); if (!rtOn2) { rtOn2 = true; subRealtimeAll() }
 }
+let rtOn2 = false;
+
+// mantém logado: se falhar ao abrir (internet fraca, token renovando), tenta de novo em vez de deslogar
+async function entrarSeguro(t = 0) {
+  try { await entrar() }
+  catch (e) {
+    const { data } = await sb.auth.getSession().catch(() => ({ data: {} }));
+    if (!data || !data.session) return go("boas");
+    if (t === 0) offlineBoot();
+    if (t < 4) { await sb.auth.refreshSession().catch(() => { }); return setTimeout(() => entrarSeguro(t + 1), 1500 * (t + 1)) }
+    if (!S.role) go("boas");
+  }
+}
+// ---------- atualização em tempo real ----------
+const RT_TAB = ["alunos", "execucoes", "anamneses", "agenda", "pagamentos", "resgates", "leads", "avaliacoes", "notificacoes", "treinos", "periodizacoes", "mural", "mural_reacoes", "atividades", "humor", "metas", "dietas", "personals", "bonus", "desafios", "premios", "agua"];
+const RT_SAFE = ["inicio", "alunos", "detalhe", "upd", "agenda", "perfil", "aluno", "agendaA", "retencao", "evo", "evoa", "msgs", "mural", "pontos", "avisos", "notif", "relat", "fbc", "plano", "ativ"];
+let rtT = null, rtPend = false, rtBusy = false;
+const rtLater = () => { clearTimeout(rtT); rtT = setTimeout(syncAll, 900) };
+async function syncAll() {
+  if (!S.role || !navigator.onLine || rtBusy) return;
+  const el = document.activeElement, editando = el && /INPUT|TEXTAREA|SELECT/.test(el.tagName) && el.type !== "checkbox";
+  const sujo = [...app.querySelectorAll("input,textarea")].some(x => !/checkbox|radio|file|range/.test(x.type) && x.value !== x.defaultValue);
+  if (!RT_SAFE.includes(S.view) || editando || sujo) { rtPend = true; return }
+  rtBusy = true; rtPend = false;
+  try {
+    if (S.role === "pro") {
+      const antes = new Set(D.alunos.map(a => a.id)), lead0 = D.leads.length; await loadPro();
+      const novos = D.alunos.filter(a => !antes.has(a.id));
+      if (novos.length) toast("🎉 Novo aluno: " + novos[0].nome.split(" ")[0]); else if (D.leads.length > lead0) toast("📥 Novo interessado pelo link");
+    } else await loadAluno();
+    keep();
+  } catch (e) { } finally { rtBusy = false }
+}
+function subRealtimeAll() {
+  try {
+    const ch = sb.channel("tk-sync");
+    RT_TAB.forEach(t => ch.on("postgres_changes", { event: "*", schema: "public", table: t }, rtLater));
+    ch.subscribe();
+  } catch (e) { }
+}
+// ao voltar para o app (tela desbloqueada, troca de aba) atualiza na hora
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.role) { sb.auth.getSession().catch(() => { }); rtLater() } });
+window.addEventListener("focus", () => { if (S.role) rtLater() });
+window.addEventListener("online", () => { if (S.role) rtLater() });
+// garantia: confere a cada 30s se a tela está aberta
+setInterval(() => { if (S.role && !document.hidden) syncAll() }, 30000);
 
 // ---------- link público de cadastro ----------
 async function vPubLoad() {
@@ -1009,7 +1057,7 @@ function vEvoA() {
   const a = D.aluno;
   return `<h1>Minha evolução</h1><p class="sub">Sua constância, conquistas, peso, medidas e fotos.</p>` + (a ? streakCard(a.id) + calCard(a.id) + medalhasCard(a) + `<button class="btn" style="margin:0 0 12px" data-a="go" data-v="novaaval">➕ Registrar peso, medidas ou fotos</button>` + metaCard(a.id) + recordesCard(a.id) : "") + listaAval(D.aval, false);
 }
-function vEditPerfil() { const m = D.me; return `<button class="back" data-a="go" data-v="perfil">‹ Voltar</button><h1>Editar perfil</h1><div class="card"><label for="pn">Nome</label><input id="pn" value="${esc(m.nome)}"><label for="pw">WhatsApp</label><input id="pw" type="tel" value="${esc(m.whatsapp || "")}"><label for="pi">Instagram</label><input id="pi" value="${esc(m.instagram || "")}"><label for="pr">Recado para os alunos (aparece no início do app deles)</label><textarea id="pr" placeholder="Ex.: Semana de foco total! Bebam água e durmam bem 💪">${esc(m.recado || "")}</textarea><label for="px">Chave Pix (para os alunos pagarem)</label><input id="px" value="${esc(m.pix || "")}" placeholder="CPF, e-mail, telefone ou chave aleatória"><label class="chk" style="display:flex;gap:10px;align-items:center;margin:12px 0 4px"><input id="pmp" type="checkbox" style="width:auto" ${m.mp_ativo ? "checked" : ""}> Receber por Pix do Mercado Pago (baixa automática)</label><p class="sub" style="margin:0 0 6px">O aluno paga no app e o vencimento é renovado sozinho.</p><label for="pm">Mensalidade padrão (R$)</label><input id="pm" inputmode="decimal" value="${esc(m.mensalidade)}"><label>Logo (aparece no topo do app)</label><input type="file" accept="image/*" data-upm="logo"><label>Sua foto</label><input type="file" accept="image/*" data-upm="foto"></div><button class="btn" data-a="saveperfil">Salvar perfil</button>` }
+function vEditPerfil() { const m = D.me; return `<button class="back" data-a="go" data-v="perfil">‹ Voltar</button><h1>Editar perfil</h1><div class="card"><label for="pn">Nome</label><input id="pn" value="${esc(m.nome)}"><label for="pw">WhatsApp</label><input id="pw" type="tel" value="${esc(m.whatsapp || "")}"><label for="pi">Instagram</label><input id="pi" value="${esc(m.instagram || "")}"><label for="pr">Recado para os alunos (aparece no início do app deles)</label><textarea id="pr" placeholder="Ex.: Semana de foco total! Bebam água e durmam bem 💪">${esc(m.recado || "")}</textarea><label for="px">Chave Pix (para os alunos pagarem)</label><input id="px" value="${esc(m.pix || "")}" placeholder="CPF, e-mail, telefone ou chave aleatória"><label class="chk" style="display:flex;gap:10px;align-items:center;margin:12px 0 4px"><input id="pmp" type="checkbox" style="width:auto" ${m.mp_ativo ? "checked" : ""}> Receber por Pix do Mercado Pago (baixa automática)</label><p class="sub" style="margin:0 0 6px">O aluno paga no app e o vencimento é renovado sozinho.</p><label for="pm">Mensalidade padrão (R$)</label><input id="pm" inputmode="decimal" value="${esc(m.mensalidade)}"><div class="grid2"><div><label for="ptri">Trimestral (R$)</label><input id="ptri" inputmode="decimal" value="${esc(m.preco_tri || "")}" placeholder="3x mensal"></div><div><label for="psem">Semestral (R$)</label><input id="psem" inputmode="decimal" value="${esc(m.preco_sem || "")}" placeholder="6x mensal"></div></div><label>Logo (aparece no topo do app)</label><input type="file" accept="image/*" data-upm="logo"><label>Sua foto</label><input type="file" accept="image/*" data-upm="foto"></div><button class="btn" data-a="saveperfil">Salvar perfil</button>` }
 
 
 // ---------- melhorias do aluno ----------
@@ -1092,7 +1140,7 @@ function mpCard(val0) {
   const brl = v => "R$ " + (+v).toFixed(2).replace(".", ","), c = S.mpc, nm = S.mpm || 1;
   if (S.mpok) return `<div class="card" style="text-align:center"><div style="font-size:42px">✅</div><b>Pagamento confirmado!</b><p class="sub" style="margin:6px 0 0">Seu plano foi renovado${D.aluno.vencimento ? " até " + br(D.aluno.vencimento) : ""}.</p></div>`;
   if (c) return `<div class="card" style="text-align:center"><b>Pix de ${brl(c.valor)}</b><p class="sub" style="margin:6px 0 10px">Escaneie o QR Code ou copie o código no app do seu banco.</p>${c.qr_img ? `<img alt="QR Code Pix" src="data:image/png;base64,${c.qr_img}" style="width:220px;max-width:100%;background:#fff;padding:8px;border-radius:12px">` : ""}<div class="pixk" style="font-size:12px;font-weight:500;text-align:left;margin-top:10px">${esc(c.qr || "")}</div><button class="btn" data-a="mpcopy">Copiar código Pix</button><p class="sub" style="margin:10px 0 6px">⏳ Aguardando pagamento… a confirmação é automática.</p><button class="btn alt" data-a="mpcheck">Já paguei</button><button class="mini" data-a="mpcancel" style="margin-top:8px">Voltar</button></div>`;
-  return `<div class="card"><b>Pagar agora pelo app</b><p class="sub" style="margin:6px 0 10px">Pix com confirmação automática. Não precisa mandar comprovante.</p><div class="chips">${[1, 3, 6].map(n => `<button class="chip" data-a="mpm" data-n="${n}" aria-pressed="${nm === n}">${n} ${n > 1 ? "meses" : "mês"}</button>`).join("")}</div><div class="kv"><span>Total</span><b>${val0 ? brl(val0 * nm) : "-"}</b></div><button class="btn" data-a="mpgerar"${val0 ? "" : " disabled"}>Gerar Pix</button></div>`;
+  return `<div class="card"><b>Pagar agora pelo app</b><p class="sub" style="margin:6px 0 10px">Pix com confirmação automática. Não precisa mandar comprovante.</p><div class="chips">${[1, 3, 6].map(n => `<button class="chip" data-a="mpm" data-n="${n}" aria-pressed="${nm === n}">${n} ${n > 1 ? "meses" : "mês"}</button>`).join("")}</div><div class="kv"><span>Total</span><b>${val0 ? brl(precoPer(D.aluno, D.pers, nm)) + (nm > 1 ? `<small style="display:block;font-weight:400;color:var(--mute);text-align:right">${brl(precoPer(D.aluno, D.pers, nm) / nm)}/mês</small>` : "") : "-"}</b></div><button class="btn" data-a="mpgerar"${val0 ? "" : " disabled"}>Gerar Pix</button></div>`;
 }
 async function mpCall(body) {
   const { data, error } = await sb.functions.invoke("mercadopago", { body });
@@ -1188,10 +1236,19 @@ const PRESC = { "Emagrecimento": { s: 3, r: "15", i: 45, card: 1 }, "Estética e
 function gerarTreinos(g) {
   const pr = PRESC[g.obj] || PRESC["Estética e hipertrofia"], adj = g.niv === "Iniciante" ? -1 : g.niv === "Avançado" ? 1 : 0, pick = (l, n) => l.slice().sort(() => Math.random() - .5).slice(0, n);
   return SPLITS[g.div].map(([nome, mix]) => {
-    const ex = []; Object.entries(mix).forEach(([grp, n]) => pick(LIB[grp], n).forEach(x => ex.push({ n: x, s: Math.max(2, pr.s + adj), r: grp === "Core" ? "15" : pr.r, i: pr.i, m: "Normal" })));
-    if (g.niv === "Avançado" && ex.length > 1) ex[ex.length - 2].m = "Drop-set";
+    const av = g.niv === "Avançado", ex = [];
+    Object.entries(mix).forEach(([grp, n]) => pick(LIB[grp], av && n >= 2 ? n + 1 : n).forEach(x => ex.push({ n: x, s: grp === "Core" ? 3 : av ? 4 : Math.max(2, pr.s + adj), r: grp === "Core" || grp === "Panturrilha" ? "15" : av && pr.r === "10" ? "10-12" : pr.r, i: pr.i, m: "Normal", g: grp })));
+    if (av && ex.length > 3) {
+      const n = ex.length;
+      Object.assign(ex[0], { m: "Pirâmide crescente", r: "12-10-10-8", o: "Aumente a carga a cada série" });
+      let bk = -1; for (let k = n - 2; k >= 2; k--) if (ex[k].g === ex[k + 1].g && !/Core|Panturrilha/.test(ex[k].g)) { bk = k; break }
+      if (n >= 7 && bk > 0) { Object.assign(ex[bk], { m: "Bi-set", i: 0, o: "Bi-set com o próximo exercício: sem descanso entre os dois" }); ex[bk + 1].m = "Bi-set" }
+      const dk = [...Array(n).keys()].reverse().find(k => k > 1 && ex[k].m === "Normal" && !/Core|Panturrilha/.test(ex[k].g)); if (dk != null) Object.assign(ex[dk], { m: "Drop-set", o: "Na última série, reduza 30% da carga e vá até a falha" });
+      const rp = ex.find((e, k) => k > 0 && e.m === "Normal"); if (rp) Object.assign(rp, { m: "Rest-pause", o: "Na última série: falha, 15s de pausa e mais repetições" });
+    }
     if (pr.card) ex.push({ n: pick(LIB.Cardio, 1)[0], s: 1, r: g.obj === "Emagrecimento" ? "20 min" : "15 min", i: 0, m: "Normal", o: "Intensidade moderada, conseguindo conversar" });
-    return { grupo: nome, orientacoes: `${g.obj} · nível ${g.niv.toLowerCase()}`, exercicios: ex };
+    ex.forEach(e => delete e.g);
+    return { grupo: nome, orientacoes: `${g.obj} · nível ${g.niv.toLowerCase()}${av ? " · 4x10-12, pirâmide, bi-set, drop-set e rest-pause" : ""}`, exercicios: ex };
   });
 }
 function vGerar() {
@@ -1437,7 +1494,7 @@ async function A(act, t) {
     case "savef": { const t = D.treinos.find(x => x.id === S.ft); await run(sb.from("treinos").update({ exercicios: t.exercicios }).eq("id", t.id)); toast("Ficha salva"); return go("detalhe") }
     case "addag": { if (!val("gd")) return toast("Escolha data e hora"); await run(sb.from("agenda").insert({ personal_id: D.me.id, aluno_id: val("ga"), inicio: new Date(val("gd") + "T" + (val("gt") || "09:00")).toISOString(), obs: val("go2") || null })); await loadPro(); toast("Horário marcado"); return render() }
     case "delag": await run(sb.from("agenda").delete().eq("id", d.id)); await loadPro(); return render();
-    case "saveperfil": { if (!val("pn")) return toast("Digite seu nome"); D.me = await run(sb.from("personals").update({ nome: val("pn"), whatsapp: val("pw"), instagram: val("pi"), mensalidade: parseFloat(val("pm").replace(",", ".")) || 150, recado: val("pr") || null, pix: val("px") || null, mp_ativo: !!($("#pmp") && $("#pmp").checked) }).eq("id", D.me.id).select().single()); toast("Perfil salvo"); return go("perfil") }
+    case "saveperfil": { if (!val("pn")) return toast("Digite seu nome"); D.me = await run(sb.from("personals").update({ nome: val("pn"), whatsapp: val("pw"), instagram: val("pi"), mensalidade: parseFloat(val("pm").replace(",", ".")) || 150, recado: val("pr") || null, pix: val("px") || null, mp_ativo: !!($("#pmp") && $("#pmp").checked), preco_tri: parseFloat(val("ptri").replace(",", ".")) || null, preco_sem: parseFloat(val("psem").replace(",", ".")) || null }).eq("id", D.me.id).select().single()); toast("Perfil salvo"); return go("perfil") }
     case "set": { const e = S.w[+d.i]; e.d[+d.j] = !e.d[+d.j]; if (e.d[+d.j]) S.tm = { fim: Date.now() + ((e.p && +e.p.i) || S.rest || 60) * 1000 }; const y = scrollY; render(); scrollTo(0, y); return }
     case "stop": return go(S.runT === "pro" ? "detalhe" : "aluno");
     case "video": { const u = vurl(d.n), yt = ytId(u); $("#vbody").innerHTML = `<h3>${esc(d.n)}</h3>` + (yt ? `<iframe src="https://www.youtube.com/embed/${yt}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000"></iframe>` : `<video src="${esc(u)}" controls playsinline autoplay loop></video>`); $("#vid").classList.add("on"); return }
@@ -1475,7 +1532,7 @@ async function A(act, t) {
     case "pagou": {
       const a = alunoById(d.id || val("fa")), n = S.fm || 1, m = +D.me.mensalidade || 0; if (!a) return;
       const b = a.vencimento && dias(a.vencimento) > 0 ? new Date(a.vencimento + "T00:00:00") : new Date(); b.setDate(b.getDate() + 30 * n);
-      await run(sb.from("pagamentos").insert({ aluno_id: a.id, valor: mv(a) * n, pago_em: hoje(), meses: n })); await run(sb.from("alunos").update({ vencimento: ymdL(b) }).eq("id", a.id)); await loadPro(); toast("Pagamento registrado. Novo vencimento: " + br(ymdL(b))); return keep();
+      await run(sb.from("pagamentos").insert({ aluno_id: a.id, valor: precoPer(a, D.me, n), pago_em: hoje(), meses: n })); await run(sb.from("alunos").update({ vencimento: ymdL(b) }).eq("id", a.id)); await loadPro(); toast("Pagamento registrado. Novo vencimento: " + br(ymdL(b))); return keep();
     }
     case "delmodelo": if (!confirm("Excluir este modelo?")) return; await run(sb.from("modelos").delete().eq("id", d.id)); await loadPro(); return keep();
     case "modelodealuno": {
@@ -1637,7 +1694,7 @@ document.addEventListener("change", async ev => {
   let data; try { data = (await sb.auth.getSession()).data } catch (e) { data = { session: null } }
   if (REC) { S.recov = true; return go("senha") }
   if (!navigator.onLine && offlineBoot()) return;
-  if (data.session) entrar().catch(() => go("boas")); else go("boas");
+  if (data.session) entrarSeguro(); else go("boas");
 })();
 </script>
 </body>
