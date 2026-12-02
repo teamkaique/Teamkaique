@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A0A0A">
-<title>Team Kaique</title>
+<title>Pulso</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Team Kaique">
+<meta name="apple-mobile-web-app-title" content="Pulso">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 :root{--bg:#F3F3F3;--sf:#fff;--ink:#0A0A0A;--mute:#5E5E5E;--line:#DCDCDC;--ac:#D90429;--ok:#12805C;--okb:#DDF3EA;--wn:#8A5A00;--wnb:#FFEBC2;--bd:#B3261E;--bdb:#FBDAD7}
@@ -139,6 +139,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 html{--ac2:color-mix(in srgb,var(--ac) 52%,#000);--ac3:color-mix(in srgb,var(--ac) 38%,#0D0D0F);--ac4:color-mix(in srgb,var(--ac) 16%,#0D0D0F)}
 html.flat #app .card:not(.hero):not(.instd):not(.qgrid):not(.stats){background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding-left:2px!important;padding-right:2px!important}html.flat #app .card.list{border-bottom:0!important}html.flat #app .card.qgrid,html.flat #app .stile,html.flat #app .stat{background:none!important;border:1px solid var(--line)!important;box-shadow:none!important}html.flat #app .sheet .card{background:var(--bg)!important;border-radius:14px!important;border:0!important}
 .sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.sw button{width:42px;height:42px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 2px #0003}.sw button[aria-pressed="true"]{border-color:var(--ink)}.sw label{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--line);position:relative;overflow:hidden;cursor:pointer;font-size:18px}.sw label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.lyt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.lyt button{border:2px solid var(--line);background:var(--bg);color:inherit;font:inherit;border-radius:14px;padding:10px;cursor:pointer;text-align:center}.lyt button[aria-pressed="true"]{border-color:var(--ac)}.lyt i{display:block;height:9px;border-radius:5px;background:var(--line);margin:5px 0}.lyt .bk i{height:18px;background:var(--sf);border:1px solid var(--line)}.lyt .fl i{height:2px;margin:12px 0}.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.tg:last-child{border-bottom:0}.tg input{-webkit-appearance:none;appearance:none;flex:none;width:50px;height:30px;min-height:0;margin:0;padding:0;border:0;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .2s}.tg input::before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .2s}.tg input:checked{background:var(--ac)}.tg input:checked::before{transform:translateX(20px)}.tg span small{display:block;color:var(--mute);font-size:13px}
+.hdlogo{display:block;margin:2px auto;height:66px;max-width:82%;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}[data-t="light"] .hdlogo{filter:none}.assin{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;z-index:31;font-size:10px;letter-spacing:.04em;color:var(--mute);opacity:.38;pointer-events:none;font-weight:500}.assinb{display:block;margin-top:22px;font-size:11px;color:var(--mute);opacity:.45;letter-spacing:.04em}.plogo{margin:0 auto 4px}@media print{.assin{display:none}}
 .presc{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--ink);background:var(--bg);padding:6px 10px;border-radius:10px;display:inline-block}.wrapb{white-space:normal!important}.wrapc{flex-wrap:wrap;overflow:visible}
 .pdfh{display:flex;justify-content:space-between;gap:10px;border-bottom:3px solid var(--ac);padding-bottom:10px;margin-bottom:12px}.pdfh b{display:block;font-size:17px}.pdfh span{font-size:12px;color:var(--mute)}.pdfn{font-size:17px}
 .pdftb{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.pdftb th{text-align:left;font-size:11px;color:var(--mute);text-transform:uppercase;padding:6px 4px;border-bottom:1px solid var(--line)}.pdftb td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}.pdftb small{color:var(--mute)}
@@ -183,7 +184,7 @@ html[data-t="dark"] .tiles .tile{background:radial-gradient(120% 120% at 100% 0%
 </style>
 </head>
 <body>
-<header id="hd"><b>TEAM KAIQUE</b></header>
+<header id="hd"><b>PULSO</b></header><span class="assin" aria-hidden="true">@teamkaique</span>
 <main id="app"></main>
 <nav id="nv" aria-label="Navegação" hidden></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -464,7 +465,7 @@ function vAssin() {
 
 // ---------- pontos ----------
 const NIVEIS = [["Bronze", 0], ["Prata", 300], ["Ouro", 800], ["Black", 1500]];
-const PREMIOS_SUG = [["Avaliação física grátis", 150], ["Aula extra", 250], ["R$ 20 de desconto na mensalidade", 400], ["Camiseta Team Kaique", 800]];
+const PREMIOS_SUG = [["Avaliação física grátis", 150], ["Aula extra", 250], ["R$ 20 de desconto na mensalidade", 400], ["Camiseta do seu personal", 800]];
 const wkOf = ds => { const d = new Date(ds + "T00:00:00"); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") };
 function pontosDe(a) {
   const ex = D.exec.filter(e => e.aluno_id === a.id), it = [], nT = Math.max(1, D.treinos.filter(t => t.aluno_id === a.id).length);
@@ -514,7 +515,7 @@ function vPontosPro() {
   } else if (t === "premios") {
     if (!D.premios.length) h += `<div class="card center"><p class="sub">Nenhum prêmio cadastrado.</p><button class="btn" data-a="premiossug">Adicionar prêmios sugeridos</button></div>`;
     D.premios.slice().sort((x, y) => x.custo - y.custo).forEach(x => { h += `<div class="card stu"><div class="ic">🎁</div><div class="n"><b>${esc(x.nome)}</b><span>${x.custo} pontos</span></div><button class="x" data-a="delpremio" data-id="${x.id}" aria-label="Remover prêmio">×</button></div>` });
-    h += `<h2>Novo prêmio</h2><div class="card"><label for="pn2">Nome do prêmio</label><input id="pn2" placeholder="Ex.: Garrafa Team Kaique"><label for="pc">Custo em pontos</label><input id="pc" inputmode="numeric" placeholder="300"><button class="btn" data-a="addpremio">Adicionar prêmio</button></div>`;
+    h += `<h2>Novo prêmio</h2><div class="card"><label for="pn2">Nome do prêmio</label><input id="pn2" placeholder="Ex.: Garrafa com sua marca"><label for="pc">Custo em pontos</label><input id="pc" inputmode="numeric" placeholder="300"><button class="btn" data-a="addpremio">Adicionar prêmio</button></div>`;
   } else {
     const L = D.resg.slice().sort((x, y) => (x.status === "entregue") - (y.status === "entregue") || y.criado_em.localeCompare(x.criado_em)).slice(0, 20);
     if (!L.length) h += `<p class="empty">Nenhum resgate ainda.</p>`;
@@ -596,7 +597,7 @@ function vDesafios() {
 const urlOk = l => /^https?:\/\//.test(l) ? l : "https://" + l;
 function vParceiros() {
   const pro = S.role !== "aluno";
-  let h = `<button class="back" data-a="go" data-v="${pro ? "inicio" : "perfil"}">‹ Voltar</button><h1>Parceiros</h1><p class="sub">${pro ? "Descontos de lojas e marcas parceiras para os seus alunos." : "Descontos exclusivos para alunos Team Kaique."}</p>`;
+  let h = `<button class="back" data-a="go" data-v="${pro ? "inicio" : "perfil"}">‹ Voltar</button><h1>Parceiros</h1><p class="sub">${pro ? "Descontos de lojas e marcas parceiras para os seus alunos." : "Descontos exclusivos para alunos do seu personal."}</p>`;
   if (!D.parc.length) h += `<p class="empty">${pro ? "Nenhum parceiro cadastrado." : "Seu personal ainda vai cadastrar os parceiros."}</p>`;
   D.parc.forEach(p => { h += `<div class="card"><div class="exh"><b>${esc(p.nome)}</b>${pro ? `<button class="x" data-a="delparc" data-id="${p.id}" aria-label="Remover parceiro">×</button>` : ""}</div><p style="margin:6px 0 0">${esc(p.descricao || "")}</p>${p.cupom ? `<div class="lbox" style="margin-top:10px">Cupom: <b>${esc(p.cupom)}</b></div>` : ""}<div class="row" style="flex-wrap:wrap">${p.cupom ? `<button class="mini f" data-a="copy" data-t="${esc(p.cupom)}">Copiar cupom</button>` : ""}${p.link ? `<a class="mini" target="_blank" rel="noopener" href="${esc(urlOk(p.link))}">Abrir</a>` : ""}</div></div>` });
   if (pro) h += `<h2>Novo parceiro</h2><div class="card"><label for="qn">Nome</label><input id="qn" placeholder="Ex.: Max Suplementos"><label for="qd">Benefício</label><input id="qd" placeholder="Ex.: 10% de desconto em suplementos"><label for="qc">Cupom</label><input id="qc" placeholder="TEAMKAIQUE10"><label for="ql">Link ou Instagram</label><input id="ql" placeholder="instagram.com/loja"><button class="btn" data-a="addparc">Adicionar parceiro</button></div>`;
@@ -718,7 +719,7 @@ function vRelat() {
   const es = ex.filter(x => x.esforco), me = es.length ? (es.reduce((s, x) => s + x.esforco, 0) / es.length).toFixed(1).replace(".", ",") : "-";
   const av = D.aval.filter(x => x.aluno_id === a.id && x.peso != null).sort((x, y) => x.data.localeCompare(y.data)), avM = av.filter(x => x.data >= ini && x.data <= fim), P = pontosDe(a), rec = recordes(a.id).slice(0, 3), f1 = a.nome.split(" ")[0];
   const veredito = ex.length >= 12 ? "Mês excelente! Constância de campeão. 🔥" : ex.length >= 6 ? "Bom mês! Dá para subir ainda mais a frequência. 💪" : "Mês abaixo do ideal. Vamos ajustar a rotina juntos para o próximo.";
-  const txt = `📊 Relatório de ${mes} - ${a.nome}\n\n🏋️ Treinos: ${ex.length} (${dt} dias)\n🏃 Atividades livres: ${at.length} (${min} min)\n${pp != null ? "📅 Presença na agenda: " + pp + "%\n" : ""}${avM.length ? "⚖️ Peso: " + avM[0].peso + " kg" + (avM.length > 1 ? " → " + avM[avM.length - 1].peso + " kg" : "") + "\n" : ""}⭐ Pontos: ${P.total} (nível ${P.nivel})\n\n${veredito}\n\nTeam Kaique`;
+  const txt = `📊 Relatório de ${mes} - ${a.nome}\n\n🏋️ Treinos: ${ex.length} (${dt} dias)\n🏃 Atividades livres: ${at.length} (${min} min)\n${pp != null ? "📅 Presença na agenda: " + pp + "%\n" : ""}${avM.length ? "⚖️ Peso: " + avM[0].peso + " kg" + (avM.length > 1 ? " → " + avM[avM.length - 1].peso + " kg" : "") + "\n" : ""}⭐ Pontos: ${P.total} (nível ${P.nivel})\n\n${veredito}\n\n${(D.me && D.me.nome) || "Seu personal"}`;
   let h = `<button class="back" data-a="go" data-v="${pro ? "detalhe" : "aluno"}">‹ Voltar</button><h1>Relatório do mês</h1><button class="mini f no-print" style="margin-bottom:10px" data-a="imprimir">📄 Salvar em PDF</button><div class="chips no-print">${["Este mês", "Mês passado"].map((t, i) => `<button class="chip" data-a="rm" data-n="${i}" aria-pressed="${rm === i}">${t}</button>`).join("")}</div>`;
   h += `<div class="pthero"><span style="opacity:.8">${mes.charAt(0).toUpperCase() + mes.slice(1)}</span><b style="font-size:34px">${esc(a.nome)}</b><span>${veredito}</span></div>`;
   h += `<div class="stats" style="margin-top:10px"><div class="stat"><b>${ex.length}</b><span>treinos</span></div><div class="stat"><b>${dt}</b><span>dias treinados</span></div><div class="stat"><b>${pp == null ? "-" : pp + "%"}</b><span>presença</span></div></div><div class="stats" style="margin-top:8px"><div class="stat"><b>${min}</b><span>min de atividade livre</span></div><div class="stat"><b>${me}</b><span>esforço médio</span></div><div class="stat"><b>${P.total}</b><span>pontos (${P.nivel})</span></div></div>`;
@@ -856,7 +857,7 @@ function vPersonalizar() {
   let h = `<button class="back" data-a="go" data-v="perfil">‹ Voltar</button><h1>Personalizar app</h1><p class="sub">Deixe o app com a cara da sua marca. As mudanças aparecem na hora para você e para seus alunos.</p>`;
   h += `<h2>Cor principal</h2><div class="card"><div class="sw">${PALETA.map(([n, c]) => `<button style="background:${c}" data-a="estcor" data-c="${c}" aria-pressed="${(e.cor || "#E5143C").toLowerCase() === c.toLowerCase()}" aria-label="${n}" title="${n}"></button>`).join("")}<label title="Escolher outra cor" aria-label="Escolher outra cor">🎨<input type="color" id="estcor" value="${esc(e.cor || "#E5143C")}"></label></div><div class="row" style="margin-top:14px"><span class="tag" style="background:var(--ac);color:#fff">Botão</span><span class="tag" style="border:1px solid var(--ac);color:var(--ac)">Destaque</span><span class="tag" style="background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff">Cartão</span></div></div>`;
   h += `<h2>Visual</h2><div class="card"><b>Organização das telas</b><div class="lyt"><button data-a="estset" data-k="layout" data-v="blocos" aria-pressed="${e.layout !== "lista"}" class="bk"><i></i><i></i><i></i>Com blocos</button><button data-a="estset" data-k="layout" data-v="lista" aria-pressed="${e.layout === "lista"}" class="fl"><i></i><i></i><i></i>Sem blocos</button></div><b style="display:block;margin-top:16px">Tema padrão dos alunos</b><div class="htabs" style="margin-top:8px"><button data-a="estset" data-k="tema" data-v="dark" aria-pressed="${e.tema !== "light"}">🌙 Escuro</button><button data-a="estset" data-k="tema" data-v="light" aria-pressed="${e.tema === "light"}">☀️ Claro</button></div><p class="sub" style="margin:6px 0 0">O aluno ainda pode trocar no celular dele, em Perfil → Aparência.</p>`;
-  h += `<b style="display:block;margin-top:16px">Topo do app</b><div class="htabs" style="margin-top:8px"><button data-a="estset" data-k="topo" data-v="logo" aria-pressed="${e.topo !== "nome"}">Logo</button><button data-a="estset" data-k="topo" data-v="nome" aria-pressed="${e.topo === "nome"}">Nome escrito</button></div>${e.topo === "nome" ? `<input id="estnome" placeholder="Ex.: TEAM KAIQUE" value="${esc(e.nomeTopo || "")}" style="margin-top:8px">` : D.me.logo_path ? "" : `<p class="sub" style="margin:6px 0 0">Você ainda não enviou uma logo. Envie em Editar perfil.</p>`}</div>`;
+  h += `<b style="display:block;margin-top:16px">Topo do app</b><div class="htabs" style="margin-top:8px"><button data-a="estset" data-k="topo" data-v="logo" aria-pressed="${e.topo !== "nome"}">Logo</button><button data-a="estset" data-k="topo" data-v="nome" aria-pressed="${e.topo === "nome"}">Nome escrito</button></div>${e.topo === "nome" ? `<input id="estnome" placeholder="Ex.: KAIQUE SANTANA" value="${esc(e.nomeTopo || "")}" style="margin-top:8px">` : D.me.logo_path ? "" : `<p class="sub" style="margin:6px 0 0">Você ainda não enviou uma logo. Envie em Editar perfil.</p>`}</div>`;
   h += `<h2>Atalhos do seu Início</h2><div class="card"><p class="sub" style="margin:0 0 8px">Escolha 3 para ficar à vista. O resto vai para o "Mais".</p><div class="chips wrapc">${Q.map(q => `<button class="chip" data-a="estatl" data-k="${q[3]}" aria-pressed="${sel.includes(q[3])}">${q[0]} ${q[1]}${sel.includes(q[3]) ? " · " + (sel.indexOf(q[3]) + 1) : ""}</button>`).join("")}</div></div>`;
   const B = [["stats", "Estatísticas", "Treinos do mês, peso e gráfico"], ["agua", "Água", "Contador de copos do dia"], ["pontos", "Pontos e conquistas", "Pontuação, nível e medalhas"], ["humor", "Como você está?", "Registro de humor do dia"], ["mural", "Mural da turma", "Atalho para o mural"], ["mais", "Atalhos \"Mais\"", "Atividade, Meu mês, Mural e Pontos"]];
   h += `<h2>Início do aluno</h2><div class="card list" style="padding:2px 16px">${B.map(([k, t, d]) => `<label class="tg"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" data-estbk="${k}" ${e.bk[k] ? "checked" : ""}></label>`).join("")}</div>`;
@@ -866,8 +867,8 @@ function render() {
   const bare = ["boas", "auth", "pub", "obrigado"].includes(S.view) || !S.role;
   $("#hd").style.display = S.view === "boas" ? "none" : "block";
   const logo = S.role === "aluno" ? (D.pers && D.pers.logo_path) : (D.me && D.me.logo_path);
-  if (S.role) applyEstilo(); const E = S.role ? est() : EST0, nt = E.nomeTopo || (S.role === "aluno" ? (D.pers && D.pers.nome) : (D.me && D.me.nome)) || "TEAM KAIQUE";
-  $("#hd").innerHTML = logo && E.topo !== "nome" ? `<img src="${esc(marcaUrl(logo))}" alt="Logo" style="height:34px;max-width:70%;object-fit:contain;vertical-align:middle">` : `<b>${esc(E.topo === "nome" ? nt.toUpperCase() : "TEAM KAIQUE")}</b>`;
+  if (S.role) applyEstilo(); const E = S.role ? est() : EST0, nt = E.nomeTopo || (S.role === "aluno" ? (D.pers && D.pers.nome) : (D.me && D.me.nome)) || "PULSO";
+  $("#hd").innerHTML = logo && E.topo !== "nome" ? `<img class="hdlogo" src="${esc(marcaUrl(logo))}" alt="Logo">` : `<b>${esc(E.topo === "nome" ? nt.toUpperCase() : "PULSO")}</b>`;
   const tabs = S.role === "aluno" ? [["aluno", "Início", "home"], ["evoa", "Evolução", "chart"], ["agendaA", "Agenda", "cal"], ["perfil", "Perfil", "user"]] : [["inicio", "Início", "home"], ["alunos", "Alunos", "users"], ["feed", "Atividade", "bolt"], ["perfil", "Perfil", "user"]];
   const nv = $("#nv"); nv.hidden = bare || S.view === "treino" || S.view === "fbk";
   nv.innerHTML = tabs.map(t => `<button data-a="go" data-v="${t[0]}" aria-current="${t[0] === S.view ? "page" : "false"}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIC[t[2]]}</svg><span>${t[1]}</span></button>`).join("");
@@ -878,7 +879,7 @@ function render() {
 function fillEx() { const g = $("#grp"); if (g) $("#exs").innerHTML = LIB[g.value].map(x => `<option>${esc(x)}</option>`).join("") }
 
 // ---------- boas-vindas e login ----------
-function boas() { return `<div class="boas"><div class="logo">TEAM KAIQUE</div><p>O seu app</p><button class="btn" data-a="papel" data-p="aluno">Sou aluno</button><button class="btn dark" data-a="papel" data-p="pro">Sou personal trainer</button><a class="privl" href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a></div>` }
+function boas() { return `<div class="boas"><div class="plogo" aria-hidden="true"><svg viewBox="0 0 120 60" width="96" height="48"><polyline points="6,34 38,34 46,20 56,50 68,8 78,34 114,34" fill="none" stroke="var(--ac)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="logo">PULSO</div><p>Seu treino no ritmo certo</p><button class="btn" data-a="papel" data-p="aluno">Sou aluno</button><button class="btn dark" data-a="papel" data-p="pro">Sou personal trainer</button><a class="privl" href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a><span class="assinb">@teamkaique</span></div>` }
 function vForgot() {
   const al = S.role === "aluno";
   if (S.fsent) return `<h1>Verifique seu e-mail</h1><p class="sub">Se <b>${esc(S.fsent)}</b> tiver cadastro, enviamos um link para criar uma nova senha. Olhe também o spam.</p><button class="btn alt" data-a="authmode" data-m="login">Voltar para entrar</button>`;
@@ -1724,7 +1725,7 @@ function vFichaPdf() {
   const pro = S.role !== "aluno", a = pro ? alunoById(S.sel) : D.aluno; if (!a) return pro ? vAlunos() : vAluno();
   const ts = pro ? treinosDe(a) : D.treinos, p = pro ? perDe(a) : null, pn = pro ? D.me.nome : (D.pers || {}).nome;
   let h = `<div class="no-print"><button class="back" data-a="go" data-v="${pro ? "detalhe" : "aluno"}">‹ Voltar</button><button class="btn" style="margin:0 0 14px" data-a="imprimir">📄 Salvar em PDF / imprimir</button></div>`;
-  h += `<div class="pdfh"><div><b>TEAM KAIQUE</b><span>Personal: ${esc(pn || "")}</span></div><div style="text-align:right"><b>${esc(a.nome)}</b><span>${p ? esc(p.nome) + " · " : ""}${br(hoje())}</span></div></div>`;
+  h += `<div class="pdfh"><div><b>PULSO</b><span>Personal: ${esc(pn || "")}</span></div><div style="text-align:right"><b>${esc(a.nome)}</b><span>${p ? esc(p.nome) + " · " : ""}${br(hoje())}</span></div></div>`;
   if (!ts.length) return h + `<p class="empty">Nenhum treino cadastrado.</p>`;
   ts.forEach((t, i) => { h += `<div class="card pdft"><b class="pdfn">Treino ${String.fromCharCode(65 + i)} · ${esc(t.grupo)}</b>${t.orientacoes ? `<p class="sub" style="margin:4px 0 8px">${esc(t.orientacoes)}</p>` : ""}<table class="pdftb"><tr><th>Exercício</th><th>Séries × reps</th><th>Carga</th><th>Interv.</th></tr>${(t.exercicios || []).map(e => `<tr><td><b>${esc(e.n)}</b>${e.m && e.m !== "Normal" ? ` · ${esc(e.m)}` : ""}${e.o ? `<br><small>${esc(e.o)}</small>` : ""}</td><td>${esc(e.s)} × ${esc(e.r)}</td><td>${esc(e.c || "-")}</td><td>${e.i ? e.i + "s" : "-"}</td></tr>`).join("")}</table></div>` });
   return h;

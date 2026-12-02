@@ -1,4 +1,4 @@
-const C = "tk-v4", PRE = ["./", "index.html", "manifest.json", "icon-192.png"];
+const C = "tk-v5", PRE = ["./", "index.html", "manifest.json", "icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => Promise.all(PRE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())) });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
@@ -13,8 +13,8 @@ self.addEventListener("fetch", e => {
 });
 // ---- notificações push
 self.addEventListener("push", e => {
-  let d = {}; try { d = e.data ? e.data.json() : {} } catch (_) { d = { title: "Team Kaique", body: e.data ? e.data.text() : "" } }
-  e.waitUntil(self.registration.showNotification(d.title || "Team Kaique", { body: d.body || "", icon: "icon-192.png", badge: "icon-192.png", tag: d.tag || undefined, renotify: !!d.tag, data: { url: d.url || "./" } }));
+  let d = {}; try { d = e.data ? e.data.json() : {} } catch (_) { d = { title: "Pulso", body: e.data ? e.data.text() : "" } }
+  e.waitUntil(self.registration.showNotification(d.title || "Pulso", { body: d.body || "", icon: "icon-192.png", badge: "icon-192.png", tag: d.tag || undefined, renotify: !!d.tag, data: { url: d.url || "./" } }));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
