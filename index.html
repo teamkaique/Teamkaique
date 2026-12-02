@@ -848,7 +848,6 @@ function applyEstilo() {
   de.classList.toggle("flat", e.layout === "lista");
   if (S.temaAuto && S.role) { S.tema = e.tema; de.dataset.t = e.tema }
   const m = document.querySelector('meta[name="theme-color"]'); if (m && e.cor) m.content = de.dataset.t === "light" ? "#ffffff" : "#0D0D0F";
-  const src = S.role === "aluno" ? D.pers : D.me; if (src && src.logo_path) { let l = document.querySelector('link[rel="apple-touch-icon"]'); if (!l) { l = document.createElement("link"); l.rel = "apple-touch-icon"; document.head.appendChild(l) } const u = marcaUrl(src.logo_path); if (l.href !== u) l.href = u }
 }
 let estT = null;
 function estSet(patch) { D.me.estilo = Object.assign({}, D.me.estilo || {}, patch); applyEstilo(); keep(); clearTimeout(estT); estT = setTimeout(async () => { const { error } = await sb.from("personals").update({ estilo: D.me.estilo }).eq("id", D.me.id); toast(error ? "Não salvou, tente de novo" : "✓ Personalização salva") }, 600) }
