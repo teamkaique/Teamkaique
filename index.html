@@ -267,10 +267,10 @@ const ytBtn = (ex, cls) => `<button class="mini ${cls || ""}" style="flex:none" 
 // ---------- imagens, avatar, gráfico ----------
 const marcaUrl = p => sb.storage.from("marca").getPublicUrl(p).data.publicUrl;
 const avatar = (nome, path, st) => `<div class="av big" ${st ? `style="${st}"` : ""}>${path ? `<img src="${esc(marcaUrl(path))}" alt="">` : esc(nome.charAt(0))}</div>`;
-async function comprimir(f) {
-  const bm = await createImageBitmap(f), k = Math.min(1, 1280 / Math.max(bm.width, bm.height)), c = document.createElement("canvas");
+async function comprimir(f, png) {
+  const bm = await createImageBitmap(f), mx = png ? 1400 : 1280, k = Math.min(1, mx / Math.max(bm.width, bm.height)), c = document.createElement("canvas");
   c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
-  return await new Promise(r => c.toBlob(r, "image/jpeg", .82));
+  return await new Promise(r => png ? c.toBlob(r, "image/png") : c.toBlob(r, "image/jpeg", .82));
 }
 async function signedImgs() {
   document.querySelectorAll("img[data-p]").forEach(async i => { const { data } = await sb.storage.from("fotos").createSignedUrl(i.dataset.p, 3600); if (data) i.src = data.signedUrl });
@@ -2252,7 +2252,7 @@ document.addEventListener("change", async ev => {
   }
   if (t.dataset.upm) {
     const f = t.files[0]; if (!f) return; toast("Enviando imagem...");
-    const b = await comprimir(f), path = `${D.me.id}/${t.dataset.upm}-${Date.now()}.jpg`, up = await sb.storage.from("marca").upload(path, b, { contentType: "image/jpeg" }); if (up.error) return toast("Não foi possível enviar a imagem.");
+    const logo = t.dataset.upm === "logo", png = logo && !/jpe?g/i.test(f.type), b = await comprimir(f, png), path = `${D.me.id}/${t.dataset.upm}-${Date.now()}.${png ? "png" : "jpg"}`, up = await sb.storage.from("marca").upload(path, b, { contentType: png ? "image/png" : "image/jpeg" }); if (up.error) return toast("Não foi possível enviar a imagem.");
     D.me = await run(sb.from("personals").update(t.dataset.upm === "logo" ? { logo_path: path } : { foto_path: path }).eq("id", D.me.id).select().single()); toast("Imagem salva"); return render();
   }
   if (t.dataset.up) {
