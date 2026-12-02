@@ -26,6 +26,17 @@ textarea{min-height:90px}label{font-weight:600}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1;margin-top:8px}.row select,.row input{margin:0}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 nav[hidden]{display:none!important}
+.wprog .bar{margin-top:10px}.orient2 summary{display:flex;justify-content:space-between;font-weight:700;font-size:16px;list-style:none;cursor:pointer}.orient2 summary::-webkit-details-marker{display:none}.orient2 p{color:var(--mute);margin:10px 0 0;white-space:pre-line}
+.wlist{padding:4px 14px}.wrow{border-bottom:1px solid var(--line)}.wrow:last-child{border:0}
+.wh{display:flex;align-items:center;gap:10px;padding:12px 0}
+.wck{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid color-mix(in srgb,var(--ac) 60%,var(--line));background:transparent;color:#fff;font-weight:900;font-size:17px;cursor:pointer;display:grid;place-items:center}
+.wck[aria-pressed="true"]{background:#2fbf71;border-color:#2fbf71}
+.whb{all:unset;flex:1;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer}
+.wth{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;background:#fff;display:grid;place-items:center;font-size:20px}.wth img{width:100%;height:100%;object-fit:cover}
+.wtx{flex:1;min-width:0;display:flex;flex-direction:column}.wtx b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wtx small{color:var(--mute);font-size:12.5px;margin-top:2px}
+.wchv{flex:none;color:var(--mute);font-size:20px;transition:transform .2s}.wopen .wchv{transform:rotate(180deg)}
+.wdone .wtx b{text-decoration:line-through;opacity:.6}.wdone .wth{opacity:.55}
+.wbody{padding:0 0 16px;border:0;background:none}.wfeito{margin:12px 0 0;background:#2fbf71}
 .rtabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.rtabs button{font:inherit;font-weight:700;padding:12px;border-radius:14px;border:0;cursor:pointer;background:color-mix(in srgb,var(--ac) 14%,var(--sf));color:var(--ac)}
 .ultc{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 2px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--ac) 10%,transparent);font-size:13px;color:var(--mute)}.ultc b{color:var(--ink)}.ultc .mini{flex:none;padding:6px 10px;min-height:0}
 .offt{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#3a2a00;color:#ffd27a;font-size:13px}
@@ -243,7 +254,7 @@ const S = { view: "boas", role: null, home: "inicio", filter: "todos", lk: "link
 let D = { me: null, alunos: [], per: [], treinos: [], exec: [], leads: [], agenda: [], videos: [], aval: [], anam: [], notif: [], premios: [], resg: [], bonus: [], pag: [], modelos: [], desaf: [], parc: [], msg: [], ativ: [], metas: [], humor: [], mural: [], reac: [], rank: [], agua: [], dieta: [], pers: null, aluno: null };
 const PUB = new URLSearchParams(location.search).get("c"), REF = new URLSearchParams(location.search).get("r");
 try { const t0 = localStorage.getItem("tk_t"), t = t0 || "dark"; if (!t0) S.temaAuto = true; if (t !== "auto") { S.tema = t; document.documentElement.dataset.t = t } } catch (_) { S.tema = "dark"; document.documentElement.dataset.t = "dark" }
-const VERSAO = "2026.12.02-9";
+const VERSAO = "2026.12.02-11";
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { const up = () => r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) up() }); setInterval(up, 30 * 60e3) }).catch(() => {}); let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou || !navigator.serviceWorker.controller) return; recarregou = true; const el = document.activeElement; if (!el || !/INPUT|TEXTAREA/.test(el.tagName)) location.reload() }) }
 
 // ---------- dados ----------
@@ -524,14 +535,23 @@ const TOUR = [
   { v: "perfil", sel: '[data-v="personalizar"]', t: "Deixe com a sua cara", x: "Escolha cores, coloque sua logo e configure lembretes automáticos para os alunos em Automações." },
   { v: "perfil", sel: null, t: "Pronto! 🎉", x: "Você já sabe o básico. Para rever este tutorial, vá em Perfil → Tutorial do app." }
 ];
+const TOUR_A = [
+  { v: "aluno", sel: ".tcar .hero", t: "Seu treino de hoje", x: "Toque aqui para começar. Deslize para o lado para ver os outros treinos da sua rotina." },
+  { v: "aluno", sel: ".fqc", t: "Sua semana", x: "Cada treino concluído marca um ✓ aqui. Tente completar a semana toda 🔥" },
+  { v: "aluno", sel: null, t: "Durante o treino", x: "☑️ Marque o quadrado quando terminar cada exercício.\n🔢 Toque nos números das séries: o descanso começa sozinho.\n⟲ Veja a carga da última vez e toque em Usar.\n▶ Toque na imagem para ver como fazer." },
+  { v: "evoa", sel: '#nv [data-v="evoa"]', t: "Evolução", x: "Seu peso, medidas, fotos e a evolução das cargas ficam aqui." },
+  { v: "perfil", sel: '#nv [data-v="perfil"]', t: "Perfil", x: "Mensagens com seu personal, anamnese, seu plano e as notificações." },
+  { v: "aluno", sel: null, t: "Tudo pronto! 💪", x: "Bom treino! Para rever este tutorial, vá em Perfil → Tutorial do app." }
+];
+const tourL = () => S.tour && S.tour.a ? TOUR_A : TOUR;
 function tourDraw() {
   let o = $("#tour"); if (!S.tour) { if (o) o.remove(); return }
   if (!o) { o = document.createElement("div"); o.id = "tour"; document.body.appendChild(o) }
-  if (S.tour.ask) { o.innerHTML = `<div class="tbg"></div><div class="tcard tmid"><p style="font-size:40px;margin:0">👋</p><b>Bem-vindo(a) ao Pulso!</b><p>Quer um tour rápido mostrando como usar o app? Leva menos de 1 minuto.</p><button class="btn" data-a="tourgo">Sim, me mostra</button><button class="btn alt" data-a="tourno">Agora não</button><small>Você pode ver depois em Perfil → Tutorial do app.</small></div>`; return }
-  const st = TOUR[S.tour.i], el = st.sel && $(st.sel), n = S.tour.i + 1, ult = n === TOUR.length;
+  if (S.tour.ask) { o.innerHTML = `<div class="tbg"></div><div class="tcard tmid"><p style="font-size:40px;margin:0">👋</p><b>${S.tour.a ? `Bem-vindo(a), ${esc(((D.aluno && D.aluno.nome) || "").split(" ")[0])}!` : "Bem-vindo(a) ao Pulso!"}</b><p>Quer um tour rápido mostrando como usar o app? Leva menos de 1 minuto.</p><button class="btn" data-a="tourgo">Sim, me mostra</button><button class="btn alt" data-a="tourno">Agora não</button><small>Você pode ver depois em Perfil → Tutorial do app.</small></div>`; return }
+  const TL = tourL(), st = TL[S.tour.i], el = st.sel && $(st.sel), n = S.tour.i + 1, ult = n === TL.length;
   let hl = "", pos = "tmid";
   if (el) { el.scrollIntoView({ block: "center" }); const r = el.getBoundingClientRect(), pd = 6; hl = `<div class="thl" style="top:${r.top - pd}px;left:${r.left - pd}px;width:${r.width + pd * 2}px;height:${r.height + pd * 2}px"></div>`; pos = r.top + r.height / 2 > innerHeight / 2 ? "ttop" : "tbot" }
-  o.innerHTML = `${hl ? `<div class="tblk"></div>` + hl : `<div class="tbg"></div>`}<div class="tcard ${pos}"><small>${n} de ${TOUR.length}</small><b>${st.t}</b><p>${st.x}</p><div class="row" style="margin:0">${ult ? `<button class="btn" style="margin:0" data-a="tourfim">Concluir</button>` : `<button class="btn alt" style="margin:0;flex:1" data-a="tourno">Pular tutorial</button><button class="btn" style="margin:0;flex:1" data-a="tournx">Próximo →</button>`}</div></div>`;
+  o.innerHTML = `${hl ? `<div class="tblk"></div>` + hl : `<div class="tbg"></div>`}<div class="tcard ${pos}"><small>${n} de ${TL.length}</small><b>${st.t}</b><p style="white-space:pre-line;text-align:left">${st.x}</p><div class="row" style="margin:0">${ult ? `<button class="btn" style="margin:0" data-a="tourfim">Concluir</button>` : `<button class="btn alt" style="margin:0;flex:1" data-a="tourno">Pular tutorial</button><button class="btn" style="margin:0;flex:1" data-a="tournx">Próximo →</button>`}</div></div>`;
 }
 addEventListener("resize", () => { if (S.tour && !S.tour.ask) tourDraw() });
 function vAssin() {
@@ -1015,7 +1035,7 @@ async function entrar() {
     else {
       S.role = "aluno"; await loadAluno();
       if (!D.aluno && LS.g("tk_claim")) { const { data: ok } = await sb.rpc("claim_aluno", { p_codigo: LS.g("tk_claim") }); LS.d("tk_claim"); if (ok) await loadAluno() }
-      go("aluno")
+      go("aluno"); if (D.aluno && !LS.g("tk_tour_a_" + D.aluno.id) && !S.tour) { S.tour = { ask: 1, a: true }; tourDraw() }
     }
   } catch (e) { if (!navigator.onLine && offlineBoot()) return; throw e }
   flushOut().catch(() => {}); subRealtime(); if (!rtOn2) { rtOn2 = true; subRealtimeAll() }
@@ -1595,7 +1615,7 @@ function vAgenda() {
 }
 function vPerfil() {
   const nome = S.role === "aluno" ? (D.aluno ? D.aluno.nome : "Aluno") : D.me.nome;
-  const it = S.role === "aluno" ? [["📝", "Minha anamnese", "anam"], ["⭐", "Meus pontos", "pontos"], ["🏆", "Desafios", "desafios"], ["🤝", "Parceiros", "parceiros"], ["✉️", "Mensagens", "chat"], ["📊", "Meu relatório do mês", "relat"], ["🏃", "Atividade livre", "ativ"], ["🏅", "Mural da turma", "mural"], ["👥", "Indique um amigo", "indicar"], ["🧮", "Calculadora de carga", "calc"], ["📲", "Instalar o app", "instinfo"], ["🔔", "Notificações", "pushon"], ["💳", "Meu plano", "plano"], ["🥗", "Meu plano alimentar", "dietaA"], ["🔒", "Alterar senha", "senha"], ["🌗", "Aparência", "tema"], ["📄", "Política de Privacidade", "priv"]] : [...(D.admin ? [["👑", "Painel do dono", "admin"]] : []), ["⚡", "Automações e notificações", "auto"], ["🎨", "Personalizar app", "personalizar"], ["🎓", "Tutorial do app", "tour"], ["✏️", "Editar perfil", "editperfil"], ["📝", "Perguntas da anamnese", "anamcfg"], ["💳", "Assinatura", "assin"], ["📅", "Agenda", "agenda"], ["👥", "Convide um amigo", "wa"], ["🤝", "Parceiros", "parceiros"], ["⭐", "Pontos", "pontos"], ["🧮", "Calculadora de carga", "calc"], ["💾", "Baixar backup dos dados", "backup"], ["🌗", "Aparência", "tema"], ["📄", "Política de Privacidade", "priv"]];
+  const it = S.role === "aluno" ? [["📝", "Minha anamnese", "anam"], ["⭐", "Meus pontos", "pontos"], ["🏆", "Desafios", "desafios"], ["🤝", "Parceiros", "parceiros"], ["✉️", "Mensagens", "chat"], ["📊", "Meu relatório do mês", "relat"], ["🏃", "Atividade livre", "ativ"], ["🏅", "Mural da turma", "mural"], ["👥", "Indique um amigo", "indicar"], ["🧮", "Calculadora de carga", "calc"], ["📲", "Instalar o app", "instinfo"], ["🔔", "Notificações", "pushon"], ["💳", "Meu plano", "plano"], ["🥗", "Meu plano alimentar", "dietaA"], ["🔒", "Alterar senha", "senha"], ["🌗", "Aparência", "tema"], ["🎓", "Tutorial do app", "tour"], ["📄", "Política de Privacidade", "priv"]] : [...(D.admin ? [["👑", "Painel do dono", "admin"]] : []), ["⚡", "Automações e notificações", "auto"], ["🎨", "Personalizar app", "personalizar"], ["🎓", "Tutorial do app", "tour"], ["✏️", "Editar perfil", "editperfil"], ["📝", "Perguntas da anamnese", "anamcfg"], ["💳", "Assinatura", "assin"], ["📅", "Agenda", "agenda"], ["👥", "Convide um amigo", "wa"], ["🤝", "Parceiros", "parceiros"], ["⭐", "Pontos", "pontos"], ["🧮", "Calculadora de carga", "calc"], ["💾", "Baixar backup dos dados", "backup"], ["🌗", "Aparência", "tema"], ["📄", "Política de Privacidade", "priv"]];
   let h = `<div class="top" style="flex-direction:column;text-align:center"><label class="avl" aria-label="Alterar foto do perfil">${avatar(nome, S.role === "aluno" ? (D.aluno && D.aluno.foto_path) : D.me.foto_path, "width:96px;height:96px;font-size:40px")}<input type="file" accept="image/*" data-upf hidden><span class="camb">📷</span></label><span class="sub" style="margin:6px 0 0;font-size:12px">Toque na foto para alterar</span><h1>${esc(nome)}</h1></div>`;
   if (it.length) h += `<div class="card">` + it.map(x => { const n = `<i>${x[0]}</i>${x[1]}`; return x[2] === "priv" ? `<a class="item" href="privacidade.html" target="_blank" rel="noopener">${n}</a>` : x[2] === "backup" ? `<button class="item" data-a="backup">${n}</button>` : ["instinfo", "pushon", "tour"].includes(x[2]) ? `<button class="item" data-a="${x[2]}"><i>${x[0]}</i>${x[1]}</button>` : x[2] === "tema" ? `<button class="item" data-a="tema"><i>${x[0]}</i>Aparência: ${TEMA[S.tema || "auto"]}</button>` : x[2] === "wa" ? `<a class="item" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Treine comigo no app do personal " + D.me.nome + ": " + SITE + "?c=" + D.me.id)}">${n}</a>` : `<button class="item" ${x[2] ? `data-a="go" data-v="${x[2]}"` : `data-a="soon" data-t="${x[1]}"`}>${n}</button>` }).join("") + `</div>`;
   return h + `<button class="btn" data-a="sair">Sair do app</button><p class="sub" style="text-align:center;margin:14px 0 0;opacity:.5;font-size:12px">Pulso · versão ${VERSAO}</p>`;
@@ -1965,11 +1985,16 @@ function warmImgs() {
 }
 function startRun(t) {
   const ex = t.exercicios || []; if (!ex.length) return toast("Este treino ainda não tem exercícios.");
-  S.w = ex.map(e => ({ n: e.n, r: e.r, c: "", o: "", p: { c: e.c, i: e.i, m: e.m, k: e.k, o: e.o }, d: Array(Math.max(1, parseInt(e.s) || 1)).fill(false) })); S.wt = t; S.fr = 0; S.ftx = ""; S.fd = false; S.histc = null; go("treino"); runSave();
+  S.w = ex.map(e => ({ n: e.n, r: e.r, c: "", o: "", p: { c: e.c, i: e.i, m: e.m, k: e.k, o: e.o }, d: Array(Math.max(1, parseInt(e.s) || 1)).fill(false) })); S.wt = t; S.wo = null; S.fr = 0; S.ftx = ""; S.fd = false; S.histc = null; go("treino"); runSave();
 }
 function vTreino() {
   let tot = 0, ok = 0; S.w.forEach(e => e.d.forEach(x => { tot++; if (x) ok++ }));
-  let h = `<button class="back" data-a="stop">‹ Sair do treino</button>${!navigator.onLine ? `<div class="offt">📴 Sem internet? Pode treinar normal. Tudo fica salvo no celular e é enviado quando a conexão voltar.</div>` : ""}<h1>${esc(S.wt.grupo)}</h1><p class="sub">${S.wt.orientacoes ? esc(S.wt.orientacoes) : "Marque cada série concluída."}</p>${tmrHtml()}<div class="card"><b>${ok} de ${tot} séries</b><div class="bar"><i style="width:${tot ? Math.round(ok / tot * 100) : 0}%"></i></div></div>`;
+  let h = `<button class="back" data-a="stop">‹ Sair do treino</button>${!navigator.onLine ? `<div class="offt">📴 Sem internet? Pode treinar normal. Tudo fica salvo no celular e é enviado quando a conexão voltar.</div>` : ""}<h1>${esc(S.wt.grupo)}</h1>${S.wt.orientacoes ? `<details class="card orient2"><summary>Orientações gerais <span>⌄</span></summary><p>${esc(S.wt.orientacoes)}</p></details>` : ""}${tmrHtml()}`;
+  const exOk = S.w.filter(e => e.d.length && e.d.every(Boolean)).length, N = S.w.length;
+  if (!S.wo) { const k = S.w.findIndex(e => !e.d.every(Boolean)); S.wo = { [k < 0 ? 0 : k]: 1 } }
+  h += `<div class="card wprog"><div class="exh"><b>${exOk} de ${N} exercícios feitos</b><small class="sub">${ok}/${tot} séries</small></div><div class="bar"><i style="width:${N ? Math.round(exOk / N * 100) : 0}%"></i></div><p class="sub" style="margin:8px 0 0;font-size:12.5px">☑️ Marque o quadrado quando terminar o exercício. Toque nos números das séries para iniciar o descanso.</p></div>`;
+  const tds = S.w.every((e, i) => S.wo[i]);
+  h += `<div class="exh" style="margin:4px 4px 8px"><b style="font-size:13px;letter-spacing:.08em;color:var(--mute)">EXERCÍCIOS</b><button class="lnk" data-a="wall" style="color:var(--ac);font-weight:700">${tds ? "Recolher todos ⌃" : "Expandir todos ⌄"}</button></div><div class="card wlist">`;
   S.w.forEach((e, i) => {
     const al = S.runT === "aluno" && D.aluno, u = al ? ultCarga(D.aluno.id, e.n) : null, rc = al ? recDe(D.aluno.id, e.n) : 0, vu = vurl(e.n), yt = vu ? ytId(vu) : null, g = gifId(e.n), p = e.p || {}, feitas = e.d.filter(Boolean).length, fim = feitas === e.d.length;
     const sg = al ? sugCarga(D.aluno.id, e.n, e.d.length) : null;
@@ -1977,14 +2002,18 @@ function vTreino() {
     const linhas = [["Séries", `${e.d.length}x${esc(e.r)}`], ["Carga", p.c ? esc(p.c) + (/kg|%/i.test(p.c) ? "" : " kg") : u ? `${esc(u.c)} kg <small>(última)</small>` : "—"], ["Intervalo", p.i ? p.i + "s" : "—"]];
     if (p.m && p.m !== "Normal") linhas.push(["Método", esc(p.m)]);
     if (p.k) linhas.push(["Cadência", esc(p.k)]);
-    h += `<div class="card tx${fim ? " txok" : ""}"><div class="txg"><div class="txi"><b class="txn">${fim ? "✅ " : ""}${esc(e.n)}</b>${linhas.map(([k, v]) => `<div class="txl"><span>${k}:</span> ${v}</div>`).join("")}${p.o ? `<div class="txo"><b>Instruções:</b><br>${esc(p.o)}</div>` : ""}</div>${thumb || vu ? `<button class="txm${g ? " ani" : ""}" data-a="video" data-n="${esc(e.n)}" aria-label="Ver como fazer ${esc(e.n)}">${thumb}<span class="txp">▶</span></button>` : `<a class="txm txs" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("como fazer " + e.n + " execução correta")}"><span class="txp">▶</span><small>Ver no YouTube</small></a>`}</div>`;
+    const aberto = !!S.wo[i], resumoL = `${e.d.length}x${esc(e.r)}${e.c ? " · " + esc(e.c) + " kg" : p.c ? " · " + esc(p.c) : ""}${feitas && !fim ? ` · ${feitas}/${e.d.length} séries` : ""}`;
+    h += `<div class="wrow${fim ? " wdone" : ""}${aberto ? " wopen" : ""}"><div class="wh"><button class="wck" data-a="exok" data-i="${i}" aria-pressed="${fim}" aria-label="Marcar ${esc(e.n)} como feito">${fim ? "✓" : ""}</button><button class="whb" data-a="exop" data-i="${i}" aria-expanded="${aberto}"><span class="wth">${g ? `<img src="${GIFB + g}/0.jpg" alt="" loading="lazy">` : yt ? `<img src="https://img.youtube.com/vi/${yt}/default.jpg" alt="" loading="lazy">` : "🏋️"}</span><span class="wtx"><b>${esc(e.n)}</b><small>${resumoL}</small></span><span class="wchv">⌄</span></button></div>`;
+    if (!aberto) { h += `</div>`; return }
+    h += `<div class="tx wbody"><div class="txg"><div class="txi">${linhas.map(([k, v]) => `<div class="txl"><span>${k}:</span> ${v}</div>`).join("")}${p.o ? `<div class="txo"><b>Instruções:</b><br>${esc(p.o)}</div>` : ""}</div>${thumb || vu ? `<button class="txm${g ? " ani" : ""}" data-a="video" data-n="${esc(e.n)}" aria-label="Ver como fazer ${esc(e.n)}">${thumb}<span class="txp">▶</span></button>` : `<a class="txm txs" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("como fazer " + e.n + " execução correta")}"><span class="txp">▶</span><small>Ver no YouTube</small></a>`}</div>`;
     if (al) { const hc = histCarga(D.aluno.id, e.n), u0 = hc.find(x => parseFloat(String(x.c).replace(",", ".")) > 0) || hc[0];
       h += u0 ? `<div class="ultc"><span>⟲ Última vez: <b>${u0.c ? esc(u0.c) + " kg" : "sem carga"}</b>${u0.s ? ` · ${u0.s} série${u0.s > 1 ? "s" : ""}` : ""} · ${br(u0.d).slice(0, 5)}</span><span style="display:flex;gap:6px">${u0.c && !e.c ? `<button class="mini f" data-a="usarc" data-i="${i}" data-cv="${esc(u0.c)}">Usar</button>` : ""}${hc.length > 1 ? `<button class="mini" data-a="histc" data-n="${esc(e.n)}">Histórico</button>` : ""}</span></div>` : `<div class="ultc"><span>${execDe(S.wt).length ? "Nenhuma carga anotada antes. Anote a de hoje para acompanhar sua evolução 💪" : "Primeira vez neste exercício. Anote a carga que usar 💪"}</span></div>` }
     if (sg) h += `<p class="sugc">📈 Você completou tudo com ${sg.de} kg nas últimas 2 vezes. Tente <b>${sg.para} kg</b> hoje!</p>`;
     else if (rc) h += `<p class="hist">🏆 Seu recorde: <b>${rc} kg</b></p>`;
     h += `<div class="txr"><span class="txlb">Toque na série ao terminar${p.i ? " · descanso inicia sozinho" : ""}</span></div><div class="sets">${e.d.map((x, j) => `<button class="set" data-a="set" data-i="${i}" data-j="${j}" aria-pressed="${x}" aria-label="Série ${j + 1}">${j + 1}</button>`).join("")}<input class="carga" data-c="${i}" inputmode="decimal" placeholder="${u ? esc(u.c) + " kg" : "kg"}" aria-label="Carga usada em kg" value="${esc(e.c)}"></div>`;
-    h += `<div class="txf"><details${e.o ? " open" : ""}><summary>📝 Observação</summary><input class="obs" data-ob="${i}" placeholder="Ex.: senti o joelho, aumentei a carga" aria-label="Observação do exercício" value="${esc(e.o || "")}"></details>${al ? `<button class="lnk" data-a="troca" data-i="${i}">⇄ Trocar</button>` : ""}</div></div>`;
+    h += `<div class="txf"><details${e.o ? " open" : ""}><summary>📝 Observação</summary><input class="obs" data-ob="${i}" placeholder="Ex.: senti o joelho, aumentei a carga" aria-label="Observação do exercício" value="${esc(e.o || "")}"></details>${al ? `<button class="lnk" data-a="troca" data-i="${i}">⇄ Trocar</button>` : ""}</div>${fim ? "" : `<button class="btn wfeito" data-a="exok" data-i="${i}">✓ Exercício feito</button>`}</div></div>`;
   });
+  h += `</div>`;
   if (S.histc) { const L = histCarga(D.aluno.id, S.histc).slice(0, 8), v = L.map(x => parseFloat(String(x.c).replace(",", ".")) || 0).reverse(), lb = L.map(x => br(x.d).slice(0, 5)).reverse();
     h += `<div class="sheetbg" data-a="histcx"><div class="sheet" data-a="noop" role="dialog" aria-modal="true" aria-label="Histórico de carga"><div class="exh" style="margin-bottom:6px"><b style="font-size:18px">${esc(S.histc)}</b><button class="x" data-a="histcx" aria-label="Fechar">×</button></div><p class="sub" style="margin:0 0 8px">Suas cargas nos últimos treinos</p>${v.some(x => x > 0) ? barras(v, lb, "var(--ac)", x => x ? x + "" : "") : ""}<div class="card list" style="margin:8px 0 0;padding:0 14px">${L.map(x => `<div class="kv"><span>${br(x.d)}</span><b>${x.c ? esc(x.c) + " kg" : "—"}${x.s ? ` · ${x.s} séries` : ""}</b></div>`).join("")}</div></div></div>` }
   return h + `<button class="btn" data-a="fim">Concluir treino</button>`;
@@ -2206,13 +2235,18 @@ async function A(act, t) {
     case "addag": { if (!val("gd")) return toast("Escolha data e hora"); await run(sb.from("agenda").insert({ personal_id: D.me.id, aluno_id: val("ga"), inicio: new Date(val("gd") + "T" + (val("gt") || "09:00")).toISOString(), obs: val("go2") || null })); await loadPro(); toast("Horário marcado"); return render() }
     case "delag": await run(sb.from("agenda").delete().eq("id", d.id)); await loadPro(); return render();
     case "saveperfil": { if (!val("pn")) return toast("Digite seu nome"); const cref = val("pcf") ? crefFmt(val("pcf")) : null; if (val("pcf") && !cref) return toast("CREF inválido. Ex.: 018373-G/BA"); D.me = await run(sb.from("personals").update({ cref, nome: val("pn"), whatsapp: val("pw"), instagram: val("pi"), mensalidade: parseFloat(val("pm").replace(",", ".")) || 150, recado: val("pr") || null, pix: val("px") || null, mp_ativo: !!($("#pmp") && $("#pmp").checked), preco_tri: parseFloat(val("ptri").replace(",", ".")) || null, preco_sem: parseFloat(val("psem").replace(",", ".")) || null }).eq("id", D.me.id).select().single()); toast("Perfil salvo"); return go("perfil") }
-    case "set": { const e = S.w[+d.i]; e.d[+d.j] = !e.d[+d.j]; if (e.d[+d.j]) S.tm = { fim: Date.now() + ((e.p && +e.p.i) || S.rest || 60) * 1000 }; const y = scrollY; render(); scrollTo(0, y); return }
+    case "set": { const i = +d.i, e = S.w[i]; e.d[+d.j] = !e.d[+d.j]; if (e.d[+d.j]) S.tm = { fim: Date.now() + ((e.p && +e.p.i) || S.rest || 60) * 1000 }; const y = scrollY; render(); scrollTo(0, y); return }
+    case "exop": { S.wo = S.wo || {}; S.wo[+d.i] = !S.wo[+d.i]; const y = scrollY; render(); scrollTo(0, y); return }
+    case "wall": { const tds = S.w.every((e, i) => S.wo && S.wo[i]); S.wo = {}; if (!tds) S.w.forEach((e, i) => S.wo[i] = 1); else S.wo = { "-1": 1 }; const y = scrollY; render(); scrollTo(0, y); return }
+    case "exok": { const i = +d.i, e = S.w[i], todo = e.d.every(Boolean); e.d = e.d.map(() => !todo); S.wo = S.wo || {};
+      if (!todo) { S.wo[i] = 0; const nx = S.w.findIndex((x, k) => k > i && !x.d.every(Boolean)), nx2 = nx < 0 ? S.w.findIndex(x => !x.d.every(Boolean)) : nx; if (nx2 >= 0) S.wo[nx2] = 1; else toast("Todos os exercícios feitos! Toque em Concluir treino 💪");
+        render(); const el = nx2 >= 0 && document.querySelectorAll(".wrow")[nx2]; if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); return }
+      const y = scrollY; render(); scrollTo(0, y); return }
     case "stop": if (S.runT === "aluno") { const feitas = (S.w || []).some(e => e.d.some(Boolean)); if (feitas && !confirm("Sair do treino? Ele fica salvo e você pode continuar depois pelo Início.")) return; if (!feitas) LS.d("tk_run") } return go(S.runT === "pro" ? "detalhe" : "aluno");
-    case "tour": S.tour = { i: 0 }; go(TOUR[0].v); return;
-    case "tourgo": S.tour = { i: 0 }; go(TOUR[0].v); return;
-    case "tournx": { const i = S.tour.i + 1; S.tour = { i }; if (S.view !== TOUR[i].v) return go(TOUR[i].v); return tourDraw() }
-    case "tourno": case "tourfim": { const k = act === "tourno" ? "pulado" : "feito"; S.tour = null; tourDraw(); if (D.me && D.me.tutorial !== "feito") { D.me.tutorial = k; sb.from("personals").update({ tutorial: k }).eq("id", D.me.id).then(() => { }) } if (act === "tourfim") { toast("Tutorial concluído ✓"); go("inicio") } return }
-    case "runcont": { const r = runGet(); if (!r) return keep(); S.w = r.w; S.wt = D.treinos.find(t => t.id === r.wt.id) || r.wt; S.runT = "aluno"; S.fr = 0; S.ftx = ""; S.fd = false; S.histc = null; return go("treino") }
+    case "tour": case "tourgo": { const a = S.role === "aluno"; S.tour = { i: 0, a }; go(tourL()[0].v); return }
+    case "tournx": { const i = S.tour.i + 1, a = S.tour.a; S.tour = { i, a }; const st = tourL()[i]; if (S.view !== st.v) return go(st.v); return tourDraw() }
+    case "tourno": case "tourfim": { const k = act === "tourno" ? "pulado" : "feito", ea = (S.tour && S.tour.a) || S.role === "aluno"; S.tour = null; tourDraw(); if (ea) { LS.s("tk_tour_a_" + ((D.aluno && D.aluno.id) || ""), k); if (act === "tourfim") { toast("Tutorial concluído ✓"); go("aluno") } return } if (D.me && D.me.tutorial !== "feito") { D.me.tutorial = k; sb.from("personals").update({ tutorial: k }).eq("id", D.me.id).then(() => { }) } if (act === "tourfim") { toast("Tutorial concluído ✓"); go("inicio") } return }
+    case "runcont": { const r = runGet(); if (!r) return keep(); S.w = r.w; S.wt = D.treinos.find(t => t.id === r.wt.id) || r.wt; S.runT = "aluno"; S.wo = null; S.fr = 0; S.ftx = ""; S.fd = false; S.histc = null; return go("treino") }
     case "rundesc": if (!confirm("Descartar o treino em andamento?")) return; LS.d("tk_run"); return keep();
     case "usarc": S.w[+d.i].c = d.cv; runSave(); return keep();
     case "histc": S.histc = d.n; return keep();
