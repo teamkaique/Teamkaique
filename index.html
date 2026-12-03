@@ -254,11 +254,13 @@ const S = { view: "boas", role: null, home: "inicio", filter: "todos", lk: "link
 let D = { me: null, alunos: [], per: [], treinos: [], exec: [], leads: [], agenda: [], videos: [], aval: [], anam: [], notif: [], premios: [], resg: [], bonus: [], pag: [], modelos: [], desaf: [], parc: [], msg: [], ativ: [], metas: [], humor: [], mural: [], reac: [], rank: [], agua: [], dieta: [], pers: null, aluno: null };
 const PUB = new URLSearchParams(location.search).get("c"), REF = new URLSearchParams(location.search).get("r");
 try { const t0 = localStorage.getItem("tk_t"), t = t0 || "dark"; if (!t0) S.temaAuto = true; if (t !== "auto") { S.tema = t; document.documentElement.dataset.t = t } } catch (_) { S.tema = "dark"; document.documentElement.dataset.t = "dark" }
-const VERSAO = "2026.12.02-13";
+const VERSAO = "2026.12.02-15";
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { const up = () => r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) up() }); setInterval(up, 30 * 60e3) }).catch(() => {}); let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou || !navigator.serviceWorker.controller) return; recarregou = true; const el = document.activeElement; if (!el || !/INPUT|TEXTAREA/.test(el.tagName)) location.reload() }) }
 
 // ---------- dados ----------
 async function loadPro() {
+  sb.from("mp_assinaturas").select("*").then(x => { if (!x.error) { D.mpa = x.data || []; if (S.view === "detalhe") keep() } });
+  sb.from("pro_assinaturas").select("*").then(x => { if (!x.error) { D.proa = x.data || []; if (S.view === "assin") keep() } });
   const r = await Promise.all(["alunos", "periodizacoes", "treinos", "execucoes", "leads", "agenda", "videos", "avaliacoes", "anamneses", "notificacoes", "premios", "resgates", "bonus", "pagamentos", "modelos", "desafios", "parceiros", "mensagens", "atividades", "metas", "humor", "mural", "mural_reacoes", "ranking", "agua", "dietas"].map(t => sb.from(t).select("*")));
   r.forEach(x => { if (x.error) fail(x.error) });
   [D.alunos, D.per, D.treinos, D.exec, D.leads, D.agenda, D.videos, D.aval, D.anam, D.notif, D.premios, D.resg, D.bonus, D.pag, D.modelos, D.desaf, D.parc, D.msg, D.ativ, D.metas, D.humor, D.mural, D.reac, D.rank, D.agua, D.dieta] = r.map(x => x.data || []);
@@ -271,6 +273,7 @@ async function loadAluno() {
   if (!D.aluno) return;
   D.pers = (await sb.from("personals").select("*").eq("id", D.aluno.personal_id).maybeSingle()).data;
   const r = await Promise.all(["treinos", "execucoes", "agenda", "videos", "avaliacoes", "anamneses", "notificacoes", "premios", "resgates", "bonus", "pagamentos", "modelos", "desafios", "parceiros", "mensagens", "atividades", "metas", "humor", "mural", "mural_reacoes", "ranking", "agua", "dietas"].map(t => sb.from(t).select("*")));
+  sb.from("mp_assinaturas").select("*").then(x => { if (!x.error) D.mpa = x.data || [] });
   r.forEach(x => { if (x.error) fail(x.error) });
   [D.treinos, D.exec, D.agenda, D.videos, D.aval, D.anam, D.notif, D.premios, D.resg, D.bonus, D.pag, D.modelos, D.desaf, D.parc, D.msg, D.ativ, D.metas, D.humor, D.mural, D.reac, D.rank, D.agua, D.dieta] = r.map(x => x.data || []);
   D.treinos = D.treinos.filter(t => !t.arquivado).sort((a, b) => a.ordem - b.ordem); cacheSave(); warmImgs();
@@ -554,6 +557,33 @@ function tourDraw() {
   o.innerHTML = `${hl ? `<div class="tblk"></div>` + hl : `<div class="tbg"></div>`}<div class="tcard ${pos}"><small>${n} de ${TL.length}</small><b>${st.t}</b><p style="white-space:pre-line;text-align:left">${st.x}</p><div class="row" style="margin:0">${ult ? `<button class="btn" style="margin:0" data-a="tourfim">Concluir</button>` : `<button class="btn alt" style="margin:0;flex:1" data-a="tourno">Pular tutorial</button><button class="btn" style="margin:0;flex:1" data-a="tournx">Próximo →</button>`}</div></div>`;
 }
 addEventListener("resize", () => { if (S.tour && !S.tour.ask) tourDraw() });
+function proPagCard(P) {
+  if (S.pmok) return `<div class="card okc" style="text-align:center"><div style="font-size:42px">✅</div><b>Pagamento confirmado!</b><p class="sub" style="margin:6px 0 0">Plano ativo${D.me.plano_fim ? " até " + br(D.me.plano_fim) : ""}. Obrigado!</p></div>`;
+  const c = S.pmc;
+  if (c) return `<div class="card" style="text-align:center"><b>Pix de ${money(+c.valor)}</b><p class="sub" style="margin:6px 0 10px">Escaneie o QR Code ou copie o código no app do seu banco.</p>${c.qr_img ? `<img alt="QR Code Pix" src="data:image/png;base64,${c.qr_img}" style="width:220px;max-width:100%;background:#fff;padding:8px;border-radius:12px">` : ""}<div class="pixk" style="font-size:12px;font-weight:500;text-align:left;margin-top:10px">${esc(c.qr || "")}</div><button class="btn" data-a="pmcopy">Copiar código Pix</button><p class="sub" style="margin:10px 0 6px">⏳ Aguardando pagamento… a confirmação é automática.</p><button class="btn alt" data-a="pmcheck">Já paguei</button><button class="mini" data-a="pmcancel" style="margin-top:8px">Voltar</button></div>`;
+  const met = S.pmet || "pix";
+  let h = `<div class="card"><b>Pagar ${P.n} · ${money(P.p)}</b><p class="sub" style="margin:6px 0 10px">Confirmação automática: o plano libera na hora.</p><div class="htabs" style="margin:0 0 12px"><button data-a="pmet" data-m="pix" aria-pressed="${met === "pix"}">⚡ Pix</button><button data-a="pmet" data-m="cartao" aria-pressed="${met === "cartao"}">💳 Cartão</button></div>`;
+  h += met === "cartao" ? `<button class="btn" data-a="pmcartao">Pagar com cartão${P.m > 1 ? ` · até ${P.m}x de ${money(P.p / P.m)}` : ""}</button><p class="sub" style="font-size:12px;margin:8px 0 0;text-align:center">🔒 Pagamento na página segura do Mercado Pago. O Pulso não vê nem guarda os dados do cartão.</p>` : `<button class="btn" data-a="pmpix">Gerar Pix de ${money(P.p)}</button>`;
+  h += `</div>`;
+  const sa = (D.proa || []).slice().sort((x, y) => String(y.criado_em).localeCompare(String(x.criado_em)))[0];
+  if (sa && sa.status === "ativa") h += `<div class="card okc"><b>🔁 Renovação automática ativa</b><p class="sub" style="margin:6px 0 10px">${money(+sa.valor)} por mês no cartão${sa.proximo ? ` · próxima cobrança em ${br(sa.proximo)}` : ""}.</p><button class="btn alt" data-a="pmcancsub">Cancelar renovação automática</button></div>`;
+  else if (sa && sa.status === "pendente" && sa.link) h += `<div class="card"><b>🔁 Falta finalizar a renovação automática</b><p class="sub" style="margin:6px 0 10px">Cadastre o cartão na página do Mercado Pago para ativar.</p><a class="btn" href="${esc(sa.link)}">Finalizar no Mercado Pago</a><button class="btn alt" data-a="pmsubchk">Já finalizei</button><button class="mini" data-a="pmcancsub" style="margin-top:8px">Desistir</button></div>`;
+  else h += `<div class="card"><b>🔁 Mensal com renovação automática</b><p class="sub" style="margin:6px 0 10px">${money(50)} cobrados todo mês no cartão, sem precisar lembrar. Cancele quando quiser.${D.me.teste_ate && dias(D.me.teste_ate) >= 0 ? " Os dias grátis que faltam continuam valendo." : ""}</p>${S.psubform ? `<label for="pmem">E-mail da sua conta Mercado Pago</label><input id="pmem" type="email" autocomplete="email" value="${esc(S.meuEmail || "")}"><button class="btn" data-a="pmassinar">Continuar para o Mercado Pago</button>` : `<button class="btn alt" data-a="pmsubform">Ativar renovação automática</button>`}</div>`;
+  return h;
+}
+const proCall = b => mpCall({ alvo: "pro", volta: location.origin + location.pathname, ...b });
+const proRecarregar = async () => { const { data } = await sb.from("personals").select("*").eq("id", D.me.id).single(); if (data) D.me = data; const pa = await sb.from("pro_assinaturas").select("*"); if (!pa.error) D.proa = pa.data || [] };
+let pmTimer = null;
+function pmPoll(on) { clearInterval(pmTimer); pmTimer = null; if (!on) return; let n = 0; pmTimer = setInterval(async () => { if (!S.pmc || S.view !== "assin" || ++n > 200) return pmPoll(false); try { await pmVer(false) } catch (e) { } }, 6000) }
+async function pmVer(manual) { const r = await proCall({ acao: "status", id: S.pmc.mp_id }); if (r.status === "aprovado") { pmPoll(false); S.pmc = null; S.pmok = true; await proRecarregar(); toast("Pagamento confirmado! 🎉"); return keep() } if (["cancelled", "rejected", "expired", "cancelado"].includes(r.status)) { pmPoll(false); S.pmc = null; toast("Esse Pix expirou. Gere um novo."); return keep() } if (manual) toast("Ainda não recebemos. Pode levar alguns segundos.") }
+async function proRetorno(q) {
+  const pid = q.get("payment_id") || q.get("collection_id"), pre = q.get("preapproval_id"); if (!pid && !pre) return false; go("assin");
+  try {
+    if (pid) { const r = await proCall({ acao: "status", id: pid }); if (r.status === "aprovado") { S.pmok = true; await proRecarregar(); toast("Pagamento confirmado! 🎉") } else if (["pending", "in_process", "authorized"].includes(r.status)) toast("Pagamento em análise. Avisamos quando confirmar."); else toast("O pagamento não foi concluído. Tente de novo ou use o Pix.") }
+    if (pre) { const r = await proCall({ acao: "assinatura" }); await proRecarregar(); toast(r && r.status === "ativa" ? "Renovação automática ativada! 🎉" : "Recebemos! A ativação pode levar alguns minutos.") }
+  } catch (e) { toast(e.message) }
+  keep(); return true;
+}
 function vAssin() {
   const sel = S.pl || "tri", P = PLANOS.find(x => x.id === sel), m = D.me, ativo = m.plano_fim && dias(m.plano_fim) >= 0, cur = PLANOS.find(x => x.id === m.plano);
   let h = `<button class="back" data-a="go" data-v="perfil">‹ Voltar</button><h1>Assinatura</h1><p class="sub">Escolha o plano para usar o app com seus alunos.</p>`;
@@ -562,7 +592,9 @@ function vAssin() {
   else h += `<div class="card ${ativo ? "okc" : "alerta"}"><b>${ativo ? (cur ? "Plano " + cur.n + " ativo" : "Período de teste") : "Sem plano ativo"}</b><p class="sub" style="margin:6px 0 0">${m.plano_fim ? (ativo ? "Vale até " + br(m.plano_fim) + " (" + dias(m.plano_fim) + " dias)." : "Venceu em " + br(m.plano_fim) + ".") : "Assine para liberar todos os recursos."}</p></div>`;
   PLANOS.forEach(x => { const mes = x.p / x.m, eco = 50 * x.m - x.p; h += `<button class="card plano" data-a="plano" data-id="${x.id}" aria-pressed="${sel === x.id}">${x.id === "tri" ? `<span class="tag ok">Mais escolhido</span>` : ""}<div class="exh"><b>${x.n}</b><b style="font-size:22px">${money(x.p)}</b></div><span class="sub" style="margin:0">${money(mes)} por mês${eco > 0 ? " · economia de " + money(eco) : ""}</span></button>` });
   h += `<div class="card"><b>Tudo incluso</b>${["Alunos e treinos sem limite", "Periodização com vídeos dos exercícios", "Retenção, feedbacks e atualizações", "Anamnese e avaliações com fotos", "Notificações no app e WhatsApp", "Link de cadastro e login próprio do aluno"].map(t => `<div class="kv"><span style="color:var(--ink)">✓ ${t}</span></div>`).join("")}</div>`;
-  h += `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${ADMIN_WA}?text=${encodeURIComponent("Quero assinar o plano " + P.n + " (" + money(P.p) + ") do app. Meu nome: " + m.nome)}">Assinar ${P.n} por ${money(P.p)}</a><p class="sub center">O pagamento é combinado pelo WhatsApp (Pix). Pagamento automático dentro do app entra na etapa de programação.</p>`;
+  if (D.admin) return h + `<p class="sub center">👑 Você é o dono do Pulso: sua conta não é cobrada.</p>`;
+  h += proPagCard(P);
+  h += `<p class="sub center" style="margin-top:14px">Prefere combinar? <a target="_blank" rel="noopener" style="color:var(--ac)" href="https://wa.me/${ADMIN_WA}?text=${encodeURIComponent("Quero assinar o plano " + P.n + " (" + money(P.p) + ") do Pulso. Meu nome: " + m.nome)}">Falar no WhatsApp</a></p>`;
   return h;
 }
 
@@ -1115,7 +1147,7 @@ function vAuto() {
   return h;
 }
 async function entrarSeguro(t = 0) {
-  try { await entrar(); pushChecar().then(() => { if (S.view === "auto" || S.view === "aluno") keep() }); const qv = new URLSearchParams(location.search).get("v"); if (qv) { history.replaceState(null, "", location.pathname); abrirV(qv) } }
+  try { await entrar(); pushChecar().then(() => { if (S.view === "auto" || S.view === "aluno") keep() }); const q0 = new URLSearchParams(location.search), qv = q0.get("v"); if (S.role && (q0.get("payment_id") || q0.get("collection_id") || q0.get("preapproval_id"))) { history.replaceState(null, "", location.pathname); S.role === "aluno" ? mpRetorno(q0) : proRetorno(q0) } else if (qv) { history.replaceState(null, "", location.pathname); abrirV(qv) } }
   catch (e) {
     const { data } = await sb.auth.getSession().catch(() => ({ data: {} }));
     if (!data || !data.session) return go("boas");
@@ -1480,7 +1512,7 @@ function vNovo() {
 function vDetalhe() {
   const a = alunoById(S.sel); if (!a) return vAlunos();
   const p = perDe(a), ts = treinosDe(a), le = lastExec(a), vn = a.vencimento ? dias(a.vencimento) : null;
-  const status = [le ? "último treino " + (dias(le) === 0 ? "hoje" : -dias(le) === 1 ? "ontem" : "há " + (-dias(le)) + " dias") : "ainda não treinou", vn === null ? "" : vn < 0 ? `<span style="color:#ff8589">plano vencido</span>` : vn <= 5 ? `<span style="color:#ffc14d">vence em ${vn} dia${vn === 1 ? "" : "s"}</span>` : "plano até " + br(a.vencimento)].filter(Boolean).join(" · ");
+  const status = [le ? "último treino " + (dias(le) === 0 ? "hoje" : -dias(le) === 1 ? "ontem" : "há " + (-dias(le)) + " dias") : "ainda não treinou", vn === null ? "" : vn < 0 ? `<span style="color:#ff8589">plano vencido</span>` : vn <= 5 ? `<span style="color:#ffc14d">vence em ${vn} dia${vn === 1 ? "" : "s"}</span>` : "plano até " + br(a.vencimento), (D.mpa || []).some(x => x.aluno_id === a.id && x.status === "ativa") ? `<span style="color:#5fd98f">🔁 renova no cartão</span>` : ""].filter(Boolean).join(" · ");
   let h = `<button class="back" data-a="go" data-v="alunos">‹ Voltar</button><div class="top">${avatar(a.nome, a.foto_path, "width:64px;height:64px;font-size:26px")}<div style="min-width:0"><h1 style="margin:0">${esc(a.nome)}</h1><span class="sub">${status}</span></div></div>`;
   const qi = (ic, t, attr, badge) => `<button class="qi" ${attr}><i>${ic}${badge ? `<em>${badge}</em>` : ""}</i>${t}</button>`;
   h += `<div class="card qgrid">${a.whatsapp ? `<a class="qi" target="_blank" rel="noopener" href="https://wa.me/${waNum(a.whatsapp)}"><i>💬</i>WhatsApp</a>` : qi("💬", "WhatsApp", `data-a="go" data-v="editaluno"`)}${qi("🔑", "Acesso", `data-a="acc"`, a.user_id ? "" : "!")}${qi("📏", "Avaliações", `data-a="go" data-v="aval"`)}${qi("⋯", "Mais", `data-a="dmore"`)}</div>`;
@@ -1758,7 +1790,28 @@ function mpCard(val0) {
   const brl = v => "R$ " + (+v).toFixed(2).replace(".", ","), c = S.mpc, nm = S.mpm || 1;
   if (S.mpok) return `<div class="card" style="text-align:center"><div style="font-size:42px">✅</div><b>Pagamento confirmado!</b><p class="sub" style="margin:6px 0 0">Seu plano foi renovado${D.aluno.vencimento ? " até " + br(D.aluno.vencimento) : ""}.</p></div>`;
   if (c) return `<div class="card" style="text-align:center"><b>Pix de ${brl(c.valor)}</b><p class="sub" style="margin:6px 0 10px">Escaneie o QR Code ou copie o código no app do seu banco.</p>${c.qr_img ? `<img alt="QR Code Pix" src="data:image/png;base64,${c.qr_img}" style="width:220px;max-width:100%;background:#fff;padding:8px;border-radius:12px">` : ""}<div class="pixk" style="font-size:12px;font-weight:500;text-align:left;margin-top:10px">${esc(c.qr || "")}</div><button class="btn" data-a="mpcopy">Copiar código Pix</button><p class="sub" style="margin:10px 0 6px">⏳ Aguardando pagamento… a confirmação é automática.</p><button class="btn alt" data-a="mpcheck">Já paguei</button><button class="mini" data-a="mpcancel" style="margin-top:8px">Voltar</button></div>`;
-  return `<div class="card"><b>Pagar agora pelo app</b><p class="sub" style="margin:6px 0 10px">Pix com confirmação automática. Não precisa mandar comprovante.</p><div class="chips">${[1, 3, 6].map(n => `<button class="chip" data-a="mpm" data-n="${n}" aria-pressed="${nm === n}">${n} ${n > 1 ? "meses" : "mês"}</button>`).join("")}</div><div class="kv"><span>Total</span><b>${val0 ? brl(precoPer(D.aluno, D.pers, nm)) + (nm > 1 ? `<small style="display:block;font-weight:400;color:var(--mute);text-align:right">${brl(precoPer(D.aluno, D.pers, nm) / nm)}/mês</small>` : "") : "-"}</b></div><button class="btn" data-a="mpgerar"${val0 ? "" : " disabled"}>Gerar Pix</button></div>`;
+  const met = S.mpmet || "pix", tot = val0 ? precoPer(D.aluno, D.pers, nm) : 0;
+  let h = `<div class="card"><b>Pagar agora pelo app</b><p class="sub" style="margin:6px 0 10px">Confirmação automática. Não precisa mandar comprovante.</p><div class="htabs" style="margin:0 0 12px"><button data-a="mpmet" data-m="pix" aria-pressed="${met === "pix"}">⚡ Pix</button><button data-a="mpmet" data-m="cartao" aria-pressed="${met === "cartao"}">💳 Cartão</button></div><div class="chips">${[1, 3, 6].map(n => `<button class="chip" data-a="mpm" data-n="${n}" aria-pressed="${nm === n}">${n} ${n > 1 ? "meses" : "mês"}</button>`).join("")}</div><div class="kv"><span>Total</span><b>${val0 ? brl(tot) + (nm > 1 ? `<small style="display:block;font-weight:400;color:var(--mute);text-align:right">${met === "cartao" ? `em até ${nm}x de ${brl(tot / nm)}` : brl(tot / nm) + "/mês"}</small>` : "") : "-"}</b></div>`;
+  h += met === "cartao" ? `<button class="btn" data-a="mpcartao"${val0 ? "" : " disabled"}>Pagar com cartão</button><p class="sub" style="font-size:12px;margin:8px 0 0;text-align:center">🔒 Você paga na página segura do Mercado Pago. O app não vê nem guarda os dados do cartão.${nm > 1 ? " O parcelamento pode ter juros da operadora." : ""}</p>` : `<button class="btn" data-a="mpgerar"${val0 ? "" : " disabled"}>Gerar Pix</button>`;
+  h += `</div>` + mpAssinCard(val0);
+  return h;
+}
+function mpAssinCard(val0) {
+  const brl = v => "R$ " + (+v).toFixed(2).replace(".", ","), s = (D.mpa || []).filter(x => x.aluno_id === D.aluno.id).sort((x, y) => String(y.criado_em).localeCompare(String(x.criado_em)))[0], mensal = precoPer(D.aluno, D.pers, 1);
+  if (s && s.status === "ativa") return `<div class="card okc"><b>🔁 Renovação automática ativa</b><p class="sub" style="margin:6px 0 10px">${brl(s.valor)} por mês no cartão${s.proximo ? ` · próxima cobrança em ${br(s.proximo)}` : ""}. Seu plano renova sozinho.</p><button class="btn alt" data-a="mpcancsub">Cancelar renovação automática</button></div>`;
+  if (s && s.status === "pendente" && s.link) return `<div class="card"><b>🔁 Falta finalizar a renovação automática</b><p class="sub" style="margin:6px 0 10px">Cadastre o cartão na página do Mercado Pago para ativar.</p><a class="btn" href="${esc(s.link)}">Finalizar no Mercado Pago</a><button class="btn alt" data-a="mpsubchk">Já finalizei</button><button class="mini" data-a="mpcancsub" style="margin-top:8px">Desistir</button></div>`;
+  if (!val0 || !(mensal > 0)) return "";
+  return `<div class="card"><b>🔁 Renovação automática no cartão</b><p class="sub" style="margin:6px 0 10px">${brl(mensal)} cobrados todo mês no cartão de crédito. Você não precisa lembrar de pagar e pode cancelar quando quiser.</p>${S.subform ? `<label for="mpem">E-mail da sua conta Mercado Pago</label><input id="mpem" type="email" value="${esc(D.aluno.email || "")}" autocomplete="email"><p class="sub" style="font-size:12px;margin:-4px 0 10px">Use o mesmo e-mail com que você entra no Mercado Pago. Se não tiver conta, dá para criar na hora.</p><button class="btn" data-a="mpassinar">Continuar para o Mercado Pago</button>` : `<button class="btn alt" data-a="mpsubform">Ativar renovação automática</button>`}</div>`;
+}
+function mpaSet(r) { if (!r || !r.id) return; D.mpa = (D.mpa || []).filter(x => x.id !== r.id); D.mpa.push(r) }
+async function mpRetorno(q) {
+  const pid = q.get("payment_id") || q.get("collection_id"), pre = q.get("preapproval_id");
+  if (!pid && !pre) return false; go("plano");
+  try {
+    if (pid) { const r = await mpCall({ acao: "status", id: pid }); if (r.status === "aprovado") { S.mpok = true; await loadAluno(); toast("Pagamento confirmado! 🎉") } else if (["pending", "in_process", "authorized"].includes(r.status)) toast("Pagamento em análise. Avisamos quando confirmar."); else toast("O pagamento não foi concluído. Tente de novo ou use o Pix.") }
+    if (pre) { const r = await mpCall({ acao: "assinatura" }); mpaSet(r); toast(r && r.status === "ativa" ? "Renovação automática ativada! 🎉" : "Recebemos! A ativação pode levar alguns minutos.") }
+  } catch (e) { toast(e.message) }
+  keep(); return true;
 }
 async function mpCall(body) {
   const { data, error } = await sb.functions.invoke("mercadopago", { body });
@@ -2407,6 +2460,22 @@ async function A(act, t) {
     case "instalar": { if (deferInst) { deferInst.prompt(); try { await deferInst.userChoice } catch (e) {} deferInst = null } return keep() }
     case "instx": S.instx = 1; try { localStorage.setItem("tk_inst", String(Date.now())) } catch (e) {} return keep();
     case "mpm": S.mpm = +d.n; return keep();
+    case "mpmet": S.mpmet = d.m; return keep();
+    case "pmet": S.pmet = d.m; return keep();
+    case "pmpix": { try { S.pmc = await proCall({ plano: S.pl || "tri" }); S.pmok = false; pmPoll(true) } catch (e) { toast(e.message) } return keep() }
+    case "pmcopy": try { await navigator.clipboard.writeText(S.pmc.qr); toast("Código Pix copiado") } catch (e) { toast("Segure o código para copiar") } return;
+    case "pmcheck": try { await pmVer(true) } catch (e) { toast(e.message) } return;
+    case "pmcancel": pmPoll(false); S.pmc = null; return keep();
+    case "pmcartao": { try { const r = await proCall({ acao: "cartao", plano: S.pl || "tri" }); if (!r.link) throw new Error("Não foi possível abrir o pagamento."); toast("Abrindo o Mercado Pago…"); location.href = r.link } catch (e) { toast(e.message) } return }
+    case "pmsubform": S.psubform = 1; keep(); if (!S.meuEmail) sb.auth.getSession().then(({ data }) => { const e = data && data.session && data.session.user.email; if (e) { S.meuEmail = e; const i = $("#pmem"); if (i && !i.value) i.value = e } }).catch(() => { }); return;
+    case "pmassinar": { try { const r = await proCall({ acao: "assinar", email: val("pmem") }); await proRecarregar(); if (r.status === "ativa") { toast("Renovação automática já está ativa ✓"); return keep() } if (r.link) { toast("Abrindo o Mercado Pago…"); location.href = r.link; return } } catch (e) { toast(e.message) } return keep() }
+    case "pmsubchk": { try { const r = await proCall({ acao: "assinatura" }); await proRecarregar(); toast(r && r.status === "ativa" ? "Renovação automática ativa ✓" : "Ainda não confirmou. Se já cadastrou o cartão, aguarde alguns minutos.") } catch (e) { toast(e.message) } return keep() }
+    case "pmcancsub": { if (!confirm("Cancelar a renovação automática? Seu plano continua valendo até o vencimento.")) return; try { await proCall({ acao: "cancelar_assinatura" }); await proRecarregar(); S.psubform = 0; toast("Renovação automática cancelada") } catch (e) { toast(e.message) } return keep() }
+    case "mpcartao": { try { const r = await mpCall({ acao: "cartao", meses: S.mpm || 1, volta: location.origin + location.pathname }); if (!r.link) throw new Error("Não foi possível abrir o pagamento."); toast("Abrindo o Mercado Pago…"); location.href = r.link } catch (e) { toast(e.message) } return }
+    case "mpsubform": S.subform = 1; return keep();
+    case "mpassinar": { try { const r = await mpCall({ acao: "assinar", email: val("mpem"), volta: location.origin + location.pathname }); mpaSet(r); if (r.status === "ativa") { toast("Renovação automática já está ativa ✓"); return keep() } if (r.link) { toast("Abrindo o Mercado Pago…"); location.href = r.link; return } } catch (e) { toast(e.message) } return keep() }
+    case "mpsubchk": { try { const r = await mpCall({ acao: "assinatura" }); mpaSet(r); toast(r && r.status === "ativa" ? "Renovação automática ativa ✓" : "Ainda não confirmou. Se já cadastrou o cartão, aguarde alguns minutos.") } catch (e) { toast(e.message) } return keep() }
+    case "mpcancsub": { if (!confirm("Cancelar a renovação automática? Seu plano continua valendo até o vencimento, mas não será mais cobrado sozinho.")) return; try { const r = await mpCall({ acao: "cancelar_assinatura" }); mpaSet(r); S.subform = 0; toast("Renovação automática cancelada") } catch (e) { toast(e.message) } return keep() }
     case "mpgerar": { try { S.mpc = await mpCall({ meses: S.mpm || 1 }); S.mpok = false; mpPoll(true) } catch (e) { toast(e.message) } return keep() }
     case "mpcopy": try { await navigator.clipboard.writeText(S.mpc.qr); toast("Código Pix copiado") } catch (e) { toast("Segure o código para copiar") } return;
     case "mpcheck": try { await mpVer(true) } catch (e) { toast(e.message) } return;
