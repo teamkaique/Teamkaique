@@ -354,6 +354,16 @@ html.flt #app .chip[aria-pressed="true"],html.flt #app .htabs button[aria-presse
 .ahero small{background:var(--gr);-webkit-background-clip:text;background-clip:text;color:transparent}
 .atl button{color:var(--ink,#eee)}.atl button svg{box-sizing:border-box;width:40px!important;height:40px!important;padding:9px;border-radius:12px;background:var(--gr);color:#fff}
 .awa{background:#25D366!important}
+
+nav a.nvl{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 11px system-ui;min-height:62px;color:var(--mute);text-decoration:none;-webkit-tap-highlight-color:transparent}
+html[data-t="dark"] nav a.nvl{border-radius:22px;min-height:54px;color:#8e8e96}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#app.vin{animation:vin .24s ease-out}
+@media (prefers-reduced-motion:reduce){#app.vin{animation:none}}
+html.flt #app .avl .av{width:84px!important;height:84px!important;font-size:34px!important}
+html.flt #app .avl.mme{display:flex!important;width:100%;box-sizing:border-box;text-align:left;flex-direction:row!important;align-items:center;gap:12px;padding:10px 2px;cursor:pointer;border-bottom:1px solid var(--lnc,var(--line))}
+html.flt #app .avl.mme .av{width:40px!important;height:40px!important;font-size:16px!important}
+.avl.mme span{display:flex;flex-direction:column}.avl.mme small{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -392,7 +402,7 @@ const S = { view: "boas", role: null, home: "inicio", filter: "ativos", lk: "lin
 let D = { me: null, alunos: [], per: [], treinos: [], exec: [], leads: [], agenda: [], videos: [], aval: [], anam: [], notif: [], premios: [], resg: [], bonus: [], pag: [], modelos: [], desaf: [], parc: [], msg: [], ativ: [], metas: [], humor: [], mural: [], reac: [], rank: [], agua: [], dieta: [], pers: null, aluno: null };
 const PUB = new URLSearchParams(location.search).get("c"), REF = new URLSearchParams(location.search).get("r");
 try { const t0 = localStorage.getItem("tk_t"), t = t0 || "dark"; if (!t0) S.temaAuto = true; if (t !== "auto") { S.tema = t; document.documentElement.dataset.t = t } } catch (_) { S.tema = "dark"; document.documentElement.dataset.t = "dark" }
-const VERSAO = "2026.12.03-21";
+const VERSAO = "2026.12.03-22";
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { const up = () => r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) up() }); setInterval(up, 30 * 60e3) }).catch(() => {}); let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou || !navigator.serviceWorker.controller) return; recarregou = true; const el = document.activeElement; if (!el || !/INPUT|TEXTAREA/.test(el.tagName)) location.reload() }) }
 
 // ---------- dados ----------
@@ -649,6 +659,7 @@ function marcaApp() {
 }
 // ---------- novidades do app (escritas a cada atualização) ----------
 const NOVIDADES = [
+  { id: 18, d: "2026-12-03", p: "todos", t: "✨ Transição entre telas", x: "Agora as páginas aparecem com uma transição suave. No app do aluno, o Menu mostra a foto do personal e o Instagram abre sem travar a tela." },
   { id: 17, d: "2026-12-03", p: "todos", t: "🎨 Cores em gradiente", x: "Botões, atalhos e linhas do app agora em degradê na cor do app, sem perder o visual limpo." },
   { id: 16, d: "2026-12-03", p: "todos", t: "🏠 Novo Início do aluno", x: "Mais limpo: treino de hoje em uma linha, atalhos para Treinos, Aeróbico, Avaliações e Progresso, água e sono com um toque e WhatsApp do personal no canto da tela." },
   { id: 15, d: "2026-12-03", p: "pro", t: "⚡ Nova aba Atividade", x: "Mais limpa, com filtros (Treinos, Feedbacks, Alunos, Pagamentos), quem está treinando agora e bolinha vermelha no que você ainda não viu." },
@@ -1367,6 +1378,7 @@ function resumoAval(l) {
 }
 
 // ---------- navegação ----------
+function igUrl() { const u = String((D.pers || {}).instagram || "").trim().replace(/^@/, ""); return /^https?:/.test(u) ? u : "https://instagram.com/" + u.replace(/^.*instagram\.com\//, "") }
 function go(v, o) { if (S.role === "aluno" && v === "inicio") v = "aluno"; if (v === "detalhe" && S.inRot && S.view !== "rotina") v = "rotina"; if (v === "calc" && S.view !== "treino") S.calcBack = "perfil"; S.anedit = false; S.an = null; if (v === "plano") S.mpok = false; if (v === "notif") { S.nsent = null; S.nt = null } if (v === "aval" && S.view !== "novaaval" && S.view !== "aval") S.avt = null; S.acc = 0; S.qmore = 0; S.dmore = 0; S.tmore = 0; S.pmore = 0; if (v === "auto") S.alog = null; if (v === "admin") S.adm = null; Object.assign(S, o || {}); S.view = v; render(); if (rtPend && RT_SAFE.includes(v)) rtLater() }
 const keep = () => { const y = window.scrollY; render(); window.scrollTo(0, y) };
 const NIC = {ig:`<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>`,menu:`<path d="M4 7h16M4 12h16M4 17h16"/>`,star:`<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>`,bolt:`<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>`,home:`<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>`,chart:`<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>`,cal:`<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>`,user:`<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>`,users:`<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .7 3.2 2.3 3.8 5"/>`};
@@ -1411,10 +1423,10 @@ function render() {
   $("#hd").innerHTML = logo && E.topo !== "nome" ? `<img class="hdlogo" src="${esc(marcaUrl(logo))}" alt="Logo">` : `<b>${esc(E.topo === "nome" ? nt.toUpperCase() : "PULSO")}</b>`;
   const tabs = S.role === "aluno" ? [["aluno", "Início", "home"], ...(D.pers && D.pers.instagram ? [["_ig", "Instagram", "ig"]] : [["evoa", "Evolução", "chart"]]), ["pontos", "Pontos", "star"], ["perfil", "Menu", "menu"]] : [["inicio", "Início", "home"], ["alunos", "Alunos", "users"], ["feed", "Atividade", "bolt"], ["perfil", "Perfil", "user"]];
   const nv = $("#nv"); nv.hidden = bare || S.view === "treino" || S.view === "fbk";
-  nv.innerHTML = tabs.map(t => `<button data-a="go" data-v="${t[0]}" aria-current="${t[0] === S.view ? "page" : "false"}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIC[t[2]]}</svg><span>${t[1]}</span></button>`).join("");
+  nv.innerHTML = tabs.map(t => t[0] === "_ig" ? `<a class="nvl" href="${esc(igUrl())}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIC.ig}</svg><span>${t[1]}</span></a>` : `<button data-a="go" data-v="${t[0]}" aria-current="${t[0] === S.view ? "page" : "false"}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIC[t[2]]}</svg><span>${t[1]}</span></button>`).join("");
   const V = { boas, auth: vAuth, pub: vPub, obrigado: () => `<h1>Cadastro enviado</h1><p class="sub">Seu personal vai entrar em contato pelo WhatsApp.</p>`, inicio: vInicio, alunos: vAlunos, novo: vNovo, detalhe: vDetalhe, editprog: vEditProg, novotreino: vNovoTreino, fichat: vFichaT, evo: vEvo, fbs: vFbs, link: vLink, agenda: vAgenda, feed: vFeed, rotinas: vRotinas, rotina: vRotina, completar: vCompletar, pendente: vPendente, admin: vAdmin, impa: vImpA, importar: vImport, impt: vImpT, personalizar: vPersonalizar, treinosA: vTreinosA, esfriando: () => { S.esfAll = 1; return `<button class="back" data-a="go" data-v="inicio">‹ Voltar</button><h1>❄️ Alunos esfriando</h1><p class="sub">5 dias ou mais sem treinar. Toque no WhatsApp para mandar a mensagem pronta.</p>` + (esfriaCard() || `<p class="empty">Ninguém esfriando agora 💪</p>`) }, novid: vNovid, cores: vCores, checkin: vCheckin, videosA: vVideosA, prod: vProd, assist: vAssist, auto: vAuto, perfil: vPerfil, editperfil: vEditPerfil, aluno: vAluno, treino: vTreino, fbk: vFbk, agendaA: vAgendaA, retencao: vRetencao, editaluno: vEditAluno, aval: vAval, novaaval: vNovaAval, evoa: vEvoA, fbc: vFbCentral, calc: vCalc, ativ: vAtiv, biblioteca: vBiblioteca, relat: vRelat, indicar: vIndicar, mural: vMural, modelos: vModelos, aplicarm: vAplicarM, desafios: vDesafios, parceiros: vParceiros, msgs: vMsgs, chat: vChat, pontos: () => S.role === "aluno" ? vPontos() : vPontosPro(), notif: vNotif, assin: vAssin, avisos: vAvisos, upd: vUpd, anam: vAnam, anamcfg: vAnamCfg, dieta: vDieta, dietaA: vDietaA, gerar: vGerar, fichapdf: vFichaPdf, celeb: vCeleb, plano: vPlanoA, senha: vSenha };
   let html; try { html = (V[S.view] || vInicio)() } catch (err) { console.error("view " + S.view, err); html = `<div class="card" style="text-align:center;padding:24px 16px;margin-top:20px"><p style="font-size:38px;margin:0">😕</p><b>Algo deu errado nesta tela</b><p class="sub">Toque abaixo para voltar. Se continuar, feche e abra o app de novo.</p><button class="btn" data-a="go" data-v="${S.role === "aluno" ? "aluno" : "inicio"}">Voltar ao início</button></div>` }
-  app.innerHTML = html; if (S.role) novAviso(); window.scrollTo(0, S.view === "chat" ? 1e6 : 0);
+  app.innerHTML = html; if (render._v !== S.view) { render._v = S.view; app.classList.remove("vin"); void app.offsetWidth; app.classList.add("vin") } if (S.role) novAviso(); window.scrollTo(0, S.view === "chat" ? 1e6 : 0);
   if (S.view === "treino") runSave(); tourDraw();
   const g = $("#grp"); if (g) fillEx(); signedImgs();
 }
@@ -1588,7 +1600,8 @@ function subRealtimeAll() {
   } catch (e) { }
 }
 // ao voltar para o app (tela desbloqueada, troca de aba) atualiza na hora
-document.addEventListener("visibilitychange", () => { if (!document.hidden && S.role) { sb.auth.getSession().catch(() => { }); rtLater() } });
+window.addEventListener("pageshow", () => { const ap = $("#app"); if (ap && !ap.innerHTML.trim()) try { render() } catch (e) { } });
+document.addEventListener("visibilitychange", () => { const ap = $("#app"); if (!document.hidden && ap && !ap.innerHTML.trim()) try { render() } catch (e) { } if (!document.hidden && S.role) { sb.auth.getSession().catch(() => { }); rtLater() } });
 window.addEventListener("focus", () => { if (S.role) rtLater() });
 window.addEventListener("online", () => { if (S.role) rtLater() });
 // garantia: confere a cada 30s se a tela está aberta
@@ -2117,6 +2130,9 @@ function vAgenda() {
 function vPerfil() {
   const nome = S.role === "aluno" ? (D.aluno ? D.aluno.nome : "Aluno") : D.me.nome;
   const it = S.role === "aluno" ? [["📝", "Minha anamnese", "anam"], ["⭐", "Meus pontos", "pontos"], ["🏆", "Desafios", "desafios"], ["🤝", "Parceiros", "parceiros"], ["✉️", "Mensagens", "chat"], ["📊", "Meu relatório do mês", "relat"], ["🏃", "Aeróbico e atividades", "ativ"], ["📝", "Check-in da semana", "checkin"], ["🎥", "Meus vídeos de execução", "videosA"], ["🏅", "Mural da turma", "mural"], ["👥", "Indique um amigo", "indicar"], ["🧮", "Calculadora de carga", "calc"], ["📲", "Instalar o app", "instinfo"], ["🔔", "Notificações", "pushon"], ["💳", "Meu plano", "plano"], ["🥗", "Meu plano alimentar", "dietaA"], ["🔒", "Alterar senha", "senha"], ["🎉", "Novidades" + (novNovas() ? " 🔴" : ""), "novid"], ["🎨", "Cor e aparência", "cores"], ["🎓", "Tutorial do app", "tour"], ["📄", "Política de Privacidade", "priv"]] : [...(D.admin ? [["👑", "Painel do dono", "admin"]] : []), ["⚡", "Automações e notificações", "auto"], ["🎉", "Novidades" + (novNovas() ? " 🔴" : ""), "novid"], ["🎨", "Personalizar app", "personalizar"], ["🎓", "Tutorial do app", "tour"], ["✏️", "Editar perfil", "editperfil"], ["📝", "Perguntas da anamnese", "anamcfg"], ["💳", "Assinatura", "assin"], ["📅", "Agenda", "agenda"], ["👥", "Convide um amigo", "wa"], ["🤝", "Parceiros", "parceiros"], ["⭐", "Pontos", "pontos"], ["🧮", "Calculadora de carga", "calc"], ["💾", "Baixar backup dos dados", "backup"], ["🌗", "Aparência", "tema"], ["📄", "Política de Privacidade", "priv"]];
+  if (S.role === "aluno") { const p = D.pers || {}; let h = `<div class="ahd" style="margin-bottom:4px">${avatar(p.nome || "P", p.foto_path, "")}<b>${esc(p.nome || "Seu personal")}</b>${p.cref ? `<small>CREF ${esc(p.cref)}</small>` : ""}</div><label class="avl mme" aria-label="Alterar minha foto">${avatar(nome, D.aluno && D.aluno.foto_path, "")}<input type="file" accept="image/*" data-upf hidden><span><b>${esc(nome)}</b><small>Toque para trocar sua foto</small></span></label>`;
+    h += `<div class="card">` + it.map(x => { const n = `<i>${x[0]}</i>${x[1]}`; return x[2] === "priv" ? `<a class="item" href="privacidade.html" target="_blank" rel="noopener">${n}</a>` : ["instinfo", "pushon", "tour"].includes(x[2]) ? `<button class="item" data-a="${x[2]}">${n}</button>` : `<button class="item" data-a="go" data-v="${x[2]}">${n}</button>` }).join("") + `</div>`;
+    return h + `<button class="btn" data-a="sair">Sair do app</button><p class="sub" style="text-align:center;margin:14px 0 0;opacity:.5;font-size:12px">Pulso · versão ${VERSAO}</p>` }
   let h = `<div class="top" style="flex-direction:column;text-align:center"><label class="avl" aria-label="Alterar foto do perfil">${avatar(nome, S.role === "aluno" ? (D.aluno && D.aluno.foto_path) : D.me.foto_path, "width:96px;height:96px;font-size:40px")}<input type="file" accept="image/*" data-upf hidden><span class="camb">📷</span></label><span class="sub" style="margin:6px 0 0;font-size:12px">Toque na foto para alterar</span><h1>${esc(nome)}</h1></div>`;
   if (it.length) h += `<div class="card">` + it.map(x => { const n = `<i>${x[0]}</i>${x[1]}`; return x[2] === "priv" ? `<a class="item" href="privacidade.html" target="_blank" rel="noopener">${n}</a>` : x[2] === "backup" ? `<button class="item" data-a="backup">${n}</button>` : ["instinfo", "pushon", "tour"].includes(x[2]) ? `<button class="item" data-a="${x[2]}"><i>${x[0]}</i>${x[1]}</button>` : x[2] === "tema" ? `<button class="item" data-a="tema"><i>${x[0]}</i>Aparência: ${TEMA[S.tema || "auto"]}</button>` : x[2] === "wa" ? `<a class="item" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Treine comigo no app do personal " + D.me.nome + ": " + SITE + "?c=" + D.me.id)}">${n}</a>` : `<button class="item" ${x[2] ? `data-a="go" data-v="${x[2]}"` : `data-a="soon" data-t="${x[1]}"`}>${n}</button>` }).join("") + `</div>`;
   return h + `<button class="btn" data-a="sair">Sair do app</button><p class="sub" style="text-align:center;margin:14px 0 0;opacity:.5;font-size:12px">Pulso · versão ${VERSAO}</p>`;
@@ -2583,7 +2599,7 @@ const val = id => { const e = $("#" + id); return e ? e.value.trim() : "" };
 async function A(act, t) {
   const d = t.dataset;
   switch (act) {
-    case "go": if (d.v === "_ig") { const u = String((D.pers || {}).instagram || "").trim().replace(/^@/, ""); if (u) window.open(/^https?:/.test(u) ? u : "https://instagram.com/" + u.replace(/^.*instagram\.com\//, ""), "_blank", "noopener"); return }
+    case "go": if (d.v === "_ig") return;
       if (d.v === "pontos" && S.role !== "aluno" && D.me.ranking_on) syncRank().then(() => { if (S.view === "pontos") keep() }).catch(() => { }); return go(d.v, d.v === "alunos" ? { reord: false } : {});
     case "papel": { S.role = d.p === "aluno" ? "aluno" : null; S.auth = "login"; let l = null; try { l = JSON.parse(LS.g("tk_last") || "null") } catch (e) { } S.lastEm = l && l.role === (d.p === "aluno" ? "aluno" : "pro") ? l.email : null; return go("auth") }
     case "authmode": S.auth = d.m; S.fsent = null; return go("auth");
