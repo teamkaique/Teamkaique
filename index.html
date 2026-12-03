@@ -364,6 +364,8 @@ html.flt #app .avl .av{width:84px!important;height:84px!important;font-size:34px
 html.flt #app .avl.mme{display:flex!important;width:100%;box-sizing:border-box;text-align:left;flex-direction:row!important;align-items:center;gap:12px;padding:10px 2px;cursor:pointer;border-bottom:1px solid var(--lnc,var(--line))}
 html.flt #app .avl.mme .av{width:40px!important;height:40px!important;font-size:16px!important}
 .avl.mme span{display:flex;flex-direction:column}.avl.mme small{color:var(--mute)}
+
+.arun{cursor:default}.arun .arm{color:var(--mute)!important;-webkit-text-fill-color:var(--mute);background:none!important;font-weight:500!important}.arc{all:unset;cursor:pointer;background:var(--gr);color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;font-size:12.5px}.arx{all:unset;cursor:pointer;color:var(--mute);padding:6px 8px;font-size:13px}
 </style>
 </head>
 <body>
@@ -402,7 +404,7 @@ const S = { view: "boas", role: null, home: "inicio", filter: "ativos", lk: "lin
 let D = { me: null, alunos: [], per: [], treinos: [], exec: [], leads: [], agenda: [], videos: [], aval: [], anam: [], notif: [], premios: [], resg: [], bonus: [], pag: [], modelos: [], desaf: [], parc: [], msg: [], ativ: [], metas: [], humor: [], mural: [], reac: [], rank: [], agua: [], dieta: [], pers: null, aluno: null };
 const PUB = new URLSearchParams(location.search).get("c"), REF = new URLSearchParams(location.search).get("r");
 try { const t0 = localStorage.getItem("tk_t"), t = t0 || "dark"; if (!t0) S.temaAuto = true; if (t !== "auto") { S.tema = t; document.documentElement.dataset.t = t } } catch (_) { S.tema = "dark"; document.documentElement.dataset.t = "dark" }
-const VERSAO = "2026.12.03-22";
+const VERSAO = "2026.12.03-23";
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { const up = () => r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) up() }); setInterval(up, 30 * 60e3) }).catch(() => {}); let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou || !navigator.serviceWorker.controller) return; recarregou = true; const el = document.activeElement; if (!el || !/INPUT|TEXTAREA/.test(el.tagName)) location.reload() }) }
 
 // ---------- dados ----------
@@ -659,6 +661,7 @@ function marcaApp() {
 }
 // ---------- novidades do app (escritas a cada atualização) ----------
 const NOVIDADES = [
+  { id: 19, d: "2026-12-03", p: "todos", t: "💾 Treino não se perde mais", x: "Se o app fechar no meio do treino, ao abrir de novo ele volta de onde parou: séries marcadas, cargas, tempo do treino e descanso." },
   { id: 18, d: "2026-12-03", p: "todos", t: "✨ Transição entre telas", x: "Agora as páginas aparecem com uma transição suave. No app do aluno, o Menu mostra a foto do personal e o Instagram abre sem travar a tela." },
   { id: 17, d: "2026-12-03", p: "todos", t: "🎨 Cores em gradiente", x: "Botões, atalhos e linhas do app agora em degradê na cor do app, sem perder o visual limpo." },
   { id: 16, d: "2026-12-03", p: "todos", t: "🏠 Novo Início do aluno", x: "Mais limpo: treino de hoje em uma linha, atalhos para Treinos, Aeróbico, Avaliações e Progresso, água e sono com um toque e WhatsApp do personal no canto da tela." },
@@ -1505,7 +1508,7 @@ async function entrar() {
       S.role = "aluno"; await loadAluno();
       if (!D.aluno && LS.g("tk_claim")) { const { data: ok } = await sb.rpc("claim_aluno", { p_codigo: LS.g("tk_claim") }); LS.d("tk_claim"); if (ok) await loadAluno() }
       if (!D.aluno) { const { data: ml } = await sb.rpc("meu_lead"); S.lead = ml || null; S.meuEm = data.session.user.email; aguardar(true) }
-      go("aluno"); if (D.aluno && !LS.g("tk_tour_a_" + D.aluno.id) && !S.tour) { S.tour = { ask: 1, a: true }; tourDraw() }
+      go("aluno"); if (D.aluno) { const r = runGet(); if (r && r.ini) { setTimeout(() => A("runcont", document.body), 0); toast("Continuando seu treino de onde parou 💪") } } if (D.aluno && !LS.g("tk_tour_a_" + D.aluno.id) && !S.tour) { S.tour = { ask: 1, a: true }; tourDraw() }
     }
   } catch (e) { if (!navigator.onLine && offlineBoot()) return; throw e }
   flushOut().catch(() => {}); subRealtime(); if (!rtOn2) { rtOn2 = true; subRealtimeAll() }
@@ -1600,8 +1603,9 @@ function subRealtimeAll() {
   } catch (e) { }
 }
 // ao voltar para o app (tela desbloqueada, troca de aba) atualiza na hora
+window.addEventListener("pagehide", () => { try { if (S.view === "treino") runSave() } catch (e) { } });
 window.addEventListener("pageshow", () => { const ap = $("#app"); if (ap && !ap.innerHTML.trim()) try { render() } catch (e) { } });
-document.addEventListener("visibilitychange", () => { const ap = $("#app"); if (!document.hidden && ap && !ap.innerHTML.trim()) try { render() } catch (e) { } if (!document.hidden && S.role) { sb.auth.getSession().catch(() => { }); rtLater() } });
+document.addEventListener("visibilitychange", () => { if (document.hidden && S.view === "treino") try { runSave() } catch (e) { } const ap = $("#app"); if (!document.hidden && ap && !ap.innerHTML.trim()) try { render() } catch (e) { } if (!document.hidden && S.role) { sb.auth.getSession().catch(() => { }); rtLater() } });
 window.addEventListener("focus", () => { if (S.role) rtLater() });
 window.addEventListener("online", () => { if (S.role) rtLater() });
 // garantia: confere a cada 30s se a tela está aberta
@@ -2513,6 +2517,7 @@ function vAluno() {
   h += instalarCard() + pushCard(false);
   h += freqSemana(a.id, "Frequência de treinos", st.cur);
   if (p.recado) h += `<p class="arec">${esc(String(p.nome || "").split(" ")[0])}: ${esc(p.recado)}</p>`;
+  { const r = runGet(); if (r) { let tot = 0, ok = 0; r.w.forEach(e => e.d.forEach(x => { tot++; if (x) ok++ })); h += `<div class="ahero arun"><span><small>Treino em andamento</small><b>${esc(r.wt.grupo)}</b><small class="arm">${ok} de ${tot} séries feitas</small></span><button class="arx" data-a="rundesc" aria-label="Descartar treino em andamento">✕</button><button class="arc" data-a="runcont">Continuar</button></div>` } }
   const nx = D.treinos.map(t => ({ t, l: execDe(t).map(e => e.data).pop() || "" })).sort((x, y) => x.l.localeCompare(y.l) || x.t.ordem - y.t.ordem)[0];
   if (nx) h += `<button class="ahero" data-a="runal" data-id="${nx.t.id}"><span><small>Treino de hoje · ${letra(nx.t)}</small><b>${esc(nx.t.grupo)}</b></span><em>Começar</em></button>`;
   h += `<div class="atl"><button data-a="go" data-v="treinosA">${aic("tr")}Treinos</button><button data-a="go" data-v="ativ">${aic("run")}Aeróbico</button><button data-a="go" data-v="evoa">${aic("av")}Avaliações</button><button data-a="go" data-v="relat">${aic("pg")}Progresso</button></div>`;
@@ -2538,7 +2543,7 @@ function agItemA(x) {
   else { if (st === "recusado") b += `<p class="sub" style="margin:8px 0 0">Seu personal manteve o horário original.</p>`; b += `<div class="row" style="margin-top:10px">${st === "confirmado" ? "" : `<button class="mini f" data-a="agst" data-id="${x.id}">✓ Confirmar presença</button>`}<button class="mini" data-a="remarc" data-id="${x.id}">Pedir remarcação</button></div>` }
   return `<div class="card"><div class="exh"><b>${d.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" })} às ${d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</b>${tg}</div><span class="sub">${esc(x.obs || "")}</span>${b}</div>`;
 }
-const runSave = () => { if (S.w && S.wt && S.runT === "aluno" && !S.wview) LS.s("tk_run", JSON.stringify({ w: S.w, wt: S.wt, t: Date.now(), ini: S.wini || null, ag: S.wag || null })) };
+const runSave = () => { if (S.w && S.wt && S.runT === "aluno" && !S.wview) LS.s("tk_run", JSON.stringify({ w: S.w, wt: S.wt, t: Date.now(), ini: S.wini || null, ag: S.wag || null, wo: S.wo || null, tm: S.tm && S.tm.fim > Date.now() ? S.tm : null })) };
 const cron = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + "h " : "") + m + "m " + String(s % 60).padStart(2, "0") + "s" };
 setInterval(() => { const el = $("#wcron"); if (el && S.wini) el.textContent = cron(Date.now() - S.wini) }, 1000);
 const runGet = () => { try { const r = JSON.parse(LS.g("tk_run") || "null"); if (!r || Date.now() - r.t > 12 * 36e5 || !D.treinos.some(t => t.id === r.wt.id)) return null; return r } catch (e) { return null } };
@@ -2914,7 +2919,7 @@ async function A(act, t) {
     case "tourno": case "tourfim": { const k = act === "tourno" ? "pulado" : "feito", ea = (S.tour && S.tour.a) || S.role === "aluno"; S.tour = null; tourDraw(); if (ea) { LS.s("tk_tour_a_" + ((D.aluno && D.aluno.id) || ""), k); if (act === "tourfim") { toast("Tutorial concluído ✓"); go("aluno") } if (!instalado() && !LS.g("tk_inst_vista")) { LS.s("tk_inst_vista", "1"); setTimeout(() => A("instinfo", document.body), 700) } return } if (D.me && D.me.tutorial !== "feito") { D.me.tutorial = k; sb.from("personals").update({ tutorial: k }).eq("id", D.me.id).then(() => { }) } if (act === "tourfim") { toast("Tutorial concluído ✓"); go("inicio") } return }
     case "winiciar": { S.wview = false; S.wini = Date.now(); telaAcesa(true); { const f0 = S.w.find(x => !x.d.every(Boolean)); if (f0) setTimeout(() => falar("Bom treino! Primeiro exercício: " + fala1(f0)), 300) } runSave(); keep(); try { const { data } = await sb.rpc("iniciar_treino", { p_treino: S.wt.id }); if (data) { S.wag = data; runSave() } } catch (e) { } toast("Treino iniciado! Bom treino 💪"); return }
     case "wreini": { if (!confirm("Reiniciar o treino? As séries marcadas e o tempo voltam do zero.")) return; S.w.forEach(e => { e.d = e.d.map(() => false) }); S.wini = Date.now(); S.tm = null; S.wo = null; runSave(); if (S.wag) sb.rpc("reiniciar_agenda", { p_id: S.wag }).then(() => { }); return keep() }
-    case "runcont": { const r = runGet(); if (!r) return keep(); S.w = r.w; S.wt = D.treinos.find(t => t.id === r.wt.id) || r.wt; S.runT = "aluno"; S.wini = r.ini || null; S.wag = r.ag || null; S.wview = !S.wini; S.wo = null; S.fr = 0; S.ftx = ""; S.fd = false; S.histc = null; return go("treino") }
+    case "runcont": { const r = runGet(); if (!r) return keep(); S.w = r.w; S.wt = D.treinos.find(t => t.id === r.wt.id) || r.wt; S.runT = "aluno"; S.wini = r.ini || null; S.wag = r.ag || null; S.wview = !S.wini; S.wo = r.wo || null; S.tm = r.tm && r.tm.fim > Date.now() ? r.tm : null; if (S.wini) telaAcesa(true); S.fr = 0; S.ftx = ""; S.fd = false; S.histc = null; return go("treino") }
     case "rundesc": if (!confirm("Descartar o treino em andamento?")) return; LS.d("tk_run"); return keep();
     case "usarc": S.w[+d.i].c = d.cv; runSave(); return keep();
     case "histc": S.histc = d.n; return keep();
