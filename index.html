@@ -25,7 +25,7 @@ textarea{min-height:90px}label{font-weight:600}
 .btn.alt{background:transparent;color:var(--ac);border:2px solid var(--ac)}.btn.dark{background:#0A0A0A;color:#fff;border:1px solid var(--line)}.btn.wa{background:#128C4A}.btn:disabled{opacity:.45}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1;margin-top:8px}.row select,.row input{margin:0}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-nav[hidden]{display:none!important}
+nav[hidden]{display:none!important}#vid.lock [data-a="vclose"]{display:none}
 .wprog .bar{margin-top:10px}.orient2 summary{display:flex;justify-content:space-between;font-weight:700;font-size:16px;list-style:none;cursor:pointer}.orient2 summary::-webkit-details-marker{display:none}.orient2 p{color:var(--mute);margin:10px 0 0;white-space:pre-line}
 .wlist{padding:4px 14px}.wrow{border-bottom:1px solid var(--line)}.wrow:last-child{border:0}
 .wh{display:flex;align-items:center;gap:10px;padding:12px 0}
@@ -254,7 +254,7 @@ const S = { view: "boas", role: null, home: "inicio", filter: "todos", lk: "link
 let D = { me: null, alunos: [], per: [], treinos: [], exec: [], leads: [], agenda: [], videos: [], aval: [], anam: [], notif: [], premios: [], resg: [], bonus: [], pag: [], modelos: [], desaf: [], parc: [], msg: [], ativ: [], metas: [], humor: [], mural: [], reac: [], rank: [], agua: [], dieta: [], pers: null, aluno: null };
 const PUB = new URLSearchParams(location.search).get("c"), REF = new URLSearchParams(location.search).get("r");
 try { const t0 = localStorage.getItem("tk_t"), t = t0 || "dark"; if (!t0) S.temaAuto = true; if (t !== "auto") { S.tema = t; document.documentElement.dataset.t = t } } catch (_) { S.tema = "dark"; document.documentElement.dataset.t = "dark" }
-const VERSAO = "2026.12.02-11";
+const VERSAO = "2026.12.02-13";
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { const up = () => r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) up() }); setInterval(up, 30 * 60e3) }).catch(() => {}); let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou || !navigator.serviceWorker.controller) return; recarregou = true; const el = document.activeElement; if (!el || !/INPUT|TEXTAREA/.test(el.tagName)) location.reload() }) }
 
 // ---------- dados ----------
@@ -786,10 +786,32 @@ function vAtiv() {
 }
 
 // ---------- biblioteca de exercícios ----------
+// compacta no próprio celular: até 640px, sem áudio, ~0,9 Mbps, no máximo 60 s
+async function compVideo(f, prog) {
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return null;
+  const mt = ["video/mp4;codecs=avc1.42E01E", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(t => { try { return MediaRecorder.isTypeSupported(t) } catch (e) { return false } }); if (!mt) return null;
+  const url = URL.createObjectURL(f), v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto"; v.src = url;
+  try {
+    await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(new Error("não abriu")); setTimeout(() => no(new Error("demorou")), 15000) });
+    const dur = Math.min(isFinite(v.duration) && v.duration > 0 ? v.duration : 60, 60), sc = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)), W = Math.round(v.videoWidth * sc / 2) * 2, H = Math.round(v.videoHeight * sc / 2) * 2;
+    if (!W || !H) return null;
+    const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"), st = c.captureStream(30);
+    const rec = new MediaRecorder(st, { mimeType: mt, videoBitsPerSecond: 900000 }), parts = []; rec.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data) };
+    const parou = new Promise(r => rec.onstop = r); let acabou = false;
+    const fim = () => { if (acabou) return; acabou = true; try { v.pause() } catch (e) { } if (rec.state !== "inactive") rec.stop() };
+    v.onended = fim; x.drawImage(v, 0, 0, W, H); rec.start(1000); await v.play();
+    const passo = () => { if (acabou) return; x.drawImage(v, 0, 0, W, H); prog(Math.min(99, Math.round(v.currentTime / dur * 100))); if (v.currentTime >= dur) return fim(); v.requestVideoFrameCallback ? v.requestVideoFrameCallback(passo) : requestAnimationFrame(passo) };
+    passo(); setTimeout(fim, (dur + 20) * 1000); await parou; prog(100);
+    const ct = mt.split(";")[0]; return { blob: new Blob(parts, { type: ct }), ct, ext: ct === "video/mp4" ? "mp4" : "webm" };
+  } finally { URL.revokeObjectURL(url) }
+}
+function vidMsg(h) { $("#vbody").innerHTML = `<div style="text-align:center;padding:10px 4px">${h}</div>`; $("#vid").classList.add("on", "lock") }
+function vidFim() { $("#vid").classList.remove("on", "lock"); $("#vbody").innerHTML = "" }
+function vidErro(v) { if (!v || v.dataset.err) return; v.dataset.err = 1; const p = document.createElement("p"); p.className = "sub"; p.style.cssText = "text-align:center;margin:10px 0 0"; p.innerHTML = "⚠ Este aparelho não conseguiu tocar o vídeo. Vídeos gravados no iPhone em <b>Alta eficiência (HEVC)</b> não tocam em alguns Androids. No iPhone: Ajustes → Câmera → Formatos → <b>Mais compatível</b>, e envie de novo."; v.after(p) }
 function vBiblioteca() {
   const tot = Object.values(LIB).flat(), ok = tot.filter(x => vurl(x)).length;
   let h = `<button class="back" data-a="go" data-v="inicio">‹ Voltar</button><h1>Biblioteca</h1><p class="sub">${ok} de ${tot.length} exercícios com vídeo. ${tot.filter(x => gifId(x)).length} com demonstração animada. Tudo aparece sozinho em qualquer treino.</p><div class="card"><div class="bar"><i style="width:${Math.round(ok / tot.length * 100)}%"></i></div></div>`;
-  Object.keys(LIB).forEach(g => { h += `<h2>${esc(g)}</h2><div class="card">${LIB[g].map(x => `<div class="kv" style="align-items:center;flex-wrap:wrap"><span style="color:var(--ink);display:flex;gap:10px;align-items:center">${gifId(x) ? `<span class="gif" style="width:64px;flex:none;margin:0">${gifHtml(x).replace(/<span class="gl">.*?<\/span>/, "").replace(/^<div class="gif"[^>]*>|<\/div>$/g, "")}</span>` : ""}<span>${esc(x)}${vurl(x) ? `<br><small style="color:var(--mute)">${ytId(vurl(x)) ? "YouTube" : "Arquivo"}</small>` : ""}</span></span><span style="display:flex;gap:6px;flex:none"><label class="mini ${vurl(x) ? "f" : ""}" style="position:relative;overflow:hidden;flex:none">${vurl(x) ? "Trocar" : "Enviar"}<input type="file" accept="video/*" data-up="${esc(x)}" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;min-height:0;cursor:pointer"></label>${ytBtn(x)}${vurl(x) ? `<button class="x" data-a="rmvideo" data-n="${esc(x)}" aria-label="Remover vídeo">×</button>` : ""}</span></div>`).join("")}</div>` });
+  Object.keys(LIB).forEach(g => { h += `<h2>${esc(g)}</h2><div class="card">${LIB[g].map(x => `<div class="kv" style="align-items:center;flex-wrap:wrap"><span style="color:var(--ink);display:flex;gap:10px;align-items:center">${gifId(x) ? `<span class="gif" style="width:64px;flex:none;margin:0">${gifHtml(x).replace(/<span class="gl">.*?<\/span>/, "").replace(/^<div class="gif"[^>]*>|<\/div>$/g, "")}</span>` : ""}<span>${esc(x)}${vurl(x) ? `<br><small style="color:var(--mute)">✓ ${ytId(vurl(x)) ? "YouTube" : "Vídeo próprio"}</small>` : ""}</span></span><span style="display:flex;gap:6px;flex:none">${vurl(x) || gifId(x) ? `<button class="mini" data-a="video" data-n="${esc(x)}">▶ Ver</button>` : ""}<label class="mini ${vurl(x) ? "f" : ""}" style="position:relative;overflow:hidden;flex:none">${vurl(x) ? "Trocar" : "Enviar"}<input type="file" accept="video/*" data-up="${esc(x)}" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;min-height:0;cursor:pointer"></label>${ytBtn(x)}${vurl(x) ? `<button class="x" data-a="rmvideo" data-n="${esc(x)}" aria-label="Remover vídeo">×</button>` : ""}</span></div>`).join("")}</div>` });
   return h;
 }
 
@@ -2254,7 +2276,7 @@ async function A(act, t) {
     case "arqv": S.arqv = !S.arqv; return keep();
     case "arqt": { const t = D.treinos.find(x => x.id === d.id); if (!t || !confirm(`Arquivar "${t.grupo}"? Ele some do app do aluno, mas fica guardado aqui para restaurar quando quiser.`)) return; S.tmore = 0; await run(sb.from("treinos").update({ arquivado: true, arquivado_em: new Date().toISOString() }).eq("id", d.id)); await loadPro(); toast("Treino arquivado 🗄"); return render() }
     case "desarqt": { const t = D.treinos.find(x => x.id === d.id); if (!t) return; await run(sb.from("treinos").update({ arquivado: false, arquivado_em: null, ordem: treinosDe(alunoById(t.aluno_id)).length }).eq("id", d.id)); await loadPro(); toast("Treino restaurado ✓"); return render() }
-    case "video": { const u = vurl(d.n), yt = ytId(u); $("#vbody").innerHTML = `<h3>${esc(d.n)}</h3>` + (gifId(d.n) ? `<div class="gifm">${gifHtml(d.n)}</div>` : "") + (!u ? (gifId(d.n) ? "" : `<a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("como fazer " + d.n)}">Ver no YouTube</a>`) : yt ? `<iframe src="https://www.youtube.com/embed/${yt}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000"></iframe>` : `<video src="${esc(u)}" controls playsinline autoplay loop></video>`); $("#vid").classList.add("on"); return }
+    case "video": { const u = vurl(d.n), yt = ytId(u); $("#vbody").innerHTML = `<h3>${esc(d.n)}</h3>` + (gifId(d.n) && !u ? `<div class="gifm">${gifHtml(d.n)}</div>` : "") + (!u ? (gifId(d.n) ? "" : `<a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("como fazer " + d.n)}">Ver no YouTube</a>`) : yt ? `<iframe src="https://www.youtube.com/embed/${yt}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000"></iframe>` : `<video class="vproprio" controls playsinline autoplay muted loop preload="auto" disableremoteplayback controlslist="nodownload noremoteplayback" onvolumechange="this.muted=true" onerror="vidErro(this)"><source src="${esc(u)}" type="video/mp4"><source src="${esc(u)}"></video><p class="sub" style="font-size:12px;margin:8px 0 0;text-align:center"><a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--ac)">Abrir em tela cheia</a></p>`); $("#vid").classList.add("on"); const vv = $("#vbody video"); if (vv) { vv.querySelector("source:last-child").addEventListener("error", () => vidErro(vv)); vv.play().catch(() => {}) } return }
     case "vclose": $("#vid").classList.remove("on"); $("#vbody").innerHTML = ""; return;
     case "fim": return go(S.runT === "pro" ? "detalhe" : "fbk");
     case "dor": S.ftx = val("ft"); S.fd = d.v === "1"; return render();
@@ -2403,7 +2425,7 @@ async function A(act, t) {
     }
   }
 }
-document.addEventListener("click", ev => { if (ev.target.id === "vid") ev.target.classList.remove("on") });
+document.addEventListener("click", ev => { if (ev.target.id === "vid" && !ev.target.classList.contains("lock")) ev.target.classList.remove("on") });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") $("#vid").classList.remove("on") });
 document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.id === "mt") { ev.preventDefault(); A("sendmsg", { dataset: {} }).catch(e => console.error(e)) } });
 document.addEventListener("click", ev => {
@@ -2457,14 +2479,20 @@ document.addEventListener("change", async ev => {
     D.me = await run(sb.from("personals").update(t.dataset.upm === "logo" ? { logo_path: path } : { foto_path: path }).eq("id", D.me.id).select().single()); toast("Imagem salva"); return render();
   }
   if (t.dataset.up) {
-    const f = t.files[0]; if (!f) return; if (f.size > 45 * 1024 * 1024) return toast("Vídeo muito grande. Use até 45 MB.");
-    const ex = t.dataset.up, path = `${D.me.id}/${ex.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now()}.${(f.name.split(".").pop() || "mp4").toLowerCase()}`;
-    toast("Enviando vídeo...");
-    const up = await sb.storage.from("videos").upload(path, f, { contentType: f.type }); if (up.error) return toast("Não foi possível enviar o vídeo.");
+    const f = t.files[0]; if (!f) return; t.value = "";
+    const ex = t.dataset.up, base = `${D.me.id}/${ex.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now()}`;
+    vidMsg(`<p style="font-size:38px;margin:0">🎬</p><b>Compactando o vídeo…</b><div class="bar" style="margin:14px 0 8px"><i id="vcp" style="width:0%"></i></div><p class="sub" id="vcpt" style="margin:0">Mantenha esta tela aberta. Leva mais ou menos o tempo do vídeo.</p>`);
+    let r = null; try { r = await compVideo(f, n => { const b = $("#vcp"); if (b) b.style.width = n + "%" }) } catch (e) { console.error(e) }
+    let blob = f, ext = (f.name.split(".").pop() || "mp4").toLowerCase(), ct = /quicktime|mov/i.test(f.type + f.name) ? "video/mp4" : (f.type || "video/mp4");
+    if (r && r.blob.size > 50 * 1024 && r.blob.size < f.size) { blob = r.blob; ext = r.ext; ct = r.ct }
+    if (blob.size > 45 * 1024 * 1024) { vidFim(); return toast("Não consegui compactar e o vídeo passa de 45 MB. Grave um vídeo mais curto.") }
+    vidMsg(`<p style="font-size:38px;margin:0">⬆️</p><b>Enviando…</b><p class="sub" style="margin:8px 0 0">${(f.size / 1048576).toFixed(1)} MB${blob !== f ? ` → <b style="color:var(--ink)">${(blob.size / 1048576).toFixed(1)} MB</b> (${Math.round((1 - blob.size / f.size) * 100)}% menor)` : ""}</p>`);
+    const path = `${base}.${ext}`;
+    const up = await sb.storage.from("videos").upload(path, blob, { contentType: ct }); vidFim(); if (up.error) return toast("Não foi possível enviar o vídeo."); if (up.error) return toast("Não foi possível enviar o vídeo.");
     const old = D.videos.find(v => v.exercicio === ex);
     await run(sb.from("videos").upsert({ personal_id: D.me.id, exercicio: ex, path, url: null }, { onConflict: "personal_id,exercicio" }));
     if (old && old.path) sb.storage.from("videos").remove([old.path]);
-    await loadPro(); toast("Vídeo anexado"); render();
+    await loadPro(); toast("Vídeo anexado ✓ Toque em ▶ Ver para conferir"); render();
   }
 });
 
