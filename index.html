@@ -238,7 +238,7 @@ html[data-t="dark"] .tiles .tile{background:radial-gradient(120% 120% at 100% 0%
 .ring{position:relative;width:84px;height:84px;margin:2px auto;align-self:center}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring .rb{fill:none;stroke:rgba(127,127,127,.2);stroke-width:7}.ring .rf{fill:none;stroke:#38bdf8;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .4s}
 .ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mute)}.ring span b{font-size:22px;color:var(--ink);line-height:1}
 .step.sm{justify-content:center;align-self:center}.step.sm button{width:34px;height:30px;font-size:17px;border-radius:10px}
-</style>
+.mmap{display:flex;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:10px 0}.msvg{width:150px;flex:none;height:auto}.mmc .msvg{width:120px}.mbody{fill:var(--line)}.mm{fill:color-mix(in srgb,var(--mute) 28%,var(--line))}.mm.ms{fill:#F59E0B}.mm.mp{fill:var(--ac)}.msvg text{font:700 8px system-ui,sans-serif;fill:var(--mute);text-anchor:middle;letter-spacing:.06em}.mleg{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.3;min-width:0}.mleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.mleg i.mp{background:var(--ac)}.mleg i.ms{background:#F59E0B}</style>
 </head>
 <body>
 <header id="hd"><b>PULSO</b></header><span class="assin" aria-hidden="true">@teamkaique</span>
@@ -276,7 +276,7 @@ const S = { view: "boas", role: null, home: "inicio", filter: "todos", lk: "link
 let D = { me: null, alunos: [], per: [], treinos: [], exec: [], leads: [], agenda: [], videos: [], aval: [], anam: [], notif: [], premios: [], resg: [], bonus: [], pag: [], modelos: [], desaf: [], parc: [], msg: [], ativ: [], metas: [], humor: [], mural: [], reac: [], rank: [], agua: [], dieta: [], pers: null, aluno: null };
 const PUB = new URLSearchParams(location.search).get("c"), REF = new URLSearchParams(location.search).get("r");
 try { const t0 = localStorage.getItem("tk_t"), t = t0 || "dark"; if (!t0) S.temaAuto = true; if (t !== "auto") { S.tema = t; document.documentElement.dataset.t = t } } catch (_) { S.tema = "dark"; document.documentElement.dataset.t = "dark" }
-const VERSAO = "2026.12.03-4";
+const VERSAO = "2026.12.03-6";
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { const up = () => r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) up() }); setInterval(up, 30 * 60e3) }).catch(() => {}); let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou || !navigator.serviceWorker.controller) return; recarregou = true; const el = document.activeElement; if (!el || !/INPUT|TEXTAREA/.test(el.tagName)) location.reload() }) }
 
 // ---------- dados ----------
@@ -350,6 +350,56 @@ const gifId0 = n => { if (!n) return null; if (GIF[n]) return GIF[n]; const k = 
 const gifId = n => gifId0(n) || (n ? gifId0(refEx(n)) : null);
 const GIFB = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
 const gifHtml = (n, extra = "") => { const g = gifId(n); return g ? `<div class="gif" role="img" aria-label="Demonstração: ${esc(n)}"><img src="${GIFB + g}/0.jpg" alt="" loading="lazy"><img src="${GIFB + g}/1.jpg" alt="" loading="lazy"><span class="gl">Como fazer</span>${extra}</div>` : "" };
+const MNOME = { peito: "Peito", ombro: "Ombros", ombroP: "Ombro posterior", biceps: "Bíceps", triceps: "Tríceps", antebraco: "Antebraço", abdomen: "Abdômen", obliquos: "Oblíquos", quad: "Quadríceps", adutor: "Adutores", abdutor: "Glúteo médio", dorsal: "Dorsais", trap: "Trapézio", lombar: "Lombar", gluteo: "Glúteos", posterior: "Posterior de coxa", panturrilha: "Panturrilha" };
+let GRPN = null;
+const grupoDe = n => { if (!GRPN) { GRPN = {}; for (const k in LIB) LIB[k].forEach(x => GRPN[x] = k) } return GRPN[n] || "" };
+function musc(n) {
+  const x = String(n || "").toLowerCase(), g = grupoDe(n), t = re => re.test(x), R = (p, s = []) => ({ p, s: s.filter(m => !p.includes(m)) });
+  if (g === "Mobilidade e alongamento" || t(/alongamento|mobilidade|liberação/)) {
+    const p = []; [[/posterior|isquio/, "posterior"], [/quadr|flexor do quadril|iliopsoas/, "quad"], [/peit/, "peito"], [/ombro|deltoide|manguito/, "ombro"], [/panturrilha|tornozelo|sóleo/, "panturrilha"], [/lombar|coluna|gato|cobra|criança/, "lombar"], [/glúteo|piriforme|quadril/, "gluteo"], [/costas|dorsal|torácic/, "dorsal"], [/tríceps/, "triceps"], [/bíceps/, "biceps"], [/adutor|borboleta|virilha/, "adutor"], [/pescoço|cervical|trapézio/, "trap"], [/punho|antebraço/, "antebraco"], [/oblíquo|lateral do tronco|rotação/, "obliquos"], [/abdômen|abdominal/, "abdomen"], [/flexor|dançarino|corredor|afundo|agachamento|iliotibial/, "quad"], [/braço|cotovelo|acima da cabeça|para cima|escapular|wall slide|cruz de ferro/, "ombro"], [/romboide|suspensão|barra/, "dorsal"], [/90\/90|straddle|abertura|groin|sapo|joelho|tesoura|perna/, "gluteo"], [/tibial|fibular|sola do pé|pés/, "panturrilha"], [/moinho|teto|báscula|gafanhoto|lateral/, "obliquos"]].forEach(([r, m]) => { if (r.test(x) && !p.includes(m)) p.push(m) });
+    return p.length ? R(p.slice(0, 3)) : null }
+  if (g === "Cardio") return t(/bike|bicicleta|spinning/) ? R(["quad"], ["panturrilha", "gluteo"]) : t(/remo/) ? R(["dorsal", "quad"], ["biceps", "posterior"]) : t(/corda|polichinelo/) ? R(["panturrilha"], ["ombro", "quad"]) : R(["quad", "panturrilha"], ["gluteo", "posterior"]);
+  if (g === "Panturrilha" || t(/panturrilha|gêmeos/)) return R(["panturrilha"]);
+  if (g === "Antebraço" || t(/punho|antebraço/)) return R(["antebraco"]);
+  if (g === "Tríceps" || t(/tríceps|francês|testa|paralela|mergulho/)) return t(/mergulho|paralela|banco/) ? R(["triceps"], ["peito", "ombro"]) : t(/fechad/) && t(/supino/) ? R(["triceps"], ["peito", "ombro"]) : R(["triceps"]);
+  if (g === "Bíceps" || (t(/rosca/) && !t(/punho/))) return t(/martelo|inversa|zottman/) ? R(["biceps", "antebraco"]) : R(["biceps"], ["antebraco"]);
+  if (g === "Peito") return t(/crucifixo|crossover|peck|voador|fly/) ? R(["peito"], ["ombro"]) : t(/pullover/) ? R(["peito", "dorsal"], ["triceps"]) : R(["peito"], ["ombro", "triceps"]);
+  if (g === "Costas") return t(/encolhimento/) ? R(["trap"]) : t(/hiperextens|lombar|good morning|bom dia|superman|terra/) ? R(["lombar"], ["gluteo", "posterior"]) : t(/remada/) ? R(["dorsal", "trap"], ["biceps", "ombroP"]) : t(/pulldown|pullover|braço estendido/) ? R(["dorsal"], ["triceps"]) : R(["dorsal"], ["biceps", "ombroP"]);
+  if (g === "Ombros") return t(/encolhimento/) ? R(["trap"]) : t(/posterior|inverso|face pull|crucifixo invertido/) ? R(["ombroP"], ["trap"]) : t(/remada alta/) ? R(["ombro", "trap"], ["biceps"]) : t(/lateral/) ? R(["ombro"], ["trap"]) : t(/frontal/) ? R(["ombro"], ["peito"]) : R(["ombro"], ["triceps", "trap"]);
+  if (t(/adutora|adução|adutor/)) return R(["adutor"]);
+  if (t(/abdutora|abdução|abdutor|clam|ostra|lateral com elástico/)) return R(["abdutor"], ["gluteo"]);
+  if (g === "Quadríceps") return t(/extensora|sissy/) ? R(["quad"]) : t(/sumô|sumo/) ? R(["quad", "adutor", "gluteo"]) : t(/búlgaro|afundo|passada|avanço|step|recuo/) ? R(["quad", "gluteo"], ["posterior", "adutor"]) : R(["quad", "gluteo"], ["adutor", "posterior"]);
+  if (g === "Posterior e glúteos") return t(/flexora|nórdic/) ? R(["posterior"], ["panturrilha"]) : t(/stiff|terra|romeno|good morning|bom dia/) ? R(["posterior", "gluteo"], ["lombar"]) : t(/elevação pélvica|hip thrust|ponte|glúteo|coice|kickback|quatro apoios/) ? R(["gluteo"], ["posterior"]) : R(["gluteo", "posterior"]);
+  if (g === "Core") return t(/lombar|superman|perdigueiro|bird|hiperextens/) ? R(["lombar"], ["gluteo"]) : t(/oblíquo|lateral|russ|rotação|lenhador|giro|bicicleta|canivete lateral/) ? R(["obliquos"], ["abdomen"]) : t(/prancha/) ? R(["abdomen"], ["obliquos", "ombro"]) : R(["abdomen"], ["obliquos"]);
+  if (g === "Funcional e kettlebell") return t(/swing/) ? R(["gluteo", "posterior"], ["lombar", "ombro"]) : t(/thruster/) ? R(["quad", "ombro"], ["gluteo", "triceps"]) : t(/burpee/) ? R(["quad", "peito"], ["ombro", "abdomen"]) : t(/clean|snatch|arranco/) ? R(["gluteo", "posterior", "trap"], ["quad", "ombro"]) : t(/farmer|carregada|caminhada do fazendeiro/) ? R(["antebraco", "trap"], ["abdomen"]) : t(/turkish|levantamento turco/) ? R(["ombro", "abdomen"], ["gluteo"]) : t(/agach|goblet/) ? R(["quad", "gluteo"]) : t(/remada/) ? R(["dorsal"], ["biceps"]) : t(/desenvolvimento|press/) ? R(["ombro"], ["triceps"]) : R(["quad", "gluteo"], ["ombro", "abdomen"]);
+  return t(/agach|leg press|hack/) ? R(["quad", "gluteo"]) : t(/supino|flexão/) ? R(["peito"], ["triceps", "ombro"]) : t(/puxada|barra fixa/) ? R(["dorsal"], ["biceps"]) : t(/prancha|abdominal/) ? R(["abdomen"]) : null;
+}
+const MSH = {
+  peito: `<path d="M31 37c5-5 14-5 18 0v12c-6 3-13 3-18-1z"/><path d="M69 37c-5-5-14-5-18 0v12c6 3 13 3 18-1z"/>`,
+  ombro: `<ellipse cx="27" cy="38" rx="6.5" ry="7.5"/><ellipse cx="73" cy="38" rx="6.5" ry="7.5"/>`,
+  biceps: `<ellipse cx="24" cy="55" rx="4.6" ry="10"/><ellipse cx="76" cy="55" rx="4.6" ry="10"/>`,
+  antebraco: `<ellipse cx="21" cy="77" rx="4" ry="11"/><ellipse cx="79" cy="77" rx="4" ry="11"/><ellipse cx="121" cy="77" rx="4" ry="11"/><ellipse cx="179" cy="77" rx="4" ry="11"/>`,
+  abdomen: `<rect x="43.5" y="52" width="13" height="34" rx="5"/>`,
+  obliquos: `<ellipse cx="37.5" cy="68" rx="4.3" ry="13"/><ellipse cx="62.5" cy="68" rx="4.3" ry="13"/>`,
+  quad: `<path d="M35 98c4-3 10-2 13 2l-1 34c-2 5-8 5-10 0z"/><path d="M65 98c-4-3-10-2-13 2l1 34c2 5 8 5 10 0z"/>`,
+  adutor: `<path d="M47.5 100l1.7 26-3 2-1-26z"/><path d="M52.5 100l-1.7 26 3 2 1-26z"/>`,
+  panturrilha: `<ellipse cx="41" cy="160" rx="4" ry="13"/><ellipse cx="59" cy="160" rx="4" ry="13"/><ellipse cx="141.5" cy="158" rx="5.5" ry="14"/><ellipse cx="158.5" cy="158" rx="5.5" ry="14"/>`,
+  trap: `<path d="M141 27l9-3 9 3 4 5-6 2-7 16-7-16-6-2z"/>`,
+  ombroP: `<ellipse cx="127" cy="38" rx="6.5" ry="7.5"/><ellipse cx="173" cy="38" rx="6.5" ry="7.5"/>`,
+  dorsal: `<path d="M133 43c4-2 9-1 15 4v24c-5 3-9 2-12-2z"/><path d="M167 43c-4-2-9-1-15 4v24c5 3 9 2 12-2z"/>`,
+  triceps: `<ellipse cx="124" cy="55" rx="4.6" ry="10"/><ellipse cx="176" cy="55" rx="4.6" ry="10"/>`,
+  lombar: `<rect x="144" y="70" width="12" height="17" rx="4"/>`,
+  gluteo: `<ellipse cx="142.5" cy="99" rx="7.5" ry="8.5"/><ellipse cx="157.5" cy="99" rx="7.5" ry="8.5"/>`,
+  abdutor: `<ellipse cx="135.5" cy="93" rx="3.6" ry="5"/><ellipse cx="164.5" cy="93" rx="3.6" ry="5"/>`,
+  posterior: `<path d="M135 108c3 2 9 2 13 0l-1 26c-2 5-9 5-11 0z"/><path d="M165 108c-3 2-9 2-13 0l1 26c2 5 9 5 11 0z"/>`
+};
+const CORPO = c => `<g transform="translate(${c - 50} 0)" class="mbody"><circle cx="50" cy="13" r="8.5"/><rect x="45.5" y="20" width="9" height="8" rx="3"/><path d="M29 30c7-3 35-3 42 0 5 2 8 6 8 12l3 22 2 24c0 3-4 4-5 1l-4-23-4-14-1 20 2 14c1 4 1 8 0 12l-2 40 2 28c1 3-1 5-4 5h-6l1-33-2-35-1-11-1 11-2 35 1 33h-6c-3 0-5-2-4-5l2-28-2-40c-1-4-1-8 0-12l2-14-1-20-4 14-4 23c-1 3-5 2-5-1l2-24 3-22c0-6 3-10 8-12z"/></g>`;
+function mapaM(n, compacto) {
+  const m = musc(n); if (!m) return "";
+  const cls = id => m.p.includes(id) ? "mp" : m.s.includes(id) ? "ms" : "";
+  const svg = `<svg viewBox="0 0 200 200" class="msvg" role="img" aria-label="Músculos trabalhados: ${m.p.map(i => MNOME[i]).join(", ")}">${CORPO(50)}${CORPO(150)}${Object.keys(MSH).map(k => `<g class="mm ${cls(k)}">${MSH[k]}</g>`).join("")}<text x="50" y="198">FRENTE</text><text x="150" y="198">COSTAS</text></svg>`;
+  return `<div class="mmap${compacto ? " mmc" : ""}">${svg}<div class="mleg"><span><i class="mp"></i><b>Principal:</b> ${m.p.map(i => MNOME[i]).join(", ")}</span>${m.s.length ? `<span><i class="ms"></i><b>Auxiliar:</b> ${m.s.map(i => MNOME[i]).join(", ")}</span>` : ""}</div></div>`;
+}
 const vurl = ex => { let v = D.videos.find(x => x.exercicio === ex); if (!v && ex) { const r = refEx(ex); if (r !== ex) v = D.videos.find(x => x.exercicio === r) } return v ? (v.url || sb.storage.from("videos").getPublicUrl(v.path).data.publicUrl) : null };
 const ytBtn = (ex, cls) => `<button class="mini ${cls || ""}" style="flex:none" data-a="ytlink" data-n="${esc(ex)}">▶ YouTube</button>`;
 
@@ -911,7 +961,7 @@ function vRelat() {
   const pro = S.role !== "aluno", a = pro ? alunoById(S.sel) : D.aluno; if (!a) return vAluno();
   const rm = S.rm || 0, b = new Date(); b.setDate(1); b.setMonth(b.getMonth() - rm); const ini = ymdL(b), fim = ymdL(new Date(b.getFullYear(), b.getMonth() + 1, 0)), mes = b.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
   const ex = D.exec.filter(x => x.aluno_id === a.id && x.data >= ini && x.data <= fim), dt = new Set(ex.map(x => x.data)).size, at = D.ativ.filter(x => x.aluno_id === a.id && x.data >= ini && x.data <= fim), min = at.reduce((s, x) => s + (+x.minutos), 0);
-  const ag = D.agenda.filter(g => g.aluno_id === a.id && g.inicio.slice(0, 10) >= ini && g.inicio.slice(0, 10) <= fim && g.inicio.slice(0, 10) < hoje()), pres = ag.filter(g => D.exec.some(e => e.aluno_id === a.id && e.data === g.inicio.slice(0, 10))).length, pp = ag.length ? Math.round(pres / ag.length * 100) : null;
+  const ag = D.agenda.filter(g => g.aluno_id === a.id && g.inicio.slice(0, 10) >= ini && g.inicio.slice(0, 10) <= fim && g.inicio.slice(0, 10) < hoje()), pres = ag.filter(agOk).length, pp = ag.length ? Math.round(pres / ag.length * 100) : null;
   const es = ex.filter(x => x.esforco), me = es.length ? (es.reduce((s, x) => s + x.esforco, 0) / es.length).toFixed(1).replace(".", ",") : "-";
   const av = D.aval.filter(x => x.aluno_id === a.id && x.peso != null).sort((x, y) => x.data.localeCompare(y.data)), avM = av.filter(x => x.data >= ini && x.data <= fim), P = pontosDe(a), rec = recordes(a.id).slice(0, 3), f1 = a.nome.split(" ")[0];
   const veredito = ex.length >= 12 ? "Mês excelente! Constância de campeão. 🔥" : ex.length >= 6 ? "Bom mês! Dá para subir ainda mais a frequência. 💪" : "Mês abaixo do ideal. Vamos ajustar a rotina juntos para o próximo.";
@@ -1519,9 +1569,9 @@ function vRetencao() {
   if (!tot) return h + `<p class="empty">Cadastre alunos para ver a retenção.</p>`;
   const ativos = D.alunos.filter(a => stat(a).ativo), inat = D.alunos.filter(a => !stat(a).ativo), pct = Math.round(ativos.length / tot * 100);
   const exP = D.exec.filter(e => e.data >= from), treinaram = new Set(exP.map(e => e.aluno_id)).size;
-  const ag = D.agenda.filter(g => ymd(g.inicio) < hojeS && ymd(g.inicio) >= from).map(g => ({ al: g.aluno_id, d: ymd(g.inicio), ok: D.exec.some(e => e.aluno_id === g.aluno_id && e.data === ymd(g.inicio)) }));
+  const ag = D.agenda.filter(g => ymd(g.inicio) < hojeS && ymd(g.inicio) >= from).map(g => ({ al: g.aluno_id, d: ymd(g.inicio), ok: agOk(g) }));
   const pres = ag.filter(x => x.ok).length, falt = ag.length - pres, tp = ag.length ? Math.round(pres / ag.length * 100) : null;
-  h += `<div class="stats"><div class="stat"><b>${pct}%</b><span>engajamento</span></div><div class="stat"><b>${ativos.length}</b><span>ativos</span></div><div class="stat"><b>${inat.length}</b><span>inativos</span></div></div><div class="stats" style="margin-top:8px"><div class="stat"><b>${exP.length}</b><span>treinos no período</span></div><div class="stat"><b>${tp == null ? "-" : tp + "%"}</b><span>presença na agenda</span></div><div class="stat"><b>${falt}</b><span>faltas</span></div></div>`;
+  h += `<div class="stats"><div class="stat"><b>${pct}%</b><span>engajamento</span></div><div class="stat"><b>${ativos.length}</b><span>ativos</span></div><div class="stat"><b>${inat.length}</b><span>inativos</span></div></div><div class="stats" style="margin-top:8px"><div class="stat"><b>${exP.length}</b><span>treinos no período</span></div><div class="stat"><b>${tp == null ? "-" : tp + "%"}</b><span>presença nos treinos</span></div><div class="stat"><b>${falt}</b><span>faltas</span></div></div>`;
   // ativos x inativos
   const C = 2 * Math.PI * 40, da = C * ativos.length / tot;
   h += `<h2>Ativos e inativos</h2><div class="card donut"><svg viewBox="0 0 100 100" role="img" aria-label="Ativos ${ativos.length}, inativos ${inat.length}"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--bd)" stroke-width="14"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--ok)" stroke-width="14" stroke-dasharray="${da} ${C - da}" transform="rotate(-90 50 50)"/><text x="50" y="55" text-anchor="middle" style="font:700 18px system-ui;fill:var(--ink)">${pct}%</text></svg><div><b>${ativos.length} de ${tot}</b><p class="sub" style="margin:4px 0 0">alunos treinaram nos últimos 7 dias ou são novos</p><div class="leg"><span><i style="background:var(--ok)"></i>Ativos ${ativos.length}</span><span><i style="background:var(--bd)"></i>Inativos ${inat.length}</span></div></div></div>`;
@@ -1530,14 +1580,14 @@ function vRetencao() {
   for (let i = 0; i < 8; i++) {
     const e = (7 - i) * 7, dE = ymd(now - e * DAY), dS = ymd(now - (e + 6) * DAY), ex = D.exec.filter(x => x.data >= dS && x.data <= dE);
     vT.push(ex.length); vE.push(Math.round(new Set(ex.map(x => x.aluno_id)).size / tot * 100)); lb.push(dS.slice(8) + "/" + dS.slice(5, 7));
-    const a = D.agenda.filter(g => ymd(g.inicio) < hojeS && ymd(g.inicio) >= dS && ymd(g.inicio) <= dE).map(g => D.exec.some(x => x.aluno_id === g.aluno_id && x.data === ymd(g.inicio)));
+    const a = D.agenda.filter(g => ymd(g.inicio) < hojeS && ymd(g.inicio) >= dS && ymd(g.inicio) <= dE).map(agOk);
     vP.push(a.filter(Boolean).length); vF.push(a.filter(x => !x).length);
   }
   h += `<h2>Treinos por semana</h2><div class="card">${barras(vT, lb, "var(--ac)")}<p class="sub" style="margin:4px 0 0">Total de treinos concluídos pelos alunos, por semana.</p></div>`;
   h += `<h2>Engajamento semanal</h2><div class="card">${linhaPct(vE, lb)}<p class="sub" style="margin:4px 0 0">Percentual de alunos que treinaram pelo menos uma vez na semana.</p></div>`;
   h += `<h2>Presença e faltas</h2><div class="card">`;
-  if (vP.some(Boolean) || vF.some(Boolean)) h += `${empilhadas(vP, vF, lb)}<div class="leg"><span><i style="background:var(--ok)"></i>Compareceu</span><span><i style="background:var(--bd)"></i>Faltou</span></div><p class="sub" style="margin:8px 0 0">Considera os horários da Agenda. Se o aluno marcou o treino no dia, conta como presença.</p>`;
-  else h += `<p class="empty" style="padding:8px 0">Ainda não há horários passados na Agenda. Marque os horários dos alunos para acompanhar presença e faltas.</p>`;
+  if (vP.some(Boolean) || vF.some(Boolean)) h += `${empilhadas(vP, vF, lb)}<div class="leg"><span><i style="background:var(--ok)"></i>Treinou / concluiu</span><span><i style="background:var(--bd)"></i>Faltou / não concluiu</span></div><p class="sub" style="margin:8px 0 0">Conta os treinos que os alunos iniciaram no app (concluídos ou abandonados no meio) e os horários marcados na Agenda.</p>`;
+  else h += `<p class="empty" style="padding:8px 0">Ainda não há dados. Assim que os alunos tocarem em INICIAR TREINO no app, a presença aparece aqui sozinha.</p>`;
   h += `</div>`;
   // atenção
   const dsem = a => { const s0 = stat(a); return s0.l ? s0.d : null };
@@ -1737,6 +1787,8 @@ function vLink() {
   }
   return h + `<div class="card center"><h2 style="margin:6px 0 12px">Link de cadastro</h2><p class="sub">Facilite o cadastro de novos alunos e deixe na bio do Instagram para captar interessados.</p><div class="lbox">${esc(L)}</div><button class="btn" data-a="copy" data-t="${esc(L)}">Copiar link</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Faça seu cadastro com o personal " + D.me.nome + ": " + L)}">Enviar pelo WhatsApp</a></div>`;
 }
+// presença: treino iniciado no app conta se foi concluído; horário marcado conta se o aluno registrou treino no dia
+const agOk = g => { const d = String(g.inicio).slice(0, 10); return (g.tipo === "online" && !!g.fim) || D.exec.some(e => e.aluno_id === g.aluno_id && e.data === d) };
 function agOnline(x) {
   const a = S.role === "aluno" ? D.aluno : alunoById(x.aluno_id), d = new Date(x.inicio), hr = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }), dd = d.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" }), ag = !x.fim && Date.now() - d < 3 * 36e5, t = D.treinos.find(z => z.id === x.treino_id);
   const dur = x.fim ? Math.round((new Date(x.fim) - d) / 60000) : null;
@@ -1849,7 +1901,7 @@ function alunoTopo(a) {
   let h = ""; const p = D.pers || {}, st = streakInfo(a.id), M = medalhas(a), k = M.filter(m => m.ok).length;
   if (p.recado) h += `<div class="card recado"><b>💬 Recado de ${esc(String(p.nome || "seu personal").split(" ")[0])}</b><p style="margin:6px 0 0">${esc(p.recado)}</p></div>`;
   h += `<button class="stats sm statb" data-a="go" data-v="evoa"><div class="stat"><b>🔥 ${st.cur}</b><span>semana${st.cur === 1 ? "" : "s"} seguida${st.cur === 1 ? "" : "s"}</span></div><div class="stat"><b>${D.exec.filter(e => e.aluno_id === a.id && e.data.startsWith(hoje().slice(0, 7))).length}</b><span>treinos no mês</span></div><div class="stat"><b>🏅 ${k}</b><span>conquistas</span></div></button>`;
-  const nx = D.agenda.filter(x => new Date(x.inicio) > new Date(Date.now() - 36e5)).sort((x, y) => x.inicio.localeCompare(y.inicio))[0];
+  const nx = D.agenda.filter(x => x.tipo !== "online" && new Date(x.inicio) > new Date(Date.now() - 36e5)).sort((x, y) => x.inicio.localeCompare(y.inicio))[0];
   if (nx) { const d = new Date(nx.inicio), n = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(new Date().setHours(0, 0, 0, 0))) / 864e5); h += `<div class="card"><b>📅 Próximo horário: ${n === 0 ? "hoje" : n === 1 ? "amanhã" : d.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" })} às ${d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</b>${nx.obs ? `<br><span class="sub">${esc(nx.obs)}</span>` : ""}${nx.status === "remarcar" ? `<p class="sub" style="margin:8px 0 0">Remarcação pedida, aguardando seu personal.</p>` : `<div class="row" style="margin-top:10px">${nx.status === "confirmado" ? `<span class="tag ok">Confirmado</span>` : `<button class="mini f" data-a="agst" data-id="${nx.id}">✓ Confirmar presença</button>`}<button class="mini" data-a="remarc" data-id="${nx.id}">Remarcar</button></div>`}</div>` }
   if (a.vencimento) { const n = dias(a.vencimento); if (n <= 5) h += `<button class="card stu" data-a="go" data-v="plano"><div class="n"><b>${n < 0 ? "Seu plano venceu há " + (-n) + " dia" + (n < -1 ? "s" : "") : n === 0 ? "Seu plano vence hoje" : "Seu plano vence em " + n + " dia" + (n > 1 ? "s" : "")}</b><span>Toque para ver como renovar</span></div><span class="tag ${n < 0 ? "bd" : "wn"}">${n < 0 ? "Vencido" : "Renovar"}</span></button>` }
   return h;
@@ -2140,7 +2192,7 @@ function vAluno() {
 
   // ---- hoje
   let hj = "";
-  const ag = D.agenda.filter(x => new Date(x.inicio) > new Date(Date.now() - 36e5)).sort((x, y) => x.inicio.localeCompare(y.inicio))[0];
+  const ag = D.agenda.filter(x => x.tipo !== "online" && new Date(x.inicio) > new Date(Date.now() - 36e5)).sort((x, y) => x.inicio.localeCompare(y.inicio))[0];
   if (ag) { const d = new Date(ag.inicio), n = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(new Date().setHours(0, 0, 0, 0))) / 864e5), q = (n === 0 ? "Hoje" : n === 1 ? "Amanhã" : cap(d.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" }))) + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     hj += `<div class="lrow"><span class="lic">📅</span><span class="lt"><b>${q}</b><small>${esc(ag.obs || "Horário com seu personal")}</small></span></div><div class="lact">${ag.status === "remarcar" ? `<small class="sub">Remarcação pedida, aguardando.</small>` : `${ag.status === "confirmado" ? `<span class="tag ok">Presença confirmada</span>` : `<button class="mini f" data-a="agst" data-id="${ag.id}">Confirmar</button>`}<button class="mini" data-a="remarc" data-id="${ag.id}">Remarcar</button>`}</div>` }
 
@@ -2220,7 +2272,7 @@ function vTreino() {
     if (cji && cji.pos === 0) h += `<div class="cjtag cjt2">🔗 ${cjNome(cji.n).toUpperCase()}: faça ${cji.n === 2 ? "os 2" : "os " + cji.n} em sequência, sem descanso entre eles. Descanse só depois do último.</div>`;
     h += `<div class="wrow${fim ? " wdone" : ""}${aberto ? " wopen" : ""}${cji ? " wcj" + (cji.pos === cji.n - 1 ? " wcjF" : "") : ""}"><div class="wh"><button class="wck" data-a="exok" data-i="${i}" aria-pressed="${fim}" aria-label="Marcar ${esc(e.n)} como feito">${fim ? "✓" : ""}</button><button class="whb" data-a="exop" data-i="${i}" aria-expanded="${aberto}"><span class="wth">${vu && !yt ? `<video src="${esc(vu)}#t=0.3" muted playsinline preload="metadata"></video>` : yt ? `<img src="https://img.youtube.com/vi/${yt}/default.jpg" alt="" loading="lazy">` : g ? `<img src="${GIFB + g}/0.jpg" alt="" loading="lazy">` : "🏋️"}</span><span class="wtx"><b>${esc(e.n)}</b><small>${resumoL}</small></span><span class="wchv">⌄</span></button></div>`;
     if (!aberto) { h += `</div>`; return }
-    h += `<div class="tx wbody"><div class="txg"><div class="txi">${linhas.map(([k, v]) => `<div class="txl"><span>${k}:</span> ${v}</div>`).join("")}${p.o ? `<div class="txo"><b>Instruções:</b><br>${esc(p.o)}</div>` : ""}</div>${thumb || vu ? `<button class="txm${g && !meu && !yt ? " ani" : ""}" data-a="video" data-n="${esc(e.n)}" aria-label="Ver como fazer ${esc(e.n)}">${thumb}<span class="txp">▶</span></button>` : `<a class="txm txs" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("como fazer " + e.n + " execução correta")}"><span class="txp">▶</span><small>Ver no YouTube</small></a>`}</div>`;
+    h += `<div class="tx wbody"><div class="txg"><div class="txi">${linhas.map(([k, v]) => `<div class="txl"><span>${k}:</span> ${v}</div>`).join("")}${p.o ? `<div class="txo"><b>Instruções:</b><br>${esc(p.o)}</div>` : ""}</div>${thumb || vu ? `<button class="txm${g && !meu && !yt ? " ani" : ""}" data-a="video" data-n="${esc(e.n)}" aria-label="Ver como fazer ${esc(e.n)}">${thumb}<span class="txp">▶</span></button>` : `<a class="txm txs" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("como fazer " + e.n + " execução correta")}"><span class="txp">▶</span><small>Ver no YouTube</small></a>`}</div>` + mapaM(e.n, 1);
     if (al) { const hc = histCarga(D.aluno.id, e.n), u0 = hc.find(x => parseFloat(String(x.c).replace(",", ".")) > 0) || hc[0];
       h += u0 ? `<div class="ultc"><span>⟲ Última vez: <b>${u0.c ? esc(u0.c) + " kg" : "sem carga"}</b>${u0.s ? ` · ${u0.s} série${u0.s > 1 ? "s" : ""}` : ""} · ${br(u0.d).slice(0, 5)}</span><span style="display:flex;gap:6px">${u0.c && !e.c ? `<button class="mini f" data-a="usarc" data-i="${i}" data-cv="${esc(u0.c)}">Usar</button>` : ""}${hc.length > 1 ? `<button class="mini" data-a="histc" data-n="${esc(e.n)}">Histórico</button>` : ""}</span></div>` : `<div class="ultc"><span>${execDe(S.wt).length ? "Nenhuma carga anotada antes. Anote a de hoje para acompanhar sua evolução 💪" : "Primeira vez neste exercício. Anote a carga que usar 💪"}</span></div>` }
     if (sg) h += `<p class="sugc">📈 Você completou tudo com ${sg.de} kg nas últimas 2 vezes. Tente <b>${sg.para} kg</b> hoje!</p>`;
@@ -2510,7 +2562,7 @@ async function A(act, t) {
     case "arqv": S.arqv = !S.arqv; return keep();
     case "arqt": { const t = D.treinos.find(x => x.id === d.id); if (!t || !confirm(`Arquivar "${t.grupo}"? Ele some do app do aluno, mas fica guardado aqui para restaurar quando quiser.`)) return; S.tmore = 0; await run(sb.from("treinos").update({ arquivado: true, arquivado_em: new Date().toISOString() }).eq("id", d.id)); await loadPro(); toast("Treino arquivado 🗄"); return render() }
     case "desarqt": { const t = D.treinos.find(x => x.id === d.id); if (!t) return; await run(sb.from("treinos").update({ arquivado: false, arquivado_em: null, ordem: treinosDe(alunoById(t.aluno_id)).length }).eq("id", d.id)); await loadPro(); toast("Treino restaurado ✓"); return render() }
-    case "video": { const u = vurl(d.n), yt = ytId(u); $("#vbody").innerHTML = `<h3>${esc(d.n)}</h3>` + (gifId(d.n) && !u ? `<div class="gifm">${gifHtml(d.n)}</div>` : "") + (!u ? (gifId(d.n) ? "" : `<a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("como fazer " + d.n)}">Ver no YouTube</a>`) : yt ? `<iframe src="https://www.youtube.com/embed/${yt}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000"></iframe>` : `<video class="vproprio" controls playsinline autoplay muted loop preload="auto" disableremoteplayback controlslist="nodownload noremoteplayback" onvolumechange="this.muted=true" onerror="vidErro(this)"><source src="${esc(u)}" type="video/mp4"><source src="${esc(u)}"></video><p class="sub" style="font-size:12px;margin:8px 0 0;text-align:center"><a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--ac)">Abrir em tela cheia</a></p>`); $("#vid").classList.add("on"); const vv = $("#vbody video"); if (vv) { vv.querySelector("source:last-child").addEventListener("error", () => vidErro(vv)); vv.play().catch(() => {}) } return }
+    case "video": { const u = vurl(d.n), yt = ytId(u); $("#vbody").innerHTML = `<h3>${esc(d.n)}</h3>` + (gifId(d.n) && !u ? `<div class="gifm">${gifHtml(d.n)}</div>` : "") + mapaM(d.n) + (!u ? (gifId(d.n) ? "" : `<a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("como fazer " + d.n)}">Ver no YouTube</a>`) : yt ? `<iframe src="https://www.youtube.com/embed/${yt}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000"></iframe>` : `<video class="vproprio" controls playsinline autoplay muted loop preload="auto" disableremoteplayback controlslist="nodownload noremoteplayback" onvolumechange="this.muted=true" onerror="vidErro(this)"><source src="${esc(u)}" type="video/mp4"><source src="${esc(u)}"></video><p class="sub" style="font-size:12px;margin:8px 0 0;text-align:center"><a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--ac)">Abrir em tela cheia</a></p>`); $("#vid").classList.add("on"); const vv = $("#vbody video"); if (vv) { vv.querySelector("source:last-child").addEventListener("error", () => vidErro(vv)); vv.play().catch(() => {}) } return }
     case "vclose": $("#vid").classList.remove("on"); $("#vbody").innerHTML = ""; return;
     case "fim": return go(S.runT === "pro" ? "detalhe" : "fbk");
     case "dor": S.ftx = val("ft"); S.fd = d.v === "1"; return render();
