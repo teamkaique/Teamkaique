@@ -223,6 +223,9 @@ html[data-t="dark"] .sugc{background:rgba(74,222,128,.12);color:#86efac}
 html[data-t="dark"] .tiles .tile{background:radial-gradient(120% 120% at 100% 0%,var(--ac) 0%,var(--ac2) 70%);border:1px solid rgba(255,255,255,.1);border-radius:20px}
 .htop{display:flex;align-items:center;gap:10px;margin:2px 0 16px}.hav{border:0;background:none;padding:0;cursor:pointer}.hav .av{border:2px solid rgba(255,255,255,.15)}
 .hn{flex:1;min-width:0;line-height:1.15}.hn span{display:block;font-size:13px;color:var(--mute)}.hn b{display:block;font-size:19px;font-weight:800}
+.htop .bell{flex:none}.hn{flex:1;min-width:0}.fqc .spill{font-size:12px;padding:5px 10px}.fqn{display:block;margin-top:10px;font-size:13px}
+.secs{margin-top:22px;display:flex;flex-direction:column;gap:10px}.secx{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}.secx .lt{flex:1;display:flex;flex-direction:column}.secx .lt b{font-size:16px}.secx .lt small{color:var(--mute);font-size:13px}.secx .chv{font-size:22px;color:var(--mute);transition:transform .2s}.secx.on .chv{transform:rotate(90deg)}.secb{margin:-2px 0 4px}
+.ring .aml{flex-direction:column;line-height:1.15;font-size:11px}.ring .aml b{font-size:15px}.step.sm .aplus{width:auto;padding:0 10px;font-size:13px;font-weight:700}
 .spill{font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;background:rgba(255,140,0,.12);color:#ffb35c;white-space:nowrap}
 .bell{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:18px;cursor:pointer}.bell i{position:absolute;top:-3px;right:-3px;background:var(--ac);color:#fff;font-style:normal;font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -311,12 +314,12 @@ const treinosPer = p => D.treinos.filter(t => t.periodizacao_id === p.id).sort((
 async function perStatus(p, st) { await run(sb.from("periodizacoes").update({ status: st, status_em: new Date().toISOString() }).eq("id", p.id)); await run(sb.from("treinos").update({ arquivado: st !== "ativa", arquivado_em: st !== "ativa" ? new Date().toISOString() : null }).eq("periodizacao_id", p.id)) }
 const execDe = t => D.exec.filter(e => e.treino_id === t.id).sort((x, y) => x.data.localeCompare(y.data));
 const dKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-function freqSemana(aid, titulo = "Frequência de treinos") {
+function freqSemana(aid, titulo = "Frequência de treinos", seq) {
   const hj = new Date(); hj.setHours(0, 0, 0, 0); const seg = new Date(hj); seg.setDate(hj.getDate() - ((hj.getDay() + 6) % 7));
   const feitos = new Set(D.exec.filter(e => e.aluno_id === aid).map(e => String(e.data).slice(0, 10))); let n = 0;
   const dd = ["S", "T", "Q", "Q", "S", "S", "D"].map((l, i) => { const d = new Date(seg); d.setDate(seg.getDate() + i); const k = dKey(d), ok = feitos.has(k), t = d.getTime() === hj.getTime(); if (ok) n++;
     return `<div class="fq${ok ? " fqok" : t ? " fqhj" : d > hj ? " fqfut" : ""}"><i>${ok ? "✓" : t ? "!" : ""}</i><span>${l}</span></div>` }).join("");
-  return `<div class="card fqc"><div class="exh"><b>${titulo}</b><small class="sub">${n} ${n === 1 ? "treino" : "treinos"} na semana</small></div><div class="fqr">${dd}</div></div>`;
+  return `<div class="card fqc"><div class="exh"><b>${titulo}</b>${seq != null ? `<span class="spill">🔥 ${seq} ${seq === 1 ? "semana" : "semanas"}</span>` : `<small class="sub">${n} ${n === 1 ? "treino" : "treinos"} na semana</small>`}</div><div class="fqr">${dd}</div>${seq != null ? `<small class="sub fqn">${n} ${n === 1 ? "treino" : "treinos"} nesta semana</small>` : ""}</div>`;
 }
 const repsDeE = e => { const p = String(e.r || "").split("-").map(x => parseFloat(x)).filter(x => x > 0); if (!p.length) return 0; return p.length > 2 ? p.reduce((a, b) => a + b, 0) : (p.length === 2 ? (p[0] + p[1]) / 2 : p[0]) * (parseInt(e.s) || 1) };
 const cargaDeE = e => parseFloat(String(e.c || "").replace(",", ".").match(/\d+(?:\.\d+)?/)?.[0]) || 0;
@@ -1049,7 +1052,7 @@ function vPersonalizar() {
   h += `<h2>Visual</h2><div class="card"><b>Organização das telas</b><div class="lyt"><button data-a="estset" data-k="layout" data-v="blocos" aria-pressed="${e.layout !== "lista"}" class="bk"><i></i><i></i><i></i>Com blocos</button><button data-a="estset" data-k="layout" data-v="lista" aria-pressed="${e.layout === "lista"}" class="fl"><i></i><i></i><i></i>Sem blocos</button></div><b style="display:block;margin-top:16px">Tema padrão dos alunos</b><div class="htabs" style="margin-top:8px"><button data-a="estset" data-k="tema" data-v="dark" aria-pressed="${e.tema !== "light"}">🌙 Escuro</button><button data-a="estset" data-k="tema" data-v="light" aria-pressed="${e.tema === "light"}">☀️ Claro</button></div><p class="sub" style="margin:6px 0 0">O aluno ainda pode trocar no celular dele, em Perfil → Aparência.</p>`;
   h += `<b style="display:block;margin-top:16px">Topo do app</b><div class="htabs" style="margin-top:8px"><button data-a="estset" data-k="topo" data-v="logo" aria-pressed="${e.topo !== "nome"}">Logo</button><button data-a="estset" data-k="topo" data-v="nome" aria-pressed="${e.topo === "nome"}">Nome escrito</button></div>${e.topo === "nome" ? `<input id="estnome" placeholder="Ex.: KAIQUE SANTANA" value="${esc(e.nomeTopo || "")}" style="margin-top:8px">` : D.me.logo_path ? "" : `<p class="sub" style="margin:6px 0 0">Você ainda não enviou uma logo. Envie em Editar perfil.</p>`}</div>`;
   h += `<h2>Atalhos do seu Início</h2><div class="card"><p class="sub" style="margin:0 0 8px">Escolha 3 para ficar à vista. O resto vai para o "Mais".</p><div class="chips wrapc">${Q.map(q => `<button class="chip" data-a="estatl" data-k="${q[3]}" aria-pressed="${sel.includes(q[3])}">${q[0]} ${q[1]}${sel.includes(q[3]) ? " · " + (sel.indexOf(q[3]) + 1) : ""}</button>`).join("")}</div></div>`;
-  const B = [["stats", "Estatísticas", "Treinos do mês, peso e gráfico"], ["agua", "Água", "Contador de copos do dia"], ["pontos", "Pontos e conquistas", "Pontuação, nível e medalhas"], ["humor", "Como você está?", "Registro de humor do dia"], ["mural", "Mural da turma", "Atalho para o mural"], ["mais", "Atalhos \"Mais\"", "Atividade, Meu mês, Mural e Pontos"]];
+  const B = [["stats", "Estatísticas", "Treinos do mês, peso e gráfico"], ["agua", "Água", "Contador de água do dia (200 ml por toque)"], ["pontos", "Pontos e conquistas", "Pontuação, nível e medalhas"], ["humor", "Como você está?", "Registro de humor do dia"], ["mural", "Mural da turma", "Atalho para o mural"], ["mais", "Atalhos \"Mais\"", "Atividade, Meu mês, Mural e Pontos"]];
   h += `<h2>Início do aluno</h2><div class="card list" style="padding:2px 16px">${B.map(([k, t, d]) => `<label class="tg"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" data-estbk="${k}" ${e.bk[k] ? "checked" : ""}></label>`).join("")}</div>`;
   return h + `<button class="btn alt" data-a="estreset">Voltar ao padrão</button>`;
 }
@@ -1786,7 +1789,7 @@ function calCard(aid) {
   return `<div class="card"><div class="exh"><button class="mini" data-a="cm" data-d="-1" aria-label="Mês anterior">‹</button><b>${cap(b.toLocaleDateString("pt-BR", { month: "long", year: "numeric" }))}</b><button class="mini" data-a="cm" data-d="1"${off >= 0 ? " disabled" : ""} aria-label="Próximo mês">›</button></div><div class="cal">${["S", "T", "Q", "Q", "S", "S", "D"].map(x => `<span>${x}</span>`).join("")}${c}</div><p class="sub" style="margin:8px 0 0">${n} dia${n !== 1 ? "s" : ""} treinado${n !== 1 ? "s" : ""} neste mês</p></div>`;
 }
 function medalhas(a) {
-  const n = D.exec.filter(e => e.aluno_id === a.id).length, P = pontosDe(a), gain = recordes(a.id).reduce((m, r) => Math.max(m, r.v - r.f), 0), st = streakInfo(a.id), ag = D.agua.filter(x => x.aluno_id === a.id && +x.copos >= 8).length;
+  const n = D.exec.filter(e => e.aluno_id === a.id).length, P = pontosDe(a), gain = recordes(a.id).reduce((m, r) => Math.max(m, r.v - r.f), 0), st = streakInfo(a.id), ag = D.agua.filter(x => x.aluno_id === a.id && +x.copos >= aguaMeta).length;
   return [
     { id: "t1", ic: "🏁", t: "Primeiro treino", ok: n >= 1 }, { id: "t10", ic: "🔟", t: "10 treinos", ok: n >= 10 }, { id: "t25", ic: "💪", t: "25 treinos", ok: n >= 25 }, { id: "t50", ic: "🦾", t: "50 treinos", ok: n >= 50 }, { id: "t100", ic: "👑", t: "100 treinos", ok: n >= 100 },
     { id: "s4", ic: "🔥", t: "4 semanas seguidas", ok: st.best >= 4 }, { id: "s8", ic: "🌋", t: "8 semanas seguidas", ok: st.best >= 8 },
@@ -1799,10 +1802,10 @@ function medalhasCard(a) {
   const M = medalhas(a), k = M.filter(m => m.ok).length;
   return `<div class="card"><div class="exh"><b>🏅 Conquistas</b><span>${k}/${M.length}</span></div><div class="medals">${M.map(m => `<div class="md${m.ok ? " on" : ""}"><i>${m.ic}</i><span>${m.t}</span></div>`).join("")}</div></div>`;
 }
-const aguaMeta = 8, aguaHoje = aid => { const r = D.agua.find(x => x.aluno_id === aid && x.data === hoje()); return r ? +r.copos : 0 };
+const AGUA_ML = 200, aguaMeta = 10, mlTxt = n => { const v = n * AGUA_ML; return v < 1000 ? v + " ml" : String(+(v / 1000).toFixed(1)).replace(".", ",") + " L" }, aguaHoje = aid => { const r = D.agua.find(x => x.aluno_id === aid && x.data === hoje()); return r ? +r.copos : 0 };
 function aguaCard(aid) {
   const n = aguaHoje(aid);
-  return `<div class="card"><div class="exh"><b>💧 Água hoje</b><span>${n}/${aguaMeta} copos</span></div><div class="bar"><i style="width:${Math.min(100, Math.round(n / aguaMeta * 100))}%"></i></div><div class="row" style="margin-top:10px"><button class="mini" data-a="agua" data-d="-1" aria-label="Menos um copo"${n ? "" : " disabled"}>− 1 copo</button><button class="mini f" data-a="agua" data-d="1" aria-label="Mais um copo">+ 1 copo</button></div></div>`;
+  return `<div class="card"><div class="exh"><b>💧 Água hoje</b><span>${mlTxt(n)} / ${mlTxt(aguaMeta)}</span></div><div class="bar"><i style="width:${Math.min(100, Math.round(n / aguaMeta * 100))}%"></i></div><div class="row" style="margin-top:10px"><button class="mini" data-a="agua" data-d="-1" aria-label="Menos 200 ml"${n ? "" : " disabled"}>− 200 ml</button><button class="mini f" data-a="agua" data-d="1" aria-label="Mais 200 ml">+ 200 ml</button></div></div>`;
 }
 let deferInst = null; window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferInst = e; if (S.role === "aluno" && S.view === "aluno") keep() });
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -2085,7 +2088,7 @@ function statsGrid(a, st, M, P, BK) {
   const av = D.aval.filter(x => x.aluno_id === a.id && x.peso != null).sort((x, y) => x.data.localeCompare(y.data)), pu = av.length ? av[av.length - 1].peso : null, dl = av.length > 1 ? +(pu - av[0].peso).toFixed(1) : null;
   return `<h2>Estatísticas</h2><div class="sgrid">
   ${BK.stats ? `<button class="stile" data-a="go" data-v="evoa"><span class="tl">🏋️ Treinos</span><b>${mes}<small> no mês</small></b><div class="bars">${cnt.map((c, i) => `<i style="height:${Math.max(8, c / mx * 100)}%"${i === 7 ? ' class="cur"' : ""}></i>`).join("")}</div><span class="ts">últimas 8 semanas</span></button>` : ""}
-  ${BK.agua ? `<div class="stile"><span class="tl">💧 Água hoje</span><div class="ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="rb"/><circle cx="40" cy="40" r="34" class="rf" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pc)}"/></svg><span><b>${ag}</b>/${aguaMeta}</span></div><div class="step sm"><button data-a="agua" data-d="-1" aria-label="Menos um copo"${ag ? "" : " disabled"}>−</button><button data-a="agua" data-d="1" aria-label="Mais um copo">+</button></div></div>` : ""}
+  ${BK.agua ? `<div class="stile"><span class="tl">💧 Água hoje</span><div class="ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="rb"/><circle cx="40" cy="40" r="34" class="rf" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pc)}"/></svg><span class="aml"><b>${mlTxt(ag)}</b>de ${mlTxt(aguaMeta)}</span></div><div class="step sm"><button data-a="agua" data-d="-1" aria-label="Menos 200 ml"${ag ? "" : " disabled"}>−</button><button class="aplus" data-a="agua" data-d="1" aria-label="Mais 200 ml">+200 ml</button></div></div>` : ""}
   ${BK.stats ? `<button class="stile" data-a="go" data-v="evoa"><span class="tl">⚖️ Peso</span><b>${pu != null ? String(pu).replace(".", ",") : "–"}<small> kg</small></b><span class="ts">${dl != null ? `<em class="${dl <= 0 ? "dn" : "up"}">${dl > 0 ? "▲ +" : "▼ "}${String(dl).replace(".", ",")} kg</em> desde o início` : "Registre na Evolução"}</span></button>` : ""}
   ${BK.pontos ? `<button class="stile" data-a="go" data-v="pontos"><span class="tl">⭐ Pontos</span><b>${P.saldo}</b><span class="ts">Nível ${esc(P.nivel)} · 🏅 ${M.filter(m => m.ok).length}/${M.length}</span></button>` : ""}
   </div>`;
@@ -2096,14 +2099,14 @@ const li = (ic, t, sub, right, attrs) => `<button class="li" ${attrs}><span clas
 function vAluno() {
   const a = D.aluno; if (!a) return `<h1>Cadastro não encontrado</h1><p class="sub">Peça ao seu personal para cadastrar o seu e-mail e entre de novo.</p><button class="btn alt" data-a="sair">Sair</button>`;
   const hr = new Date().getHours(), p = D.pers || {}, st = streakInfo(a.id), M = medalhas(a), P = pontosDe(a);
-  const nl = D.notif.filter(x => !x.lida).length + msgsDe(a.id).filter(x => x.de === "personal" && !x.lida).length;
-  let h = `<div class="htop"><button class="hav" data-a="go" data-v="perfil" aria-label="Meu perfil">${avatar(a.nome, a.foto_path, "width:44px;height:44px;font-size:18px")}</button><div class="hn"><span>${hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite"},</span><b>${esc(a.nome.split(" ")[0])}</b></div><span class="spill">🔥 ${st.cur} ${st.cur === 1 ? "semana" : "semanas"}</span><button class="bell" data-a="avisos" aria-label="Avisos">🔔${nl ? `<i>${nl}</i>` : ""}</button></div>`;
+  const nmsg = msgsDe(a.id).filter(x => x.de === "personal" && !x.lida).length, nl = D.notif.filter(x => !x.lida).length;
+  let h = `<div class="htop"><button class="hav" data-a="go" data-v="perfil" aria-label="Meu perfil">${avatar(a.nome, a.foto_path, "width:44px;height:44px;font-size:18px")}</button><div class="hn"><span>${hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite"},</span><b>${esc(a.nome.split(" ")[0])}</b></div><button class="bell" data-a="abrirchatA" aria-label="Mensagens com seu personal">✉️${nmsg ? `<i>${nmsg}</i>` : ""}</button><button class="bell" data-a="go" data-v="anam" aria-label="Minha anamnese">📝${anamDe(a.id) ? "" : `<i>!</i>`}</button><button class="bell" data-a="avisos" aria-label="Avisos">🔔${nl ? `<i>${nl}</i>` : ""}</button></div>`;
   h += instalarCard() + pushCard(false);
   { const r = runGet(); if (r) { let tot = 0, ok = 0; r.w.forEach(e => e.d.forEach(x => { tot++; if (x) ok++ })); h += `<div class="card runc"><b>⏸ Treino em andamento</b><p class="sub" style="margin:4px 0 10px">${esc(r.wt.grupo)} · ${ok} de ${tot} séries feitas</p><div class="row" style="margin:0"><button class="btn" style="margin:0;flex:2" data-a="runcont">Continuar treino</button><button class="btn alt" style="margin:0;flex:1" data-a="rundesc">Descartar</button></div></div>` } }
   const nx = D.treinos.map(t => ({ t, l: execDe(t).map(e => e.data).pop() || "" })).sort((x, y) => x.l.localeCompare(y.l) || x.t.ordem - y.t.ordem)[0];
   if (nx) { const i0 = D.treinos.indexOf(nx.t), outros = D.treinos.map((t, i) => ({ t, i })).filter(x => x.t !== nx.t).sort((x, y) => ((x.i - i0 + 99) % D.treinos.length) - ((y.i - i0 + 99) % D.treinos.length));
     h += `<div class="tcar"><button class="hero big" data-a="runal" data-id="${nx.t.id}"><span>TREINO DE HOJE</span><b>${esc(nx.t.grupo)}</b><small>${(nx.t.exercicios || []).length} exercícios · Treino ${letra(nx.t)}${rotNome(nx.t)}</small><em>Começar treino</em></button>${outros.map(({ t, i }) => { const l = execDe(t).pop(); return `<button class="tmin" data-a="runal" data-id="${t.id}"><i>${letra(t)}</i><b>${esc(t.grupo)}</b>${rotNome(t) ? `<small style="color:var(--ac)">${esc(rotNome(t).slice(3))}</small>` : ""}<small>${(t.exercicios || []).length} exercícios</small><small>${l ? "Último: " + br(l.data) : "Ainda não feito"}</small></button>` }).join("")}</div>${outros.length ? `<p class="tcarh">Deslize para ver os outros treinos ›</p>` : ""}`;
-    h += freqSemana(a.id) }
+    h += freqSemana(a.id, "Frequência de treinos", st.cur) }
   const BK = est().bk;
   if (BK.stats || BK.agua || BK.pontos) h += statsGrid(a, st, M, P, BK);
 
@@ -2121,22 +2124,20 @@ function vAluno() {
   let pv = "";
   if (a.vencimento) { const n = dias(a.vencimento); if (n <= 5) pv += li("💳", n < 0 ? "Plano vencido" : n === 0 ? "Plano vence hoje" : "Plano vence em " + n + " dia" + (n > 1 ? "s" : ""), "Toque para renovar", `<span class="tag ${n < 0 ? "bd" : "wn"}">${n < 0 ? "Vencido" : "Renovar"}</span>`, `data-a="go" data-v="plano"`) }
   if (p.recado) pv += `<div class="lrow rec"><span class="lic">💬</span><span class="lt"><b>Recado de ${esc(String(p.nome || "seu personal").split(" ")[0])}</b><small class="wrap">${esc(p.recado)}</small></span></div>`;
-  { const nm = msgsDe(a.id).filter(x => x.de === "personal" && !x.lida).length; pv += li("✉️", "Mensagens", "Fale com o seu personal", nm ? `<span class="dot">${nm}</span>` : "", `data-a="abrirchatA"`) }
-  if (D.notif.length) { const nl = D.notif.filter(x => !x.lida).length, u = D.notif.slice().sort((x, y) => y.criado_em.localeCompare(x.criado_em))[0]; pv += li("🔔", "Avisos", esc(u.titulo), nl ? `<span class="dot">${nl}</span>` : "", `data-a="avisos"`) }
   { const dv = D.desaf.filter(d => dias(d.fim) >= 0).sort((x, y) => x.fim.localeCompare(y.fim))[0]; if (dv) { const n = desProg(dv, a.id); pv += li("🏆", esc(dv.nome), n >= dv.meta ? "Meta batida! +" + dv.pontos + " pontos" : `${n} de ${dv.meta} treinos<i class="pbar"><i style="width:${Math.min(100, n / dv.meta * 100)}%"></i></i>`, "", `data-a="go" data-v="desafios"`) } }
   { const dt = dietaDe(a.id); if (dt && (dt.refeicoes || []).length) { const nx = proxRefeicao(dt); pv += li("🥗", "Plano alimentar", nx ? `Próxima: ${esc(nx.n)} às ${esc(nx.h)}` : "Ver suas refeições", "", `data-a="go" data-v="dietaA"`) } }
   { const ul = D.exec.filter(e => e.aluno_id === a.id).map(e => e.data).sort().pop(), dd = ul ? -dias(ul) : null; if (D.treinos.length && dd != null && dd >= 3) pv = li("⏰", `${dd} dias sem treinar`, "Bora voltar hoje? Seu próximo treino já está separado.", `<span class="tag wn">Volte</span>`, nx ? `data-a="runal" data-id="${nx.t.id}"` : `data-a="go" data-v="aluno"`) + pv }
-  if (!anamDe(a.id)) pv += li("📝", "Preencha sua anamnese", "3 minutos para seu personal conhecer você", `<span class="tag wn">Pendente</span>`, `data-a="go" data-v="anam"`);
-  h += `<h2>Para você</h2><div class="card list">${pv}</div>`;
+  if (pv) h += `<h2>Para você</h2><div class="card list">${pv}</div>`;
 
   // ---- treinos
-  h += `<h2>Meus treinos</h2>`;
-  if (!D.treinos.length) h += `<p class="empty">Seu personal ainda não montou seus treinos.</p>`;
-  else h += `<div class="card list">` + li("📄", "Baixar meus treinos em PDF", "Para imprimir ou ver sem o app", "", `data-a="go" data-v="fichapdf"`) + D.treinos.map((t, i) => { const n = execDe(t).length; return li(`<b class="tn">${String.fromCharCode(65 + i)}</b>`, esc(t.grupo), `${(t.exercicios || []).length} exercícios${n ? " · feito " + n + "x" : ""}`, n ? "" : `<span class="tag wn">Novo</span>`, `data-a="runal" data-id="${t.id}"`) }).join("") + `</div>`;
+  const sx = (k, ic, t, sub) => `<button class="secx${S["sx_" + k] ? " on" : ""}" data-a="secx" data-k="${k}" aria-expanded="${!!S["sx_" + k]}"><span class="lic">${ic}</span><span class="lt"><b>${t}</b><small>${sub}</small></span><span class="chv">›</span></button>`;
+  h += `<div class="secs">` + sx("t", "🏋️", "Meus treinos", D.treinos.length ? `${D.treinos.length} treino${D.treinos.length > 1 ? "s" : ""} · PDF` : "Ainda não montados");
+  if (!S.sx_t) { } else if (!D.treinos.length) h += `<p class="empty">Seu personal ainda não montou seus treinos.</p>`;
+  else h += `<div class="card list secb">` + li("📄", "Baixar meus treinos em PDF", "Para imprimir ou ver sem o app", "", `data-a="go" data-v="fichapdf"`) + D.treinos.map((t, i) => { const n = execDe(t).length; return li(`<b class="tn">${String.fromCharCode(65 + i)}</b>`, esc(t.grupo), `${(t.exercicios || []).length} exercícios${n ? " · feito " + n + "x" : ""}`, n ? "" : `<span class="tag wn">Novo</span>`, `data-a="runal" data-id="${t.id}"`) }).join("") + `</div>`;
 
   // ---- atalhos
-  if (BK.mais) h += `<h2>Mais</h2><div class="shortc">${[["🏃", "Atividade", "ativ"], ["📊", "Meu mês", "relat"], ["🏅", "Mural", "mural"], ["⭐", "Pontos", "pontos"]].filter(x => (x[2] !== "mural" || BK.mural) && (x[2] !== "pontos" || BK.pontos)).map(x => `<button data-a="go" data-v="${x[2]}"><span>${x[0]}</span>${x[1]}</button>`).join("")}</div>`;
-  return h;
+  if (BK.mais) h += sx("m", "✨", "Mais", "Atividade, meu mês, mural e pontos") + (S.sx_m ? `<div class="shortc secb">${[["🏃", "Atividade", "ativ"], ["📊", "Meu mês", "relat"], ["🏅", "Mural", "mural"], ["⭐", "Pontos", "pontos"]].filter(x => (x[2] !== "mural" || BK.mural) && (x[2] !== "pontos" || BK.pontos)).map(x => `<button data-a="go" data-v="${x[2]}"><span>${x[0]}</span>${x[1]}</button>`).join("")}</div>` : "");
+  return h + `</div>`;
 }
 function vAgendaA() {
   const fut = D.agenda.filter(x => x.tipo !== "online" && new Date(x.inicio) > new Date(Date.now() - 36e5)).sort((x, y) => x.inicio.localeCompare(y.inicio)), hist = D.agenda.filter(x => x.tipo === "online").sort((x, y) => y.inicio.localeCompare(x.inicio)).slice(0, 15);
@@ -2482,6 +2483,7 @@ async function A(act, t) {
     case "updrest": updSetDis([]); return keep();
     case "avx": await run(sb.from("notificacoes").delete().eq("id", d.id)); D.notif = D.notif.filter(x => x.id !== d.id); return keep();
     case "avclear": { const ids = D.notif.map(x => x.id); if (ids.length) await run(sb.from("notificacoes").delete().in("id", ids)); D.notif = []; toast("Avisos limpos ✓"); return keep() }
+    case "secx": { S["sx_" + d.k] = !S["sx_" + d.k]; return keep() }
     case "avisos": { S.nvs = D.notif.filter(x => !x.lida).map(x => x.id); go("avisos"); if (S.nvs.length) { await run(sb.from("notificacoes").update({ lida: true }).in("id", S.nvs)); await loadAluno() } return }
     case "plano": S.pl = d.id; return keep();
     case "pt": S.pt = d.t; return keep();
