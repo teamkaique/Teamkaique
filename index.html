@@ -376,6 +376,8 @@ html.flt #app .avl.mme .av{width:40px!important;height:40px!important;font-size:
 @media (prefers-reduced-motion:reduce){.motov,.motsh{animation:none}}
 .motf{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.motf button{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 12px;border:1px solid var(--lnc,var(--line));color:var(--mute)}.motf button.on{background:var(--gr);color:#fff;border-color:transparent}
 .motp{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--lnc,var(--line));font-size:13px}.motp span{flex:1}.motp button{all:unset;cursor:pointer;color:var(--mute);padding:0 6px}
+
+.vexup{cursor:default}.vexup>span{display:block}.vexbt{display:flex;gap:8px;margin-top:9px}.vexbt label{flex:1;position:relative;text-align:center;padding:9px 6px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink,#fff);border:1px solid var(--lnc,var(--line))}.vexbt label:first-child{background:var(--gr);color:#fff;border-color:transparent}.vexbt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -414,7 +416,7 @@ const S = { view: "boas", role: null, home: "inicio", filter: "ativos", lk: "lin
 let D = { me: null, alunos: [], per: [], treinos: [], exec: [], leads: [], agenda: [], videos: [], aval: [], anam: [], notif: [], premios: [], resg: [], bonus: [], pag: [], modelos: [], desaf: [], parc: [], msg: [], ativ: [], metas: [], humor: [], mural: [], reac: [], rank: [], agua: [], dieta: [], pers: null, aluno: null };
 const PUB = new URLSearchParams(location.search).get("c"), REF = new URLSearchParams(location.search).get("r");
 try { const t0 = localStorage.getItem("tk_t"), t = t0 || "dark"; if (!t0) S.temaAuto = true; if (t !== "auto") { S.tema = t; document.documentElement.dataset.t = t } } catch (_) { S.tema = "dark"; document.documentElement.dataset.t = "dark" }
-const VERSAO = "2026.12.03-24";
+const VERSAO = "2026.12.03-25";
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { const up = () => r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) up() }); setInterval(up, 30 * 60e3) }).catch(() => {}); let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou || !navigator.serviceWorker.controller) return; recarregou = true; const el = document.activeElement; if (!el || !/INPUT|TEXTAREA/.test(el.tagName)) location.reload() }) }
 
 // ---------- dados ----------
@@ -2698,7 +2700,7 @@ function vTreino() {
     if (al) { const hc = histCarga(D.aluno.id, e.n), u0 = hc.find(x => parseFloat(String(x.c).replace(",", ".")) > 0) || hc[0];
       h += u0 ? `<div class="ultc"><span>⟲ Última vez: <b>${u0.c ? esc(u0.c) + " kg" : "sem carga"}</b>${u0.s ? ` · ${u0.s} série${u0.s > 1 ? "s" : ""}` : ""} · ${br(u0.d).slice(0, 5)}</span><span style="display:flex;gap:6px">${u0.c && !e.c ? `<button class="mini f" data-a="usarc" data-i="${i}" data-cv="${esc(u0.c)}">Usar</button>` : ""}${hc.length > 1 ? `<button class="mini" data-a="histc" data-n="${esc(e.n)}">Histórico</button>` : ""}</span></div>` : `<div class="ultc"><span>${execDe(S.wt).length ? "Nenhuma carga anotada antes. Anote a de hoje para acompanhar sua evolução 💪" : "Primeira vez neste exercício. Anote a carga que usar 💪"}</span></div>` }
     if ((e.alt || []).length) h += `<div class="waltb"><small>↔ Aparelho ocupado? Troque por:</small><div>${[e.n0 && e.n0 !== e.n ? e.n0 : null, ...e.alt.filter(a => a !== e.n)].filter(Boolean).map(a => `<button class="chip" data-a="walt" data-i="${i}" data-n="${esc(a)}">${esc(a)}</button>`).join("")}</div></div>`;
-    if (al) h += aquecHtml(e, u) + `<label class="vexup">🎥 Gravar uma série para ${esc(String((D.pers || {}).nome || "o personal").split(" ")[0])} corrigir<input type="file" accept="video/*" capture="environment" data-upx="${esc(e.n)}"></label>`;
+    if (al) h += aquecHtml(e, u) + `<div class="vexup"><span>🎥 Mande uma série para ${esc(String((D.pers || {}).nome || "o personal").split(" ")[0])} corrigir</span><div class="vexbt"><label>Gravar agora<input type="file" accept="video/*" capture="environment" data-upx="${esc(e.n)}"></label><label>Da galeria<input type="file" accept="video/*" data-upx="${esc(e.n)}"></label></div></div>`;
     if (sg) h += `<p class="sugc">📈 Você completou tudo com ${sg.de} kg nas últimas 2 vezes. Tente <b>${sg.para} kg</b> hoje!</p>`;
     else if (rc) h += `<p class="hist">🏆 Seu recorde: <b>${rc} kg</b></p>`;
     h += `<div class="txr"><span class="txlb">Toque na série ao terminar${p.i ? " · descanso inicia sozinho" : ""}</span></div><div class="sets">${e.d.map((x, j) => `<button class="set" data-a="set" data-i="${i}" data-j="${j}" aria-pressed="${x}" aria-label="Série ${j + 1}">${j + 1}</button>`).join("")}<input class="carga" data-c="${i}" inputmode="decimal" placeholder="${u ? esc(u.c) + " kg" : "kg"}" aria-label="Carga usada em kg" value="${esc(e.c)}"></div>`;
