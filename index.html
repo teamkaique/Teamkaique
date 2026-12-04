@@ -416,6 +416,29 @@ html[data-t="dark"] #app .mrow small,html[data-t="dark"] #app .aln small,html[da
 html[data-t="light"] nav#nv{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 13%,#f7f8fa),color-mix(in srgb,var(--ac2,var(--ac)) 11%,#f7f8fa))!important;border-top:1px solid color-mix(in srgb,var(--ac) 18%,transparent)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 html[data-t="light"] nav#nv button,html[data-t="light"] nav#nv a.nvl{color:#7d8492}
 html[data-t="light"] nav#nv button[aria-current="page"]{background:var(--gr)!important;color:#fff!important;box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 30%,transparent)!important;border-radius:16px;margin:6px 4px}
+/* ===== stories ===== */
+.stbar{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;margin:0 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.stbar::-webkit-scrollbar{display:none}
+.stb{position:relative;flex:none;width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--ink)}.stb>span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stbr{all:unset;cursor:pointer;width:64px;height:64px;border-radius:50%;padding:3px;box-sizing:border-box;background:var(--gr);display:grid;place-items:center}.stbr.seen{background:color-mix(in srgb,var(--mute) 45%,transparent)}.stbr .av{border:2.5px solid var(--bg,#0d0d0f);box-sizing:border-box;margin:0!important}
+.stadd{all:unset;cursor:pointer;position:absolute;right:0;top:42px;width:22px;height:22px;border-radius:50%;background:var(--gr);color:#fff;font-weight:800;font-size:15px;line-height:20px;text-align:center;border:2px solid var(--bg,#0d0d0f)}
+.stvz{align-self:center;font-size:12px;color:var(--mute);max-width:200px;line-height:1.3}
+body.stopen{overflow:hidden}
+#stov,#stcov{position:fixed;inset:0;z-index:120;background:#000;color:#fff;display:flex;flex-direction:column;font-size:14px}
+.stbg{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}.stbg img{width:100%;height:100%;object-fit:cover}.stgr{background:radial-gradient(90% 60% at 20% 10%,var(--ac2,var(--ac)),transparent 70%),var(--gr)}
+.stbars{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px;z-index:3}.stbars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}.stbars i.f b{display:block;height:100%;background:#fff}.stbars i.a b{display:block;height:100%;background:#fff;animation:stp 6s linear forwards}@keyframes stp{from{width:0}to{width:100%}}
+.sthd{position:absolute;top:calc(22px + env(safe-area-inset-top));left:12px;right:8px;display:flex;align-items:center;gap:9px;z-index:3;text-shadow:0 1px 4px rgba(0,0,0,.5)}.sthd small{font-size:12px;opacity:.85}.stxx{all:unset;cursor:pointer;margin-left:auto;font-size:30px;line-height:1;padding:4px 10px}
+.stz{all:unset;position:absolute;top:80px;bottom:110px;z-index:2;cursor:pointer}.stz.l{left:0;width:35%}.stz.r{right:0;width:65%}
+.stleg{position:absolute;left:18px;right:18px;top:22%;z-index:2;text-align:center;font-size:22px;font-weight:700;line-height:1.25;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.55);pointer-events:none}
+.stcard{position:absolute;left:50%;bottom:120px;transform:translateX(-50%) rotate(-3deg);z-index:2;width:250px;box-sizing:border-box;background:rgba(255,255,255,.96);color:#1b1f2a;border-radius:18px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.4);pointer-events:none}.stcard small{color:var(--ac);font-weight:700;font-size:10.5px;letter-spacing:.04em}.stcard>b{display:block;font-size:17px;margin:2px 0 6px}.stcard div{display:flex;gap:12px;font-size:12px;color:#555}.stcard div b{color:#1b1f2a;font-size:14px}
+.stft{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:3}.strx{all:unset;cursor:pointer;font-size:28px;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center}.strx.on{background:var(--gr)}
+.stvw,.stdl,.stap{all:unset;cursor:pointer;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600}.stap{background:var(--gr);border-color:transparent}
+.stls{position:absolute;left:0;right:0;bottom:0;z-index:4;background:#17171b;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:60%;overflow:auto}.stls>div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #26262c}.stls em{font-style:normal}
+.stcomp{position:absolute;inset:0;display:flex;flex-direction:column}.stpv{position:relative;flex:1;overflow:hidden}.stpv img{width:100%;height:100%;object-fit:cover}.stpv .stcard{bottom:40px}.stdica{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:15px;opacity:.85;text-align:center;padding:0 30px}
+.stsheet{background:#17171b;border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));margin-top:-18px;position:relative;z-index:3}
+.stopt{display:flex;gap:8px;margin-bottom:10px}.stopt>*{all:unset;cursor:pointer;flex:1;position:relative;text-align:center;padding:10px 4px;border-radius:12px;border:1px solid #2e2e35;font-size:12.5px;font-weight:600;overflow:hidden}.stopt .on{background:var(--gr);border-color:transparent}.stopt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;min-height:0;cursor:pointer}
+#stleg{width:100%;box-sizing:border-box;background:#0f0f12;color:#fff;border:1px solid #2e2e35;border-radius:12px;padding:12px;font-size:16px;margin:0}
+.stvis{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:12px;color:#aaa;flex-wrap:wrap}.stvis button{all:unset;cursor:pointer;padding:7px 11px;border-radius:999px;border:1px solid #2e2e35;font-size:12.5px;font-weight:600;color:#ddd}.stvis button[aria-pressed="true"]{background:var(--gr);color:#fff;border-color:transparent}
+#stcov .btn[disabled]{opacity:.45}
 </style>
 </head>
 <body>
@@ -454,7 +477,7 @@ const S = { view: "boas", role: null, home: "inicio", filter: "ativos", lk: "lin
 let D = { me: null, alunos: [], per: [], treinos: [], exec: [], leads: [], agenda: [], videos: [], aval: [], anam: [], notif: [], premios: [], resg: [], bonus: [], pag: [], modelos: [], desaf: [], parc: [], msg: [], ativ: [], metas: [], humor: [], mural: [], reac: [], rank: [], agua: [], dieta: [], pers: null, aluno: null };
 const PUB = new URLSearchParams(location.search).get("c"), REF = new URLSearchParams(location.search).get("r");
 try { const t0 = localStorage.getItem("tk_t"), t = t0 || "dark"; if (!t0) S.temaAuto = true; if (t !== "auto") { S.tema = t; document.documentElement.dataset.t = t } } catch (_) { S.tema = "dark"; document.documentElement.dataset.t = "dark" }
-const VERSAO = "2026.12.04-08";
+const VERSAO = "2026.12.04-09";
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { const up = () => r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) up() }); setInterval(up, 30 * 60e3) }).catch(() => {}); let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou || !navigator.serviceWorker.controller) return; recarregou = true; const el = document.activeElement; if (!el || !/INPUT|TEXTAREA/.test(el.tagName)) location.reload() }) }
 
 // ---------- dados ----------
@@ -464,7 +487,7 @@ async function loadPro() {
   sb.from("exercicios_custom").select("*").then(x => { if (!x.error) { D.exc = x.data || []; excAplicar(); if (["biblioteca", "picker", "fichat"].includes(S.view)) keep() } });
   const r = await Promise.all(["alunos", "periodizacoes", "treinos", "execucoes", "leads", "agenda", "videos", "avaliacoes", "anamneses", "notificacoes", "premios", "resgates", "bonus", "pagamentos", "modelos", "desafios", "parceiros", "mensagens", "atividades", "metas", "humor", "mural", "mural_reacoes", "ranking", "agua", "dietas"].map(t => sb.from(t).select("*")));
   r.forEach(x => { if (x.error) fail(x.error) });
-  ["checkins", "habitos", "videos_exec", "produtos", "produto_vendas"].forEach((t, i) => sb.from(t).select("*").then(x => { if (!x.error) { D[["ck", "hab", "vex", "prod", "pvend"][i]] = x.data || []; if (["detalhe", "inicio"].includes(S.view)) keep() } }));
+  ["checkins", "habitos", "videos_exec", "produtos", "produto_vendas"].forEach((t, i) => sb.from(t).select("*").then(x => { if (!x.error) { D[["ck", "hab", "vex", "prod", "pvend"][i]] = x.data || []; if (["detalhe", "inicio"].includes(S.view)) keep() } })); stLoad();
   [D.alunos, D.per, D.treinos, D.exec, D.leads, D.agenda, D.videos, D.aval, D.anam, D.notif, D.premios, D.resg, D.bonus, D.pag, D.modelos, D.desaf, D.parc, D.msg, D.ativ, D.metas, D.humor, D.mural, D.reac, D.rank, D.agua, D.dieta] = r.map(x => x.data || []);
   D.alunos.sort((a, b) => b.criado_em.localeCompare(a.criado_em));
   D.leads.sort((a, b) => b.criado_em.localeCompare(a.criado_em));
@@ -477,7 +500,7 @@ async function loadAluno() {
   sb.from("periodizacoes").select("*").then(x => { if (!x.error) { D.per = x.data || []; D.treinos.sort((a, b) => perOrd(a) - perOrd(b) || a.ordem - b.ordem); if (S.view === "aluno") keep() } });
   const r = await Promise.all(["treinos", "execucoes", "agenda", "videos", "avaliacoes", "anamneses", "notificacoes", "premios", "resgates", "bonus", "pagamentos", "modelos", "desafios", "parceiros", "mensagens", "atividades", "metas", "humor", "mural", "mural_reacoes", "ranking", "agua", "dietas"].map(t => sb.from(t).select("*")));
   sb.from("mp_assinaturas").select("*").then(x => { if (!x.error) D.mpa = x.data || [] });
-  ["checkins", "habitos", "videos_exec"].forEach((t, i) => sb.from(t).select("*").then(x => { if (!x.error) { D[["ck", "hab", "vex"][i]] = x.data || []; if (["aluno", "evoa", "checkin", "videosA"].includes(S.view)) keep() } }));
+  ["checkins", "habitos", "videos_exec"].forEach((t, i) => sb.from(t).select("*").then(x => { if (!x.error) { D[["ck", "hab", "vex"][i]] = x.data || []; if (["aluno", "evoa", "checkin", "videosA"].includes(S.view)) keep() } })); stLoad();
   r.forEach(x => { if (x.error) fail(x.error) });
   [D.treinos, D.exec, D.agenda, D.videos, D.aval, D.anam, D.notif, D.premios, D.resg, D.bonus, D.pag, D.modelos, D.desaf, D.parc, D.msg, D.ativ, D.metas, D.humor, D.mural, D.reac, D.rank, D.agua, D.dieta] = r.map(x => x.data || []);
   D.treinos = D.treinos.filter(t => !t.arquivado).sort((a, b) => a.ordem - b.ordem); cacheSave(); warmImgs();
@@ -713,6 +736,7 @@ function marcaApp() {
 }
 // ---------- novidades do app (escritas a cada atualização) ----------
 const NOVIDADES = [
+  { id: 25, d: "2026-12-04", p: "todos", t: "📸 Stories da turma", x: "Poste foto, legenda e o cartão do treino concluído (tudo opcional) e veja os stories dos colegas no topo do Início. Somem em 24 h. O personal controla em Mais → Stories." },
   { id: 24, d: "2026-12-04", p: "pro", t: "🔠 Escolha a fonte do app", x: "Em Perfil → Personalizar o app há 11 fontes para escolher, incluindo a padrão do celular. A escolhida vale para você e para os seus alunos." },
   { id: 23, d: "2026-12-04", p: "todos", t: "🔤 Fonte nova e tema claro em degradê", x: "O app agora usa a fonte Poppins. No tema claro: fundo com luzes na cor do app, cores mais suaves e barra de baixo em degradê." },
   { id: 21, d: "2026-12-04", p: "pro", t: "📚 Biblioteca: Glúteos e Posterior separados", x: "Agora são dois grupos. E dá para mudar o nome de qualquer exercício no ✏️, com opção de trocar também nos treinos dos alunos." },
@@ -1482,6 +1506,7 @@ function vPersonalizar() {
 }
 function render() {
   try { renAplicar() } catch (e) { }
+  try { if (S.role && ["aluno", "inicio"].includes(S.view) && Date.now() - (stLoad.t || 0) > 9e4) stLoad() } catch (e) { }
   const bare = ["boas", "auth", "pub", "obrigado", "pendente", "completar", "prod"].includes(S.view) || !S.role || (S.role === "aluno" && !D.aluno);
   $("#hd").style.display = S.view === "boas" ? "none" : "block";
   const logo = S.role === "aluno" ? (D.pers && D.pers.logo_path) : (D.me && D.me.logo_path);
@@ -1490,7 +1515,7 @@ function render() {
   const tabs = S.role === "aluno" ? [["aluno", "Início", "home"], ...(D.pers && D.pers.instagram ? [["_ig", "Instagram", "ig"]] : [["evoa", "Evolução", "chart"]]), ["pontos", "Pontos", "star"], ["perfil", "Menu", "menu"]] : [["inicio", "Início", "home"], ["alunos", "Alunos", "users"], ["feed", "Atividade", "bolt"], ["perfil", "Perfil", "user"]];
   const nv = $("#nv"); nv.hidden = bare || S.view === "treino" || S.view === "fbk";
   nv.innerHTML = tabs.map(t => t[0] === "_ig" ? `<a class="nvl" href="${esc(igUrl())}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIC.ig}</svg><span>${t[1]}</span></a>` : `<button data-a="go" data-v="${t[0]}" aria-current="${t[0] === S.view ? "page" : "false"}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIC[t[2]]}</svg><span>${t[1]}</span></button>`).join("");
-  const V = { boas, auth: vAuth, pub: vPub, obrigado: () => `<h1>Cadastro enviado</h1><p class="sub">Seu personal vai entrar em contato pelo WhatsApp.</p>`, inicio: vInicio, alunos: vAlunos, novo: vNovo, detalhe: vDetalhe, editprog: vEditProg, novotreino: vNovoTreino, fichat: vFichaT, evo: vEvo, fbs: vFbs, link: vLink, agenda: vAgenda, feed: vFeed, rotinas: vRotinas, rotina: vRotina, completar: vCompletar, pendente: vPendente, admin: vAdmin, impa: vImpA, importar: vImport, impt: vImpT, personalizar: vPersonalizar, treinosA: vTreinosA, esfriando: () => { S.esfAll = 1; return `<button class="back" data-a="go" data-v="inicio">‹ Voltar</button><h1>❄️ Alunos esfriando</h1><p class="sub">5 dias ou mais sem treinar. Toque no WhatsApp para mandar a mensagem pronta.</p>` + (esfriaCard() || `<p class="empty">Ninguém esfriando agora 💪</p>`) }, novid: vNovid, cores: vCores, checkin: vCheckin, videosA: vVideosA, prod: vProd, assist: vAssist, auto: vAuto, perfil: vPerfil, editperfil: vEditPerfil, aluno: vAluno, treino: vTreino, fbk: vFbk, agendaA: vAgendaA, retencao: vRetencao, editaluno: vEditAluno, aval: vAval, novaaval: vNovaAval, evoa: vEvoA, fbc: vFbCentral, calc: vCalc, ativ: vAtiv, biblioteca: vBiblioteca, relat: vRelat, indicar: vIndicar, mural: vMural, modelos: vModelos, aplicarm: vAplicarM, desafios: vDesafios, parceiros: vParceiros, msgs: vMsgs, chat: vChat, pontos: () => S.role === "aluno" ? vPontos() : vPontosPro(), notif: vNotif, assin: vAssin, avisos: vAvisos, upd: vUpd, anam: vAnam, anamcfg: vAnamCfg, dieta: vDieta, dietaA: vDietaA, gerar: vGerar, fichapdf: vFichaPdf, celeb: vCeleb, plano: vPlanoA, senha: vSenha };
+  const V = { boas, auth: vAuth, pub: vPub, obrigado: () => `<h1>Cadastro enviado</h1><p class="sub">Seu personal vai entrar em contato pelo WhatsApp.</p>`, inicio: vInicio, alunos: vAlunos, novo: vNovo, detalhe: vDetalhe, editprog: vEditProg, novotreino: vNovoTreino, fichat: vFichaT, evo: vEvo, fbs: vFbs, link: vLink, agenda: vAgenda, feed: vFeed, rotinas: vRotinas, rotina: vRotina, completar: vCompletar, pendente: vPendente, admin: vAdmin, impa: vImpA, importar: vImport, impt: vImpT, personalizar: vPersonalizar, treinosA: vTreinosA, storiesCfg: vStoriesCfg, esfriando: () => { S.esfAll = 1; return `<button class="back" data-a="go" data-v="inicio">‹ Voltar</button><h1>❄️ Alunos esfriando</h1><p class="sub">5 dias ou mais sem treinar. Toque no WhatsApp para mandar a mensagem pronta.</p>` + (esfriaCard() || `<p class="empty">Ninguém esfriando agora 💪</p>`) }, novid: vNovid, cores: vCores, checkin: vCheckin, videosA: vVideosA, prod: vProd, assist: vAssist, auto: vAuto, perfil: vPerfil, editperfil: vEditPerfil, aluno: vAluno, treino: vTreino, fbk: vFbk, agendaA: vAgendaA, retencao: vRetencao, editaluno: vEditAluno, aval: vAval, novaaval: vNovaAval, evoa: vEvoA, fbc: vFbCentral, calc: vCalc, ativ: vAtiv, biblioteca: vBiblioteca, relat: vRelat, indicar: vIndicar, mural: vMural, modelos: vModelos, aplicarm: vAplicarM, desafios: vDesafios, parceiros: vParceiros, msgs: vMsgs, chat: vChat, pontos: () => S.role === "aluno" ? vPontos() : vPontosPro(), notif: vNotif, assin: vAssin, avisos: vAvisos, upd: vUpd, anam: vAnam, anamcfg: vAnamCfg, dieta: vDieta, dietaA: vDietaA, gerar: vGerar, fichapdf: vFichaPdf, celeb: vCeleb, plano: vPlanoA, senha: vSenha };
   let html; try { html = (V[S.view] || vInicio)() } catch (err) { console.error("view " + S.view, err); html = `<div class="card" style="text-align:center;padding:24px 16px;margin-top:20px"><p style="font-size:38px;margin:0">😕</p><b>Algo deu errado nesta tela</b><p class="sub">Toque abaixo para voltar. Se continuar, feche e abra o app de novo.</p><button class="btn" data-a="go" data-v="${S.role === "aluno" ? "aluno" : "inicio"}">Voltar ao início</button></div>` }
   document.documentElement.classList.toggle("vid", !S.role || S.view === "auth" || S.view === "inicio" || S.view === "aluno"); app.innerHTML = html; if (render._v !== S.view) { render._v = S.view; app.classList.remove("vin"); void app.offsetWidth; app.classList.add("vin") } if (S.role) novAviso(); window.scrollTo(0, S.view === "chat" ? 1e6 : 0);
   if (S.view === "treino") runSave(); tourDraw();
@@ -1605,7 +1630,7 @@ function pushCard(pro) {
 if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", ev => { const d = ev.data || {}; if (d.tipo === "abrir") { try { const v = new URL(d.url).searchParams.get("v"); if (v && S.role) abrirV(v) } catch (e) { } } });
 function abrirV(v) { const ok = S.role === "aluno" ? ["aluno", "chat", "anam", "plano", "evoa"] : ["feed", "msgs", "upd", "inicio", "alunos", "fbc", "admin"]; if (!ok.includes(v)) return; if (v === "chat") return A("abrirchatA", document.body); go(v) }
 // ---------- automações (personal) ----------
-const AUTO0 = { ren: {}, motiv: { on: true, freq: "23", prop: [] }, lembrete: { on: true, hora: 7, dias: [1, 2, 3, 4, 5], txt: "Bora treinar, {nome}? 💪 Hoje é dia de {treino}." }, sumido: { on: true, dias: 4, txt: "{nome}, sentimos sua falta! Já faz {dias} dias sem treinar. Bora voltar hoje? 🔥" }, venc: { on: true, txt: "{nome}, seu plano vence {quando}. Dá para renovar pelo app, em Meu plano. 😉" }, aniv: { on: true, txt: "Feliz aniversário, {nome}! 🎉 Que esse novo ano venha com muita saúde e resultado!" }, boas: { on: true, txt: "Bem-vindo(a) ao time, {nome}! 💪 Seus treinos já estão no app. Qualquer dúvida, me chama por aqui." }, anam: { on: true, txt: "{nome}, falta só a sua anamnese! Leva 3 minutos e me ajuda a deixar seu treino ainda melhor." }, resumo: { on: true, hora: 7 } };
+const AUTO0 = { stories: { on: true, aprov: false }, ren: {}, motiv: { on: true, freq: "23", prop: [] }, lembrete: { on: true, hora: 7, dias: [1, 2, 3, 4, 5], txt: "Bora treinar, {nome}? 💪 Hoje é dia de {treino}." }, sumido: { on: true, dias: 4, txt: "{nome}, sentimos sua falta! Já faz {dias} dias sem treinar. Bora voltar hoje? 🔥" }, venc: { on: true, txt: "{nome}, seu plano vence {quando}. Dá para renovar pelo app, em Meu plano. 😉" }, aniv: { on: true, txt: "Feliz aniversário, {nome}! 🎉 Que esse novo ano venha com muita saúde e resultado!" }, boas: { on: true, txt: "Bem-vindo(a) ao time, {nome}! 💪 Seus treinos já estão no app. Qualquer dúvida, me chama por aqui." }, anam: { on: true, txt: "{nome}, falta só a sua anamnese! Leva 3 minutos e me ajuda a deixar seu treino ainda melhor." }, resumo: { on: true, hora: 7 } };
 const autoCfg = () => { const a = (D.me && D.me.auto) || {}, o = {}; Object.keys(AUTO0).forEach(k => o[k] = Object.assign({}, AUTO0[k], a[k] || {})); return o };
 let autoT = null;
 function autoSet(k, patch) { const c = autoCfg(); D.me.auto = Object.assign({}, D.me.auto || {}, { [k]: Object.assign({}, c[k], patch) }); clearTimeout(autoT); autoT = setTimeout(async () => { const { error } = await sb.from("personals").update({ auto: D.me.auto }).eq("id", D.me.id); toast(error ? "Não salvou, tente de novo" : "✓ Automação salva") }, 700) }
@@ -1786,7 +1811,7 @@ function vPub() {
 }
 
 // ---------- personal: início ----------
-const qList = () => [["📋", "Atualizações", updList().length, "upd"], ["💬", "Feedbacks", unseen(), "fbc"], ["✉️", "Mensagens", D.msg.filter(x => x.de === "aluno" && !x.lida).length, "msgs"], ["⚡", "Automações", 0, "auto"], ["🔔", "Notificações", 0, "notif"], ["📅", "Agenda", 0, "agenda"], ["🎬", "Biblioteca", 0, "biblioteca"], ["📚", "Modelos", 0, "modelos"], ["🔗", "Link", 0, "link"], ["⭐", "Pontos", D.resg.filter(r => r.status !== "entregue").length, "pontos"], ["🏆", "Desafios", 0, "desafios"], ["🏅", "Mural", 0, "mural"], ["🤝", "Parceiros", 0, "parceiros"]];
+const qList = () => [["📋", "Atualizações", updList().length, "upd"], ["💬", "Feedbacks", unseen(), "fbc"], ["✉️", "Mensagens", D.msg.filter(x => x.de === "aluno" && !x.lida).length, "msgs"], ["⚡", "Automações", 0, "auto"], ["📸", "Stories", (D.st || []).filter(s => !s.aprovado).length, "storiesCfg"], ["🔔", "Notificações", 0, "notif"], ["📅", "Agenda", 0, "agenda"], ["🎬", "Biblioteca", 0, "biblioteca"], ["📚", "Modelos", 0, "modelos"], ["🔗", "Link", 0, "link"], ["⭐", "Pontos", D.resg.filter(r => r.status !== "entregue").length, "pontos"], ["🏆", "Desafios", 0, "desafios"], ["🏅", "Mural", 0, "mural"], ["🤝", "Parceiros", 0, "parceiros"]];
 // ---------- importação ----------
 const semAc = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 function lerTabela(txt) {
@@ -2012,9 +2037,74 @@ async function lerArquivo(f) {
   }
   return await f.text();
 }
+// ---------- stories da turma ----------
+const stCfg = () => Object.assign({ on: true, aprov: false, resp: true }, (((S.role === "aluno" ? D.pers : D.me) || {}).auto || {}).stories || {});
+const stMe = () => S.role === "aluno" ? (D.aluno && D.aluno.user_id) : (D.me && D.me.id);
+const stMeNome = () => String((S.role === "aluno" ? (D.aluno || {}).nome : (D.me || {}).nome) || "Você").split(" ")[0];
+const stPid = () => S.role === "aluno" ? (D.aluno && D.aluno.personal_id) : (D.me && D.me.id);
+const STU = {};
+async function stUrl(p) { if (!p) return null; const c = STU[p]; if (c && c.t > Date.now() - 50 * 6e4) return c.u; const r = await sb.storage.from("stories").createSignedUrl(p, 3600); const u = r.data && r.data.signedUrl; if (u) STU[p] = { u, t: Date.now() }; return u }
+function stLoad() { if (!S.role || !sb) return; stLoad.t = Date.now(); try { sb.from("stories").select("*").gt("expira_em", new Date().toISOString()).order("criado_em").then(x => { if (!x.error) { D.st = x.data || []; if (["aluno", "inicio", "storiesCfg"].includes(S.view)) keep() } }); sb.from("story_views").select("*").then(x => { if (!x.error) D.stv = x.data || [] }) } catch (e) { } }
+const stCor = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return ["#5b6170", "#c06a8a", "#5a86c9", "#d39a4a", "#59b38f", "#9b7ad1", "#d1607a", "#4aa3b8"][h % 8] };
+function stGrupos() {
+  const me = stMe(), pid = stPid(), now = Date.now(), L = (D.st || []).filter(s => new Date(s.expira_em) > now && (s.autor_user === me || S.role !== "aluno" || (s.publico && s.aprovado) || !s.autor_aluno_id));
+  const G = {}; L.forEach(s => { (G[s.autor_user] = G[s.autor_user] || { uid: s.autor_user, nome: s.autor_nome || "Aluno", pro: !s.autor_aluno_id, L: [] }).L.push(s) });
+  const vis = new Set((D.stv || []).filter(v => v.user_id === me).map(v => v.story_id));
+  return Object.values(G).map(g => Object.assign(g, { visto: g.uid === me || g.L.every(s => vis.has(s.id)) })).sort((a, b) => (b.uid === me) - (a.uid === me) || (b.pro - a.pro) || (a.visto - b.visto) || (new Date(b.L[b.L.length - 1].criado_em) - new Date(a.L[a.L.length - 1].criado_em)));
+}
+const stAv = (g, w) => { const p = S.role === "aluno" ? D.pers : D.me; if (g.pro && p) return avatar(p.nome || "P", p.foto_path, `width:${w}px;height:${w}px;font-size:${Math.round(w * .36)}px`); if (g.uid === stMe() && S.role === "aluno" && D.aluno && D.aluno.foto_path) return avatar(g.nome, null, `width:${w}px;height:${w}px`); return `<div class="av big" style="width:${w}px;height:${w}px;font-size:${Math.round(w * .36)}px;background:${stCor(g.uid)}">${esc(String(g.nome).charAt(0).toUpperCase())}</div>` };
+function stBar() {
+  if (!stCfg().on || !S.role) return ""; const G = stGrupos(), me = stMe(), mine = G.find(g => g.uid === me), outros = G.filter(g => g.uid !== me);
+  let h = `<div class="stbar" role="list">`;
+  h += `<div class="stb" role="listitem"><button class="stbr ${mine ? "" : "seen"}" data-a="${mine ? "stver" : "stnovo"}" data-u="${esc(me || "")}" aria-label="${mine ? "Ver seu story" : "Postar story"}">${stAv({ uid: me, nome: stMeNome(), pro: S.role !== "aluno" }, 56)}</button><button class="stadd" data-a="stnovo" aria-label="Postar story">+</button><span>Seu story</span></div>`;
+  h += outros.map(g => `<div class="stb" role="listitem"><button class="stbr ${g.visto ? "seen" : ""}" data-a="stver" data-u="${esc(g.uid)}" aria-label="Ver story de ${esc(g.nome)}">${stAv(g, 56)}</button><span>${esc(String(g.nome).split(" ")[0])}</span></div>`).join("");
+  if (!outros.length) h += `<div class="stvz">${S.role === "aluno" ? "Os stories da turma aparecem aqui" : "Os stories dos seus alunos aparecem aqui"}</div>`;
+  return h + `</div>`;
+}
+function stFecha() { clearTimeout(stFecha.t); S.stv = null; const o = $("#stov"); if (o) o.remove(); document.body.classList.remove("stopen") }
+async function stDraw() {
+  clearTimeout(stFecha.t); const v = S.stv; if (!v) return; const g = v.G[v.gi]; if (!g) return stFecha(); const s = g.L[v.si]; if (!s) return stFecha();
+  let o = $("#stov"); if (!o) { o = document.createElement("div"); o.id = "stov"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Story"); document.body.appendChild(o); document.body.classList.add("stopen") }
+  const me = stMe(), meu = s.autor_user === me, pode = meu || S.role !== "aluno", hr = Math.max(1, Math.round((Date.now() - new Date(s.criado_em)) / 36e5)), vw = (D.stv || []).filter(x => x.story_id === s.id && x.user_id !== s.autor_user), minha = (D.stv || []).find(x => x.story_id === s.id && x.user_id === me);
+  o.innerHTML = `<div class="stbg${s.path ? "" : " stgr"}">${s.path ? `<img id="stimg" alt="">` : ""}</div><div class="stbars">${g.L.map((x, i) => `<i class="${i < v.si ? "f" : i === v.si ? "a" : ""}"><b></b></i>`).join("")}</div>
+  <div class="sthd">${stAv(g, 34)}<b>${esc(g.nome)}</b><small>${hr < 24 ? "há " + hr + " h" : ""}${!s.publico ? " · só para o personal" : ""}${!s.aprovado ? " · aguardando aprovação" : ""}</small><button class="stxx" data-a="stx" aria-label="Fechar">×</button></div>
+  <button class="stz l" data-a="stprev" aria-label="Anterior"></button><button class="stz r" data-a="stnext" aria-label="Próximo"></button>
+  ${s.legenda ? `<p class="stleg">${esc(s.legenda)}</p>` : ""}
+  ${s.card ? `<div class="stcard"><small>TREINO CONCLUÍDO · ${esc(String(((S.role === "aluno" ? D.pers : D.me) || {}).nome || "PULSO").split(" ")[0].toUpperCase())}</small><b>${esc(s.card.g || "Treino")}</b><div>${s.card.min ? `<span><b>${s.card.min}</b> min</span>` : ""}${s.card.ex ? `<span><b>${s.card.ex}</b> exercícios</span>` : ""}${s.card.sem ? `<span>🔥 <b>${s.card.sem}</b> sem</span>` : ""}</div></div>` : ""}
+  <div class="stft">${pode ? `<button class="stvw" data-a="stvw">👁 ${vw.length} visualizaç${vw.length === 1 ? "ão" : "ões"}${vw.filter(x => x.reacao).length ? " · " + vw.filter(x => x.reacao).map(x => x.reacao).slice(0, 6).join("") : ""}</button>${meu || S.role !== "aluno" ? `<button class="stdl" data-a="stdel" data-id="${s.id}">🗑 Apagar</button>` : ""}${S.role !== "aluno" && !s.aprovado ? `<button class="stap" data-a="stapr" data-id="${s.id}">✓ Aprovar</button>` : ""}` : ["🔥", "💪", "👏", "❤️"].map(r => `<button class="strx${minha && minha.reacao === r ? " on" : ""}" data-a="streac" data-r="${r}" aria-label="Reagir com ${r}">${r}</button>`).join("")}</div>
+  ${v.lista ? `<div class="stls" data-a="noop"><b>Quem viu</b>${vw.length ? vw.map(x => `<div><span>${esc(x.nome || "Aluno")}</span><em>${x.reacao || ""}</em></div>`).join("") : `<p class="sub">Ninguém viu ainda.</p>`}<button class="btn alt" data-a="stvw">Fechar</button></div>` : ""}`;
+  if (s.path) stUrl(s.path).then(u => { const im = $("#stimg"); if (im && u) im.src = u });
+  if (!meu && !minha && s.id) { const row = { story_id: s.id, nome: stMeNome() }; D.stv = (D.stv || []).concat(Object.assign({ user_id: me }, row)); sb.from("story_views").upsert(row, { onConflict: "story_id,user_id", ignoreDuplicates: true }).then(() => { }) }
+  if (!v.lista && !v.pausa) stFecha.t = setTimeout(() => A("stnext", document.body), 6000);
+}
+function stCompHtml() {
+  const c = S.stc || {}, al = S.role === "aluno", pn = String(((al ? D.pers : D.me) || {}).nome || "personal").split(" ")[0], cd = c.cardData;
+  return `<div class="stcomp" data-a="noop"><div class="stpv${c.url ? "" : " stgr"}">${c.url ? `<img src="${esc(c.url)}" alt="">` : ""}${c.leg ? `<p class="stleg">${esc(c.leg)}</p>` : ""}${c.card && cd ? `<div class="stcard"><small>TREINO CONCLUÍDO</small><b>${esc(cd.g)}</b><div>${cd.min ? `<span><b>${cd.min}</b> min</span>` : ""}${cd.ex ? `<span><b>${cd.ex}</b> exercícios</span>` : ""}${cd.sem ? `<span>🔥 <b>${cd.sem}</b> sem</span>` : ""}</div></div>` : ""}${!c.url && !(c.card && cd) ? `<p class="stdica">Escolha uma foto${cd ? " ou use o cartão do treino" : ""}</p>` : ""}</div>
+  <div class="stsheet"><div class="stopt"><label class="${c.url ? "on" : ""}">📷 ${c.url ? "Trocar foto" : "Foto"}<input type="file" accept="image/*" data-stf></label>${cd ? `<button class="${c.card ? "on" : ""}" data-a="stcardt" aria-pressed="${!!c.card}">🏷 Cartão do treino</button>` : ""}${c.url ? `<button data-a="stfotox">✕ Sem foto</button>` : ""}</div>
+  <input id="stleg" maxlength="140" placeholder="Legenda (opcional)" value="${esc(c.leg || "")}" autocomplete="off">
+  ${al ? `<div class="stvis"><span>Quem pode ver</span><button data-a="stpubv" data-v="1" aria-pressed="${c.pub !== false}">Turma do ${esc(pn)}</button><button data-a="stpubv" data-v="0" aria-pressed="${c.pub === false}">Só o ${esc(pn)}</button></div>` : `<p class="sub" style="margin:6px 0 0">Seus alunos veem o seu story.</p>`}
+  ${al && stCfg().aprov && c.pub !== false ? `<p class="sub" style="margin:6px 0 0;font-size:12px">Aparece para a turma depois que ${esc(pn)} aprovar.</p>` : ""}
+  <div class="row" style="gap:8px;margin-top:10px"><button class="btn alt" style="margin:0;flex:1" data-a="stcx">Cancelar</button><button class="btn" style="margin:0;flex:2" data-a="stpub"${c.url || (c.card && cd) ? "" : " disabled"}>${c.env ? "Publicando…" : "Publicar · some em 24 h"}</button></div></div></div>`;
+}
+function stComp() { let o = $("#stcov"); if (!S.stc) { if (o) o.remove(); document.body.classList.remove("stopen"); return } if (!o) { o = document.createElement("div"); o.id = "stcov"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Postar story"); document.body.appendChild(o); document.body.classList.add("stopen") } const lg = $("#stleg"); if (lg) S.stc.leg = lg.value; o.innerHTML = stCompHtml() }
+function stCardHoje() {
+  if (S.role !== "aluno" || !D.aluno) return null; const hj = ymdL(new Date()), e = D.exec.filter(x => x.aluno_id === D.aluno.id && (x.data === hj || String(x.criado_em || "").slice(0, 10) === hj)).pop(); if (!e) return null;
+  const t = D.treinos.find(x => x.id === e.treino_id) || {}, st = (streakInfo(D.aluno.id) || {}).cur || 0;
+  return { g: t.grupo || "Treino", min: e.duracao_seg ? Math.max(1, Math.round(e.duracao_seg / 60)) : null, ex: (e.cargas || []).length || (t.exercicios || []).length || null, sem: st >= 2 ? st : null };
+}
+function vStoriesCfg() {
+  const c = stCfg(), L = (D.st || []).slice().reverse(), now = Date.now();
+  let h = `<button class="back" data-a="go" data-v="inicio">‹ Voltar</button><h1>Stories da turma</h1><p class="sub">Fotos e treinos que você e seus alunos postam. Somem sozinhos em 24 h.</p><div class="card">`;
+  h += [["on", "Stories ligados", "Os alunos postam e veem os stories da turma"], ["aprov", "Precisa da sua aprovação", "O story do aluno só aparece para a turma depois que você aprovar"]].map(x => `<label class="tg"><span><b>${x[1]}</b><small>${x[2]}</small></span><input type="checkbox" data-stcfg="${x[0]}" ${c[x[0]] ? "checked" : ""}></label>`).join("") + `</div>`;
+  h += `<button class="btn" data-a="stnovo">📸 Postar um story</button>`;
+  h += `<h2>No ar agora <small class="sub">${L.length}</small></h2>`;
+  if (!L.length) return h + `<p class="empty">Nenhum story no ar.</p>`;
+  return h + `<div class="card">` + L.map(s => { const vw = (D.stv || []).filter(x => x.story_id === s.id && x.user_id !== s.autor_user).length, hr = Math.max(1, Math.round((now - new Date(s.criado_em)) / 36e5)); return `<div class="kv"><button class="lnk" style="flex:1;text-align:left" data-a="stver" data-u="${esc(s.autor_user)}" data-id="${s.id}"><b>${esc(s.autor_aluno_id ? s.autor_nome || "Aluno" : "Você")}</b><br><small class="sub">${s.legenda ? esc(s.legenda.slice(0, 40)) : s.card ? "Cartão do treino" : "Foto"} · há ${hr} h · ${vw} visualizaç${vw === 1 ? "ão" : "ões"}${!s.publico ? " · só para você" : ""}</small></button>${!s.aprovado ? `<button class="mini f" data-a="stapr" data-id="${s.id}">Aprovar</button>` : ""}<button class="mini" data-a="stdel" data-id="${s.id}">Remover</button></div>` }).join("") + `</div>`;
+}
+
 function vInicio() {
   const hr = new Date().getHours(), nm = D.me.nome.split(" ")[0], A = D.alunos.filter(a => stat(a).ativo).length, I = D.alunos.length - A;
-  let h = `<div class="mhd"><button class="mav" data-a="go" data-v="editperfil" aria-label="Editar perfil">${avatar(D.me.nome, D.me.foto_path, "width:56px;height:56px;font-size:22px")}</button><div><b>${hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite"}, ${esc(nm)}</b><button class="mlk" data-a="go" data-v="editperfil">Editar perfil</button></div></div>`;
+  let h = stBar() + `<div class="mhd"><button class="mav" data-a="go" data-v="editperfil" aria-label="Editar perfil">${avatar(D.me.nome, D.me.foto_path, "width:56px;height:56px;font-size:22px")}</button><div><b>${hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite"}, ${esc(nm)}</b><button class="mlk" data-a="go" data-v="editperfil">Editar perfil</button></div></div>`;
   h += `<div class="htabs"><button data-a="home" data-h="inicio" aria-pressed="${S.home !== "fin"}">Início</button><button data-a="home" data-h="fin" aria-pressed="${S.home === "fin"}">Finanças</button></div>`;
   if (S.home === "fin") return h + vFin();
   h += testeCard();
@@ -2676,7 +2766,7 @@ function vAluno() {
   const a = D.aluno; if (!a) return vAguarde();
   const hr = new Date().getHours(), p = D.pers || {}, st = streakInfo(a.id), P = pontosDe(a);
   const nl = D.notif.filter(x => !x.lida).length, nm = msgsDe(a.id).filter(x => x.de === "personal" && !x.lida).length;
-  let h = `<div class="ahd"><button class="aib ahb" data-a="avisos" aria-label="Avisos">${aic("bell", 21)}${nl ? `<i></i>` : ""}</button>${avatar(p.nome || "P", p.foto_path, "width:64px;height:64px;font-size:24px")}<b>${esc(p.nome || "Seu personal")}</b>${p.cref ? `<small>CREF ${esc(p.cref)}</small>` : ""}</div>`;
+  let h = stBar() + `<div class="ahd"><button class="aib ahb" data-a="avisos" aria-label="Avisos">${aic("bell", 21)}${nl ? `<i></i>` : ""}</button>${avatar(p.nome || "P", p.foto_path, "width:64px;height:64px;font-size:24px")}<b>${esc(p.nome || "Seu personal")}</b>${p.cref ? `<small>CREF ${esc(p.cref)}</small>` : ""}</div>`;
   h += `<div class="agr"><b>${hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite"}, ${esc(a.nome.split(" ")[0])}</b><span><button class="aib" data-a="go" data-v="chat" aria-label="Mensagens">${aic("mail")}${nm ? `<i></i>` : ""}</button><button class="aib" data-a="go" data-v="anam" aria-label="Minha anamnese">${aic("note")}${anamDe(a.id) ? "" : `<i></i>`}</button></span></div>`;
   h += instalarCard() + pushCard(false);
   h += freqSemana(a.id, "Frequência de treinos", st.cur);
@@ -2946,6 +3036,24 @@ async function A(act, t) {
     case "acc": S.dmore = 0; S.acc = 1; return keep();
     case "accx": S.acc = 0; return keep();
     case "noop": return;
+    case "stnovo": { stFecha(); const cd = stCardHoje(); S.stc = { pub: true, card: !!cd, cardData: cd }; return stComp() }
+    case "stcx": if (S.stc && S.stc.url) URL.revokeObjectURL(S.stc.url); S.stc = null; return stComp();
+    case "stcardt": S.stc.card = !S.stc.card; return stComp();
+    case "stfotox": if (S.stc.url) URL.revokeObjectURL(S.stc.url); S.stc.url = null; S.stc.blob = null; return stComp();
+    case "stpubv": S.stc.pub = d.v === "1"; return stComp();
+    case "stpub": { const c = S.stc; if (!c || c.env) return; const lg = $("#stleg"); c.leg = lg ? lg.value.trim().slice(0, 140) : ""; if (!c.blob && !(c.card && c.cardData)) return toast("Escolha uma foto"); c.env = true; stComp();
+      try { let path = null; if (c.blob) { path = stMe() + "/" + Date.now() + ".jpg"; const up = await sb.storage.from("stories").upload(path, c.blob, { contentType: "image/jpeg" }); if (up.error) throw up.error }
+        const al = S.role === "aluno", row = { personal_id: stPid(), autor_aluno_id: al ? D.aluno.id : null, autor_nome: stMeNome(), path, legenda: c.leg || null, card: c.card && c.cardData ? c.cardData : null, publico: al ? c.pub !== false : true, aprovado: al && c.pub !== false && stCfg().aprov ? false : true };
+        const r = await sb.from("stories").insert(row).select().single(); if (r.error) throw r.error; D.st = (D.st || []).concat(r.data); if (c.url) URL.revokeObjectURL(c.url); S.stc = null; stComp(); toast(row.aprovado ? "📸 Story publicado" : "📸 Enviado. Aparece depois da aprovação"); return keep() }
+      catch (e) { c.env = false; stComp(); return toast("Não publicou. Confira a internet e tente de novo") } }
+    case "stver": { const G = stGrupos(); let gi = G.findIndex(g => g.uid === d.u); if (gi < 0) return; let si = 0; if (d.id) si = Math.max(0, G[gi].L.findIndex(s => s.id === d.id)); else { const vis = new Set((D.stv || []).filter(v => v.user_id === stMe()).map(v => v.story_id)), k = G[gi].L.findIndex(s => !vis.has(s.id)); if (k > 0 && d.u !== stMe()) si = k } S.stv = { G, gi, si }; return stDraw() }
+    case "stx": stFecha(); return keep();
+    case "stnext": { const v = S.stv; if (!v) return; v.lista = false; if (v.si < v.G[v.gi].L.length - 1) v.si++; else if (v.gi < v.G.length - 1) { v.gi++; v.si = 0 } else { stFecha(); return keep() } return stDraw() }
+    case "stprev": { const v = S.stv; if (!v) return; v.lista = false; if (v.si > 0) v.si--; else if (v.gi > 0) { v.gi--; v.si = v.G[v.gi].L.length - 1 } return stDraw() }
+    case "streac": { const v = S.stv; if (!v) return; const s = v.G[v.gi].L[v.si], me = stMe(); let w = (D.stv || []).find(x => x.story_id === s.id && x.user_id === me); const r = w && w.reacao === d.r ? null : d.r; if (w) w.reacao = r; else D.stv = (D.stv || []).concat({ story_id: s.id, user_id: me, nome: stMeNome(), reacao: r }); sb.from("story_views").upsert({ story_id: s.id, nome: stMeNome(), reacao: r }, { onConflict: "story_id,user_id" }).then(() => { }); if (r) toast(r + " enviado"); return stDraw() }
+    case "stvw": { const v = S.stv; if (!v) return; v.lista = !v.lista; if (v.lista) { const s = v.G[v.gi].L[v.si]; const x = await sb.from("story_views").select("*").eq("story_id", s.id); if (!x.error) D.stv = (D.stv || []).filter(y => y.story_id !== s.id).concat(x.data || []) } return stDraw() }
+    case "stdel": { if (!confirm("Apagar este story?")) return; const s = (D.st || []).find(x => x.id === d.id); if (!s) return; const r = await sb.from("stories").delete().eq("id", s.id); if (r.error) return toast("Não apagou, tente de novo"); if (s.path) sb.storage.from("stories").remove([s.path]).then(() => { }); D.st = D.st.filter(x => x.id !== s.id); if (S.stv) { S.stv.G = stGrupos(); if (!S.stv.G[S.stv.gi] || !S.stv.G[S.stv.gi].L[S.stv.si]) stFecha(); else stDraw() } toast("Story apagado"); return keep() }
+    case "stapr": { const r = await sb.from("stories").update({ aprovado: true }).eq("id", d.id); if (r.error) return toast("Não aprovou, tente de novo"); const s = (D.st || []).find(x => x.id === d.id); if (s) s.aprovado = true; if (S.stv) stDraw(); toast("✓ Aprovado"); return keep() }
     case "leadno": { const l = D.leads.find(x => x.id === d.id); if (!l || !confirm(`Recusar o cadastro de ${l.nome}?`)) return; await run(sb.from("leads").update({ status: "recusado" }).eq("id", l.id)); await loadPro(); toast("Cadastro recusado"); return keep() }
     case "lead2aluno": { const l = D.leads.find(x => x.id === d.id); const { data: nid, error: le } = await sb.rpc("aceitar_lead", { p_lead: l.id }); if (le) return toast("Não foi possível aceitar: " + le.message); const ind = D.alunos.find(a => l.indicacao && refDe(a) === l.indicacao); if (ind) await run(sb.from("bonus").insert({ aluno_id: ind.id, pontos: 100, motivo: "Indicou " + l.nome.split(" ")[0] })); await loadPro(); toast(ind ? "Aluno cadastrado. " + ind.nome.split(" ")[0] + " ganhou 100 pontos!" : "✅ " + l.nome.split(" ")[0] + " agora é seu aluno"); const na = D.alunos.find(x => x.id === nid) || D.alunos.find(x => x.email && l.email && x.email === l.email); if (na && na.user_id) { toast("✅ " + l.nome.split(" ")[0] + " já está com acesso liberado no app"); S.sel = na.id; return go("detalhe") } if (na) { S.sel = na.id; return go("detalhe", { acc: 1 }) } return go("alunos", { filter: "todos" }) }
     case "aluno": S.sel = d.id; S.reord = false; S.inRot = false; return go("detalhe");
@@ -3309,6 +3417,8 @@ document.addEventListener("input", ev => {
   if (t.dataset.ef !== undefined) { const x = D.treinos.find(z => z.id === S.ft).exercicios[+t.dataset.ef]; x[t.dataset.k] = t.dataset.k === "i" ? (parseInt(t.value) || null) : t.value }
 });
 document.addEventListener("change", async ev => {
+  { const t0 = ev.target; if (t0.dataset && t0.dataset.stf !== undefined && S.stc) { const f = t0.files && t0.files[0]; if (!f) return; try { const b = await comprimir(f); if (S.stc.url) URL.revokeObjectURL(S.stc.url); S.stc.blob = b; S.stc.url = URL.createObjectURL(b); stComp() } catch (e) { toast("Não consegui abrir essa foto") } return }
+    if (t0.dataset && t0.dataset.stcfg !== undefined) { autoSet("stories", { [t0.dataset.stcfg]: t0.checked }); return keep() } }
   if (ev.target.dataset && ev.target.dataset.impn !== undefined) { const a = S.imp[+ev.target.dataset.impn], ex = D.alunos.find(x => semAc(x.nome) === semAc(a.nome)); a.exId = ex ? ex.id : null; return keep() }
   if (ev.target.dataset && ev.target.dataset.impok !== undefined) { S.imp[+ev.target.dataset.impok].ok = ev.target.checked; return keep() }
   if (ev.target.id === "impfs" && ev.target.files.length) { const fs = [...ev.target.files]; S.impLendo = fs.length > 1 ? fs.length + " arquivos" : "o arquivo"; render(); try { const A = await lerEntrada(fs, ""); S.impLendo = ""; if (!A.length) { render(); return toast("Não encontrei alunos nem treinos nesses arquivos.") } S.imp = (S.imp || []).concat(A) } catch (e) { S.impLendo = ""; toast("Não consegui ler algum arquivo. Se for PDF escaneado (foto), cole o texto.") } return render() }
