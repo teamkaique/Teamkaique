@@ -539,7 +539,7 @@ let D = { me: null, alunos: [], per: [], treinos: [], exec: [], leads: [], agend
 { const nc = new URLSearchParams(location.search).get("nutri"); if (nc) { try { localStorage.setItem("tk_nconv", nc.trim().toUpperCase()) } catch (e) { } } }
 const PUB = new URLSearchParams(location.search).get("c"), REF = new URLSearchParams(location.search).get("r");
 try { const t0 = localStorage.getItem("tk_t"), t = t0 || "dark"; if (!t0) S.temaAuto = true; if (t !== "auto") { S.tema = t; document.documentElement.dataset.t = t } } catch (_) { S.tema = "dark"; document.documentElement.dataset.t = "dark" }
-const VERSAO = "2026.12.05-15";
+const VERSAO = "2026.12.05-16";
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { const up = () => r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) up() }); setInterval(up, 30 * 60e3) }).catch(() => {}); let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou || !navigator.serviceWorker.controller) return; recarregou = true; const el = document.activeElement; if (!el || !/INPUT|TEXTAREA/.test(el.tagName)) location.reload() }) }
 
 // ---------- dados ----------
@@ -3464,6 +3464,16 @@ async function A(act, t) {
       if (!val("nm") || !val("em") || val("pw").length < 6) return toast("Preencha nome, e-mail e uma senha de 6+ caracteres.");
       const cref = crefDe("cf"); if (!cref) return toast("Digite o número do seu CREF e escolha o estado.");
       const { data, error } = await sb.auth.signUp({ email: val("em"), password: val("pw"), options: { data: { role: "personal", nome: val("nm"), cref } } });
+      if (error && /already|registered|exists/i.test(error.message || "")) {
+        // o e-mail já tem conta (ex.: criou como aluno sem personal). Se a senha bate e a conta não é de aluno, vira conta de personal.
+        const li = await sb.auth.signInWithPassword({ email: val("em").trim().toLowerCase(), password: val("pw") });
+        if (li.error) return toast("Esse e-mail já tem conta. Use a senha dela aqui ou toque em Esqueci a senha na tela de entrar.");
+        const { data: al } = await sb.from("alunos").select("id").eq("user_id", li.data.user.id).maybeSingle();
+        if (al) { await sb.auth.signOut(); return toast("Esse e-mail é de uma conta de aluno. Use outro e-mail para a conta de personal.") }
+        const r = await sb.rpc("criar_personal", { p_nome: val("nm"), p_cref: cref });
+        if (r.error) return toast("Não foi possível criar a conta: " + r.error.message);
+        lembrar("pro"); return entrar();
+      }
       if (error) return toast("Não foi possível criar a conta: " + error.message);
       lembrar("pro"); if (!data.session) { S.email = val("em"); S.auth = "confirm"; return go("auth") } return entrar();
     }
