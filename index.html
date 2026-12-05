@@ -442,6 +442,12 @@ body.stopen{overflow:hidden}
 
 .stbr{position:relative}.stth{display:grid;place-items:center;border-radius:50%;border:2.5px solid var(--bg,#0d0d0f);box-sizing:border-box;background:var(--gr) center/cover no-repeat}.stth em{font-style:normal;font-size:22px}
 .stmini{position:absolute;left:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;border:2px solid var(--bg,#0d0d0f);display:grid;place-items:center;font:700 10px/1 system-ui;color:#fff;font-style:normal}
+
+#vid{z-index:110!important;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))!important}
+#vid .vbox{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;position:relative;box-sizing:border-box}
+#vid .vbox video{max-height:62vh;object-fit:contain}
+.vx{all:unset;cursor:pointer;position:sticky;top:0;float:right;z-index:3;width:38px;height:38px;margin:-6px -6px 0 8px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;line-height:36px;text-align:center}
+#vid.lock .vx{display:none}
 </style>
 </head>
 <body>
@@ -449,7 +455,7 @@ body.stopen{overflow:hidden}
 <main id="app"></main>
 <nav id="nv" aria-label="Navegação" hidden></nav>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="vid" role="dialog" aria-modal="true" aria-label="Vídeo do exercício"><div class="vbox"><div id="vbody"></div><button class="btn" data-a="vclose">Fechar</button></div></div>
+<div id="vid" role="dialog" aria-modal="true" aria-label="Vídeo do exercício"><div class="vbox"><button class="vx" data-a="vclose" aria-label="Fechar">×</button><div id="vbody"></div><button class="btn" data-a="vclose">Fechar</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>document.documentElement.classList.add('flt');
 // ====== CONFIGURAÇÃO (cole os dados do seu projeto: Supabase > Project Settings > API) ======
@@ -480,7 +486,7 @@ const S = { view: "boas", role: null, home: "inicio", filter: "ativos", lk: "lin
 let D = { me: null, alunos: [], per: [], treinos: [], exec: [], leads: [], agenda: [], videos: [], aval: [], anam: [], notif: [], premios: [], resg: [], bonus: [], pag: [], modelos: [], desaf: [], parc: [], msg: [], ativ: [], metas: [], humor: [], mural: [], reac: [], rank: [], agua: [], dieta: [], pers: null, aluno: null };
 const PUB = new URLSearchParams(location.search).get("c"), REF = new URLSearchParams(location.search).get("r");
 try { const t0 = localStorage.getItem("tk_t"), t = t0 || "dark"; if (!t0) S.temaAuto = true; if (t !== "auto") { S.tema = t; document.documentElement.dataset.t = t } } catch (_) { S.tema = "dark"; document.documentElement.dataset.t = "dark" }
-const VERSAO = "2026.12.04-10";
+const VERSAO = "2026.12.04-11";
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { const up = () => r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) up() }); setInterval(up, 30 * 60e3) }).catch(() => {}); let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou || !navigator.serviceWorker.controller) return; recarregou = true; const el = document.activeElement; if (!el || !/INPUT|TEXTAREA/.test(el.tagName)) location.reload() }) }
 
 // ---------- dados ----------
@@ -1507,6 +1513,14 @@ function vPersonalizar() {
   h += `<h2>Início do aluno</h2><div class="card list" style="padding:2px 16px">${B.map(([k, t, d]) => `<label class="tg"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" data-estbk="${k}" ${e.bk[k] ? "checked" : ""}></label>`).join("")}</div>`;
   return h + `<button class="btn alt" data-a="estreset">Voltar ao padrão</button>`;
 }
+function softSwap(app, html, id) {
+  const keep = document.getElementById(id); if (!keep || !app.contains(keep)) return false;
+  const tpl = document.createElement("template"); tpl.innerHTML = html; const nw = [...tpl.content.childNodes], old = [...app.childNodes];
+  const top = old.find(n => n === keep || (n.contains && n.contains(keep))), ni = nw.findIndex(n => n.nodeType === 1 && (n.id === id || (n.querySelector && n.querySelector("#" + CSS.escape(id)))));
+  if (!top || ni < 0) return false;
+  old.forEach(n => { if (n !== top) n.remove() }); nw.slice(0, ni).forEach(n => app.insertBefore(n, top)); const ref = top.nextSibling; nw.slice(ni + 1).forEach(n => app.insertBefore(n, ref));
+  return true;
+}
 function render() {
   try { renAplicar() } catch (e) { }
   try { if (S.role && ["aluno", "inicio"].includes(S.view) && Date.now() - (stLoad.t || 0) > 9e4) stLoad() } catch (e) { }
@@ -1520,7 +1534,7 @@ function render() {
   nv.innerHTML = tabs.map(t => t[0] === "_ig" ? `<a class="nvl" href="${esc(igUrl())}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIC.ig}</svg><span>${t[1]}</span></a>` : `<button data-a="go" data-v="${t[0]}" aria-current="${t[0] === S.view ? "page" : "false"}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIC[t[2]]}</svg><span>${t[1]}</span></button>`).join("");
   const V = { boas, auth: vAuth, pub: vPub, obrigado: () => `<h1>Cadastro enviado</h1><p class="sub">Seu personal vai entrar em contato pelo WhatsApp.</p>`, inicio: vInicio, alunos: vAlunos, novo: vNovo, detalhe: vDetalhe, editprog: vEditProg, novotreino: vNovoTreino, fichat: vFichaT, evo: vEvo, fbs: vFbs, link: vLink, agenda: vAgenda, feed: vFeed, rotinas: vRotinas, rotina: vRotina, completar: vCompletar, pendente: vPendente, admin: vAdmin, impa: vImpA, importar: vImport, impt: vImpT, personalizar: vPersonalizar, treinosA: vTreinosA, storiesCfg: vStoriesCfg, esfriando: () => { S.esfAll = 1; return `<button class="back" data-a="go" data-v="inicio">‹ Voltar</button><h1>❄️ Alunos esfriando</h1><p class="sub">5 dias ou mais sem treinar. Toque no WhatsApp para mandar a mensagem pronta.</p>` + (esfriaCard() || `<p class="empty">Ninguém esfriando agora 💪</p>`) }, novid: vNovid, cores: vCores, checkin: vCheckin, videosA: vVideosA, prod: vProd, assist: vAssist, auto: vAuto, perfil: vPerfil, editperfil: vEditPerfil, aluno: vAluno, treino: vTreino, fbk: vFbk, agendaA: vAgendaA, retencao: vRetencao, editaluno: vEditAluno, aval: vAval, novaaval: vNovaAval, evoa: vEvoA, fbc: vFbCentral, calc: vCalc, ativ: vAtiv, biblioteca: vBiblioteca, relat: vRelat, indicar: vIndicar, mural: vMural, modelos: vModelos, aplicarm: vAplicarM, desafios: vDesafios, parceiros: vParceiros, msgs: vMsgs, chat: vChat, pontos: () => S.role === "aluno" ? vPontos() : vPontosPro(), notif: vNotif, assin: vAssin, avisos: vAvisos, upd: vUpd, anam: vAnam, anamcfg: vAnamCfg, dieta: vDieta, dietaA: vDietaA, gerar: vGerar, fichapdf: vFichaPdf, celeb: vCeleb, plano: vPlanoA, senha: vSenha };
   let html; try { html = (V[S.view] || vInicio)() } catch (err) { console.error("view " + S.view, err); html = `<div class="card" style="text-align:center;padding:24px 16px;margin-top:20px"><p style="font-size:38px;margin:0">😕</p><b>Algo deu errado nesta tela</b><p class="sub">Toque abaixo para voltar. Se continuar, feche e abra o app de novo.</p><button class="btn" data-a="go" data-v="${S.role === "aluno" ? "aluno" : "inicio"}">Voltar ao início</button></div>` }
-  document.documentElement.classList.toggle("vid", !S.role || S.view === "auth" || S.view === "inicio" || S.view === "aluno"); app.innerHTML = html; try { setTimeout(stThumbs, 0) } catch (e) { } if (render._v !== S.view) { render._v = S.view; app.classList.remove("vin"); void app.offsetWidth; app.classList.add("vin") } if (S.role) novAviso(); window.scrollTo(0, S.view === "chat" ? 1e6 : 0);
+  document.documentElement.classList.toggle("vid", !S.role || S.view === "auth" || S.view === "inicio" || S.view === "aluno"); if (S._soft) { const k = S._soft; S._soft = null; if (softSwap(app, html, k)) { try { setTimeout(stThumbs, 0) } catch (e) { } return } } app.innerHTML = html; try { setTimeout(stThumbs, 0) } catch (e) { } if (render._v !== S.view) { render._v = S.view; app.classList.remove("vin"); void app.offsetWidth; app.classList.add("vin") } if (S.role) novAviso(); window.scrollTo(0, S.view === "chat" ? 1e6 : 0);
   if (S.view === "treino") runSave(); tourDraw();
   const g = $("#grp"); if (g) fillEx(); signedImgs();
 }
@@ -3397,6 +3411,7 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape") $("#vid").
 document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.id === "aq") { ev.preventDefault(); A("ask", { dataset: {} }) } });
 document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.id === "rnmi") { ev.preventDefault(); A("rnms", { dataset: {} }) } });
 document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.id === "mt") { ev.preventDefault(); A("sendmsg", { dataset: {} }).catch(e => console.error(e)) } });
+document.addEventListener("keydown", ev => { if (ev.key !== "Escape") return; const v = $("#vid"); if (v && v.classList.contains("on") && !v.classList.contains("lock")) { v.classList.remove("on"); $("#vbody").innerHTML = "" } else if (S.stv) { stFecha(); keep() } });
 document.addEventListener("click", ev => {
   const t = ev.target.closest("[data-a]"); if (!t || t.disabled) return;
   A(t.dataset.a, t).catch(e => console.error(e));
@@ -3406,10 +3421,10 @@ document.addEventListener("input", ev => {
   { const t0 = ev.target;
     if (t0.dataset && t0.dataset.fsr !== undefined) { const e = D.treinos.find(z => z.id === S.ft).exercicios[+t0.dataset.fsr], v = t0.value.trim(), m = v.match(/^(\d+)\s*[xX×]\s*(.+)$/); if (m) { e.s = +m[1]; e.r = m[2].trim() } else { e.r = v; if (/^\d+(-\d+){2,}$/.test(v)) e.s = v.split("-").length } const sm = t0.closest(".fx").querySelector(".fn small"); if (sm) sm.textContent = resumo(e); fSave(); return }
     if (t0.id === "fori") { D.treinos.find(z => z.id === S.ft).orientacoes = t0.value; fSave(); return }
-    if (t0.id === "bq3") { S.bq3 = t0.value; const pos = t0.selectionStart; render(); const n = $("#bq3"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos) } catch (e) { } } return }
-    if (t0.id === "bq2") { S.bq2 = t0.value; const pos = t0.selectionStart; render(); const n = $("#bq2"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos) } catch (e) { } } return }
-    if (t0.id === "bq") { S.bq = t0.value; const pos = t0.selectionStart; render(); const n = $("#bq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos) } catch (e) { } } return }
-    if (t0.id === "fq") { S.fq = t0.value; const pos = t0.selectionStart; render(); const n = $("#fq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos) } catch (e) { } } return }
+    if (t0.id === "bq3") { S.bq3 = t0.value; S._soft = "bq3"; clearTimeout(render.sq); render.sq = setTimeout(() => { S._soft = "bq3"; render() }, 120); return }
+    if (t0.id === "bq2") { S.bq2 = t0.value; S._soft = "bq2"; clearTimeout(render.sq); render.sq = setTimeout(() => { S._soft = "bq2"; render() }, 120); return }
+    if (t0.id === "bq") { S.bq = t0.value; S._soft = "bq"; clearTimeout(render.sq); render.sq = setTimeout(() => { S._soft = "bq"; render() }, 120); return }
+    if (t0.id === "fq") { S.fq = t0.value; S._soft = "fq"; clearTimeout(render.sq); render.sq = setTimeout(() => { S._soft = "fq"; render() }, 120); return }
     if (t0.dataset && t0.dataset.ef !== undefined && S.view === "fichat") { const e = D.treinos.find(z => z.id === S.ft).exercicios[+t0.dataset.ef]; e[t0.dataset.k] = t0.dataset.k === "i" ? (parseInt(t0.value) || "") : t0.value; const sm = t0.closest(".fx").querySelector(".fn small"); if (sm) sm.textContent = resumo(e); fSave(); return }
   }
   const t = ev.target;
