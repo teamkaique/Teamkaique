@@ -539,7 +539,7 @@ let D = { me: null, alunos: [], per: [], treinos: [], exec: [], leads: [], agend
 { const nc = new URLSearchParams(location.search).get("nutri"); if (nc) { try { localStorage.setItem("tk_nconv", nc.trim().toUpperCase()) } catch (e) { } } }
 const PUB = new URLSearchParams(location.search).get("c"), REF = new URLSearchParams(location.search).get("r");
 try { const t0 = localStorage.getItem("tk_t"), t = t0 || "dark"; if (!t0) S.temaAuto = true; if (t !== "auto") { S.tema = t; document.documentElement.dataset.t = t } } catch (_) { S.tema = "dark"; document.documentElement.dataset.t = "dark" }
-const VERSAO = "2026.12.05-16";
+const VERSAO = "2026.12.05-17";
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { const up = () => r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) up() }); setInterval(up, 30 * 60e3) }).catch(() => {}); let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou || !navigator.serviceWorker.controller) return; recarregou = true; const el = document.activeElement; if (!el || !/INPUT|TEXTAREA/.test(el.tagName)) location.reload() }) }
 
 // ---------- dados ----------
@@ -3133,6 +3133,7 @@ function vSenha() {
 
 // ---------- offline, tempo real e recuperação de senha ----------
 const REC = /type=recovery/.test(location.hash);
+try { sb.auth.onAuthStateChange(ev => { if (ev === "PASSWORD_RECOVERY" && !S.recov) { S.recov = true; setTimeout(() => go("senha"), 50) } }) } catch (e) { }
 const LS = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } }, d: k => { try { localStorage.removeItem(k) } catch (e) { } } };
 const cacheSave = () => { if (S.role) LS.s("tk_cache", JSON.stringify({ role: S.role, D })) };
 const outbox = () => { try { return JSON.parse(LS.g("tk_out") || "[]") } catch (e) { return [] } };
@@ -4188,6 +4189,7 @@ document.addEventListener("change", async ev => {
   if (PROD) return vProdLoad();
   let data; try { data = (await sb.auth.getSession()).data } catch (e) { data = { session: null } }
   if (REC) { S.recov = true; return go("senha") }
+  if (/error_code=|error=access_denied/.test(location.hash)) { const exp = /otp_expired|expired|invalid/i.test(decodeURIComponent(location.hash)); try { history.replaceState(null, "", location.pathname + location.search) } catch (e) { } if (!data || !data.session) { S.role = "aluno"; S.auth = "forgot"; S.fsent = null; go("auth"); return setTimeout(() => toast(exp ? "Esse link já foi usado ou venceu. Peça um novo aqui e use só o último e-mail." : "Não foi possível abrir o link. Peça um novo."), 400) } }
   if (!navigator.onLine && offlineBoot()) return;
   const q1 = new URLSearchParams(location.search);
   if (q1.get("acesso") && !data.session) { S.role = "aluno"; S.auth = "signup"; S.preCd = q1.get("acesso"); S.preEm = q1.get("e") || ""; LS.s("tk_claim", S.preCd); history.replaceState(null, "", location.pathname); return go("auth") }
