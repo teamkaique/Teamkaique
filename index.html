@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html class="lqg" lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -477,6 +477,28 @@ body.stopen{overflow:hidden}
 .setc .setr{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--lnc,var(--line))}.setr>span:nth-child(2){flex:1}.setr small{display:block;color:var(--mute);font-size:12px}.setr em{font-style:normal;font-size:12px;color:var(--ac2,var(--ac));font-weight:600}.setk{width:24px;height:24px;border-radius:50%;border:2px solid color-mix(in srgb,var(--mute) 60%,transparent);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;box-sizing:border-box}.setk.on{background:#22c55e;border-color:#22c55e;color:#fff}
 
 .splash{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--mute)}.splash svg{animation:splp 1.2s ease-in-out infinite}.splash b{font-weight:500;font-size:14px}@keyframes splp{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:1;transform:scale(1)}}
+html[data-t="light"] nav#nv{left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:28px!important;padding:6px!important;max-width:536px;margin:0 auto;border:1px solid rgba(16,16,24,.07)!important;box-shadow:0 12px 30px rgba(16,16,24,.14)!important}html[data-t="light"] nav#nv button[aria-current="page"]{border-radius:22px!important;margin:0!important}
+/* ===== Liquid Glass: barra de baixo e botões flutuantes (desligável em Personalizar) ===== */
+html.lqg nav#nv{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),rgba(20,20,24,.30)!important;backdrop-filter:blur(40px) saturate(210%) brightness(1.06)!important;-webkit-backdrop-filter:blur(40px) saturate(210%) brightness(1.06)!important;border:1px solid rgba(255,255,255,.17)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 20px rgba(255,255,255,.05),0 18px 40px rgba(0,0,0,.45)!important;overflow:hidden}
+html.lqg nav#nv::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 70% at 20% -20%,rgba(255,255,255,.22),transparent 55%),radial-gradient(90% 60% at 90% 130%,rgba(255,255,255,.08),transparent 60%)}
+html.lqg nav#nv button,html.lqg nav#nv a{position:relative;z-index:1;background:transparent!important;box-shadow:none!important;transition:transform .45s cubic-bezier(.34,1.56,.64,1),color .25s}
+html.lqg nav#nv button:active,html.lqg nav#nv a:active{transform:scale(.88)}
+html.lqg #lqp{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:22px;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(0,0,0,.18),0 4px 14px rgba(0,0,0,.25);transition:left .55s cubic-bezier(.34,1.4,.5,1),width .55s cubic-bezier(.34,1.4,.5,1),transform .3s}
+html.lqg #lqp.go{transform:scaleY(.86) scaleX(1.08)}
+html:not(.lqg) #lqp{display:none}
+html.lqg .aifab,html.lqg .awa{backdrop-filter:blur(28px) saturate(200%);-webkit-backdrop-filter:blur(28px) saturate(200%);border:1px solid rgba(255,255,255,.30)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(0,0,0,.18),0 10px 26px rgba(0,0,0,.35)!important;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .25s}
+html.lqg .awa{background:radial-gradient(80% 60% at 30% 20%,rgba(255,255,255,.42),transparent 60%),rgba(37,211,102,.50)!important}
+html.lqg .aifab{background:radial-gradient(80% 60% at 30% 20%,rgba(255,255,255,.38),transparent 60%),color-mix(in srgb,var(--ac) 50%,transparent)!important}
+html.lqg .aifab:active,html.lqg .awa:active{transform:scale(1.14,.86)}
+/* tema claro: o mesmo vidro, em versão clara */
+html.lqg[data-t="light"] nav#nv{background:linear-gradient(180deg,rgba(255,255,255,.70),rgba(255,255,255,.38))!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.04),0 14px 34px rgba(16,16,24,.16),0 0 0 1px rgba(16,16,24,.05)!important}
+html.lqg[data-t="light"] nav#nv::before{background:radial-gradient(120% 70% at 20% -20%,rgba(255,255,255,.8),transparent 55%)}
+html.lqg[data-t="light"] nav#nv button,html.lqg[data-t="light"] nav#nv a.nvl{color:#6b7280!important;margin:0!important;border-radius:22px}
+html.lqg[data-t="light"] nav#nv button[aria-current="page"]{color:var(--ac)!important;background:transparent!important;box-shadow:none!important;margin:0!important}
+html.lqg[data-t="light"] #lqp{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.55));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,inset 0 -4px 10px rgba(16,16,24,.05),0 4px 14px rgba(16,16,24,.12),0 0 0 1px rgba(16,16,24,.05)}
+html.lqg[data-t="light"] .aifab,html.lqg[data-t="light"] .awa{border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -8px 16px rgba(0,0,0,.10),0 10px 24px rgba(16,16,24,.20)!important}
+html.lqg[data-t="light"] .awa{background:radial-gradient(80% 60% at 30% 20%,rgba(255,255,255,.55),transparent 60%),rgba(37,211,102,.72)!important}
+html.lqg[data-t="light"] .aifab{background:radial-gradient(80% 60% at 30% 20%,rgba(255,255,255,.5),transparent 60%),color-mix(in srgb,var(--ac) 72%,transparent)!important}
 </style>
 </head>
 <body>
@@ -517,7 +539,7 @@ let D = { me: null, alunos: [], per: [], treinos: [], exec: [], leads: [], agend
 { const nc = new URLSearchParams(location.search).get("nutri"); if (nc) { try { localStorage.setItem("tk_nconv", nc.trim().toUpperCase()) } catch (e) { } } }
 const PUB = new URLSearchParams(location.search).get("c"), REF = new URLSearchParams(location.search).get("r");
 try { const t0 = localStorage.getItem("tk_t"), t = t0 || "dark"; if (!t0) S.temaAuto = true; if (t !== "auto") { S.tema = t; document.documentElement.dataset.t = t } } catch (_) { S.tema = "dark"; document.documentElement.dataset.t = "dark" }
-const VERSAO = "2026.12.05-13";
+const VERSAO = "2026.12.05-15";
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { const up = () => r.update().catch(() => { }); document.addEventListener("visibilitychange", () => { if (!document.hidden) up() }); setInterval(up, 30 * 60e3) }).catch(() => {}); let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou || !navigator.serviceWorker.controller) return; recarregou = true; const el = document.activeElement; if (!el || !/INPUT|TEXTAREA/.test(el.tagName)) location.reload() }) }
 
 // ---------- dados ----------
@@ -813,6 +835,7 @@ const NOVIDADES = [
   { id: 27, d: "2026-12-05", p: "todos", t: "🎂 Aniversário no app", x: "No dia do aniversário, o aluno vê um cartão com a foto do personal, a mensagem dele e um presente em pontos (se o personal ativar)." },
   { id: 28, d: "2026-12-05", p: "todos", t: "🏅 Mais conquistas e recordes", x: "Novos emblemas (recordes, toneladas, treino relâmpago, madrugador…) e recordes de volume e de treino mais rápido ao finalizar." },
   { id: 29, d: "2026-12-05", p: "aluno", t: "ⓘ Entenda o método", x: "Toque no nome do método (Drop-set, Rest-pause, Bi-set…) para ver o passo a passo com as suas cargas." },
+  { id: 47, d: "2026-12-05", p: "todos", t: "💧 Visual de vidro", x: "A barra de baixo e os botões flutuantes ganharam efeito de vidro líquido, no tema escuro e no claro. Dá para desligar em Personalizar app → Visual." },
   { id: 46, d: "2026-12-05", p: "todos", t: "🍳 Receitas práticas", x: "13 receitas com calorias e proteína por porção: café da manhã, almoço e jantar, lanches e pós-treino. Ficam no plano alimentar e no menu." },
   { id: 45, d: "2026-12-05", p: "todos", t: "🧪 Exames no app", x: "O aluno manda exames de sangue e laudos (foto ou PDF) pelo plano alimentar. Você e a nutricionista veem na ficha de nutrição." },
   { id: 44, d: "2026-12-05", p: "todos", t: "💊 Suplementos com lembrete", x: "No plano alimentar dá para cadastrar suplementos com dose e horário. O aluno vê no app e recebe um aviso na hora." },
@@ -1891,7 +1914,7 @@ function go(v, o) { if (S.role === "aluno" && v === "inicio") v = "aluno"; if (v
 const keep = () => { const y = window.scrollY; render(); window.scrollTo(0, y) };
 const NIC = {ig:`<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>`,menu:`<path d="M4 7h16M4 12h16M4 17h16"/>`,star:`<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>`,bolt:`<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>`,home:`<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>`,chart:`<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>`,cal:`<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>`,user:`<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>`,users:`<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .7 3.2 2.3 3.8 5"/>`};
 // ---------- personalização (cores, layout, blocos) ----------
-const EST0 = { cor: "", tema: "dark", topo: "logo", nomeTopo: "", layout: "blocos", atalhos: ["upd", "fbc", "msgs"], bk: { stats: 1, agua: 1, pontos: 1, humor: 1, mural: 1, mais: 1 } };
+const EST0 = { cor: "", vidro: true, tema: "dark", topo: "logo", nomeTopo: "", layout: "blocos", atalhos: ["upd", "fbc", "msgs"], bk: { stats: 1, agua: 1, pontos: 1, humor: 1, mural: 1, mais: 1 } };
 const PALETA = [["Vermelho", "#E5143C"], ["Laranja", "#F97316"], ["Dourado", "#E0A100"], ["Verde", "#16A34A"], ["Turquesa", "#0EA5A4"], ["Azul", "#2563EB"], ["Roxo", "#7C3AED"], ["Rosa", "#EC4899"]];
 const est = () => { const src = S.role === "aluno" ? D.pers : D.me, e = (src && src.estilo) || {}; return Object.assign({}, EST0, e, { bk: Object.assign({}, EST0.bk, e.bk || {}) }) };
 const FONTES = [["Poppins", "Arredondada e moderna"], ["Inter", "Reta e limpa"], ["Montserrat", "Larga, cara de marca"], ["DM Sans", "Moderna e leve"], ["Nunito", "Bem arredondada e suave"], ["Rubik", "Cantos suaves e firme"], ["Lexend", "Fácil de ler"], ["Outfit", "Geométrica e atual"], ["Manrope", "Elegante e compacta"], ["Plus Jakarta Sans", "Sofisticada"], ["sistema", "Padrão do celular"]];
@@ -1902,6 +1925,7 @@ function applyEstilo() {
   const e = est(), de = document.documentElement;
   let ca = ""; if (S.role === "aluno") try { ca = localStorage.getItem("tk_acor") || "" } catch (_) { } const cor = ca || e.cor;
   if (cor) de.style.setProperty("--ac", cor); else de.style.removeProperty("--ac");
+  de.classList.toggle("lqg", e.vidro !== false);
   de.classList.toggle("flat", e.layout !== "blocos"); de.classList.toggle("flt", e.layout !== "blocos");
   { const f = FONTES.some(x => x[0] === e.fonte) ? e.fonte : "Poppins"; fonteLoad([f]); de.style.setProperty("--ff", fonteCss(f)) }
   if (S.temaAuto && S.role) { S.tema = e.tema; de.dataset.t = e.tema }
@@ -1921,7 +1945,7 @@ function vPersonalizar() {
   let h = `<button class="back" data-a="go" data-v="perfil">‹ Voltar</button><h1>Personalizar app</h1><p class="sub">Deixe o app com a cara da sua marca. As mudanças aparecem na hora para você e para seus alunos. Quando o aluno instala o app, o ícone e o nome na tela do celular dele são a sua logo e o nome do topo.</p>`;
   h += `<h2>Cor principal</h2><div class="card"><div class="sw">${PALETA.map(([n, c]) => `<button style="background:${c}" data-a="estcor" data-c="${c}" aria-pressed="${(e.cor || "#E5143C").toLowerCase() === c.toLowerCase()}" aria-label="${n}" title="${n}"></button>`).join("")}<label title="Escolher outra cor" aria-label="Escolher outra cor">🎨<input type="color" id="estcor" value="${esc(e.cor || "#E5143C")}"></label></div><div class="row" style="margin-top:14px"><span class="tag" style="background:var(--ac);color:#fff">Botão</span><span class="tag" style="border:1px solid var(--ac);color:var(--ac)">Destaque</span><span class="tag" style="background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff">Cartão</span></div></div>`;
   h += `<h2>Visual</h2><div class="card"><b>Organização das telas</b><div class="lyt"><button data-a="estset" data-k="layout" data-v="blocos" aria-pressed="${e.layout === "blocos"}" class="bk"><i></i><i></i><i></i>Com blocos</button><button data-a="estset" data-k="layout" data-v="lista" aria-pressed="${e.layout !== "blocos"}" class="fl"><i></i><i></i><i></i>Sem blocos</button></div><b style="display:block;margin-top:16px">Fonte do app</b><p class="sub" style="margin:2px 0 0">Vale para você e para os seus alunos.</p><div class="fntg">${(fonteLoad(FONTES.map(f => f[0])), FONTES.map(f => `<button data-a="estset" data-k="fonte" data-v="${esc(f[0])}" aria-pressed="${(FONTES.some(x => x[0] === e.fonte) ? e.fonte : "Poppins") === f[0]}" style="--fp:${esc(fonteCss(f[0]))}"><b>${f[0] === "sistema" ? "Aa · Padrão" : esc(f[0])}</b><small>${esc(f[1])}</small></button>`).join(""))}</div><b style="display:block;margin-top:16px">Tema padrão dos alunos</b><div class="htabs" style="margin-top:8px"><button data-a="estset" data-k="tema" data-v="dark" aria-pressed="${e.tema !== "light"}">🌙 Escuro</button><button data-a="estset" data-k="tema" data-v="light" aria-pressed="${e.tema === "light"}">☀️ Claro</button></div><p class="sub" style="margin:6px 0 0">O aluno ainda pode trocar no celular dele, em Perfil → Aparência.</p>`;
-  h += `<b style="display:block;margin-top:16px">Topo do app</b><div class="htabs" style="margin-top:8px"><button data-a="estset" data-k="topo" data-v="logo" aria-pressed="${e.topo !== "nome"}">Logo</button><button data-a="estset" data-k="topo" data-v="nome" aria-pressed="${e.topo === "nome"}">Nome escrito</button></div>${e.topo === "nome" ? `<input id="estnome" placeholder="Ex.: KAIQUE SANTANA" value="${esc(e.nomeTopo || "")}" style="margin-top:8px">` : D.me.logo_path ? "" : `<p class="sub" style="margin:6px 0 0">Você ainda não enviou uma logo. Envie em Editar perfil.</p>`}</div>`;
+  h += `<label class="tg" style="margin-top:12px"><span><b>💧 Efeito de vidro (Liquid Glass)</b><small>Barra de baixo e botões flutuantes translúcidos, com desfoque. Vale para você e para os seus alunos.</small></span><input type="checkbox" data-estvidro${e.vidro !== false ? " checked" : ""}></label><b style="display:block;margin-top:16px">Topo do app</b><div class="htabs" style="margin-top:8px"><button data-a="estset" data-k="topo" data-v="logo" aria-pressed="${e.topo !== "nome"}">Logo</button><button data-a="estset" data-k="topo" data-v="nome" aria-pressed="${e.topo === "nome"}">Nome escrito</button></div>${e.topo === "nome" ? `<input id="estnome" placeholder="Ex.: KAIQUE SANTANA" value="${esc(e.nomeTopo || "")}" style="margin-top:8px">` : D.me.logo_path ? "" : `<p class="sub" style="margin:6px 0 0">Você ainda não enviou uma logo. Envie em Editar perfil.</p>`}</div>`;
   h += `<h2>Atalhos do seu Início</h2><div class="card"><p class="sub" style="margin:0 0 8px">Escolha 3 para ficar à vista. O resto vai para o "Mais".</p><div class="chips wrapc">${Q.map(q => `<button class="chip" data-a="estatl" data-k="${q[3]}" aria-pressed="${sel.includes(q[3])}">${q[0]} ${q[1]}${sel.includes(q[3]) ? " · " + (sel.indexOf(q[3]) + 1) : ""}</button>`).join("")}</div></div>`;
   const B = [["stats", "Estatísticas", "Treinos do mês, peso e gráfico"], ["agua", "Água", "Contador de copos do dia"], ["pontos", "Pontos e conquistas", "Pontuação, nível e medalhas"], ["humor", "Como você está?", "Registro de humor do dia"], ["mural", "Mural da turma", "Atalho para o mural"], ["mais", "Atalhos \"Mais\"", "Atividade, Meu mês, Mural e Pontos"]];
   h += `<h2>Início do aluno</h2><div class="card list" style="padding:2px 16px">${B.map(([k, t, d]) => `<label class="tg"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" data-estbk="${k}" ${e.bk[k] ? "checked" : ""}></label>`).join("")}</div>`;
@@ -4103,6 +4127,7 @@ document.addEventListener("change", async ev => {
     if (ds.autoh) { autoSet(ds.autoh, { hora: +t0.value }); return }
     if (ds.autod) { autoSet(ds.autod, { dias: +t0.value }); return }
     if (ds.autotx) { autoSet(ds.autotx, { txt: t0.value.trim() || AUTO0[ds.autotx].txt }); return } }
+  if (ev.target.dataset && ev.target.dataset.estvidro !== undefined) return estSet({ vidro: ev.target.checked });
   if (ev.target.dataset && ev.target.dataset.estbk) { const bk = Object.assign({}, est().bk, { [ev.target.dataset.estbk]: ev.target.checked ? 1 : 0 }); return estSet({ bk }) }
   if (ev.target.id === "estcor") return estSet({ cor: ev.target.value });
   if (ev.target.id === "acor") { LS.s("tk_acor", ev.target.value); applyEstilo(); return keep() }
@@ -4163,6 +4188,14 @@ document.addEventListener("change", async ev => {
 })();
 // formulários de entrar: Enter e o botão Entrar enviam; o celular oferece salvar a senha
 document.addEventListener("submit", ev => { const f = ev.target; if (f.id !== "authf") return; ev.preventDefault(); A(f.dataset.act, f).catch(e => { console.error(e); toast("Não foi possível entrar agora.") }) });
+</script>
+<script>(function(){let last=null,lastW=0;
+  function pos(){const nv=document.getElementById("nv");if(!nv||nv.hidden)return;let p=document.getElementById("lqp"),novo=false;if(!p){p=document.createElement("i");p.id="lqp";p.setAttribute("aria-hidden","true");nv.prepend(p);novo=true}
+    const a=nv.querySelector('[aria-current="page"]');if(!a){p.style.width="0";return}const r=a.getBoundingClientRect(),n=nv.getBoundingClientRect(),l=r.left-n.left;
+    if(novo&&last!==null){p.style.transition="none";p.style.left=last+"px";p.style.width=lastW+"px";p.getBoundingClientRect();p.style.transition=""}
+    if(last!==null&&Math.abs(last-l)>2){p.classList.add("go");setTimeout(()=>p.classList.remove("go"),280)}last=l;lastW=r.width;p.style.left=l+"px";p.style.width=r.width+"px"}
+  new MutationObserver(()=>requestAnimationFrame(pos)).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["aria-current","hidden"]});
+  addEventListener("resize",pos);setTimeout(pos,300);})();
 </script>
 </body>
 </html>
