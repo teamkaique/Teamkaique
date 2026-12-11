@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulso mudou de endereço</title>
+<meta http-equiv="refresh" content="3; url=https://apppulso.github.io/">
+<link rel="canonical" href="https://apppulso.github.io/">
+<style>
+  html,body{margin:0;height:100%;background:#fff;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+  h1{font-size:28px;margin:0 0 8px;letter-spacing:.5px}
+  h1 span{color:#e10600}
+  p{margin:6px 0;color:#444;max-width:340px;line-height:1.4}
+  a.btn{display:inline-block;margin-top:20px;background:#e10600;color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:600}
+  small{display:block;margin-top:16px;color:#888}
+</style>
+</head>
+<body>
+<main>
+  <h1><span>Pulso</span></h1>
+  <p>O app mudou de endereço.</p>
+  <p>Você vai ser levado para o endereço novo agora. Se pedir, entre de novo com o seu código de acesso.</p>
+  <a class="btn" id="ir" href="https://apppulso.github.io/">Abrir o Pulso</a>
+  <small>Endereço novo: apppulso.github.io</small>
+</main>
+<script>
+(function(){
+  var destino = "https://apppulso.github.io/" + (location.search || "") + (location.hash || "");
+  document.getElementById("ir").href = destino;
+  function ir(){ location.replace(destino); }
+  try {
+    var tarefas = [];
+    if ("serviceWorker" in navigator) {
+      tarefas.push(navigator.serviceWorker.getRegistrations().then(function(rs){
+        return Promise.all(rs.map(function(r){ return r.unregister(); }));
+      }));
+    }
+    if (window.caches && caches.keys) {
+      tarefas.push(caches.keys().then(function(ks){
+        return Promise.all(ks.map(function(k){ return caches.delete(k); }));
+      }));
+    }
+    Promise.all(tarefas).then(ir, ir);
+    setTimeout(ir, 1500);
+  } catch (e) { ir(); }
+})();
+</script>
+</body>
+</html>
